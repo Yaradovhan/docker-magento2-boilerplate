@@ -5,3 +5,6 @@
 
 /images/application/nginx/certs/*
 !/images/application/nginx/certs/.gitkeep
+
+# local-only notes (credentials, access)
+*.local.md
