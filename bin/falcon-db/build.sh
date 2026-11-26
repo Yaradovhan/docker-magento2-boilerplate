@@ -5,20 +5,26 @@
 #   bin/falcon-db/build.sh ref <ssh-host>             load Falcon reference data (prices, URLs) into $REF_DB
 #                                                     from a Falcon server, read-only (falcon_dev / falcon_prod)
 #   bin/falcon-db/build.sh data <ssh-host>            load Falcon's own orders/customers/subscribers into $REF_DB (read-only export)
-#   bin/falcon-db/build.sh apply <local|dev|prod>     run sql/10..90 on $DB
+#   bin/falcon-db/build.sh apply <local|dev|prod> [step]
+#                                                     run sql/10..90 on $DB (only steps starting with [step], e.g. 90)
+#   bin/falcon-db/build.sh push <ssh-host> <db>       stream $DB into an EXISTING EMPTY database on a server: no derived
+#                                                     index data (the reindex rebuilds it), no triggers; refuses if the
+#                                                     server disk would pass MAX_DISK_PCT (93). DRY_RUN=1: checks only
 #   bin/falcon-db/build.sh analyze                    fix index statistics (also run by import and apply;
 #                                                     without it the category reindex hangs on CDR data)
 #   bin/falcon-db/build.sh check <local|dev|prod> [all|N]
 #                                                     HTTP check of the old Falcon URLs (step 50): every 'Falcon 301'
 #                                                     + N random per type (default 300), or all 282k; 301 -> 200, no chains
 #
-# Env: DB (falcon_cdr), REF_DB (falcon_ref), FALCON_EMAIL, MYSQL (client command, default: local docker).
+# Env: DB (falcon_cdr), REF_DB (falcon_ref), FALCON_EMAIL, MYSQL / MYSQLDUMP (client commands, default: local docker;
+#      MYSQL="ssh falcon_dev mysql" DB=devfalcon_cdr runs apply / analyze on the dev server).
 set -euo pipefail
 
 HERE="$(cd "$(dirname "$0")" && pwd)"
 DB="${DB:-falcon_cdr}"
 REF_DB="${REF_DB:-falcon_ref}"
 MYSQL="${MYSQL:-docker exec -i falcon_mariadb mysql -uroot -proot}"
+MYSQLDUMP="${MYSQLDUMP:-docker exec -i falcon_mariadb mysqldump -uroot -proot}"
 FALCON_EMAIL="${FALCON_EMAIL:-info@falconbrakes.com}"   # TODO: real Falcon address from the client
 
 mysql_run() { $MYSQL "$@"; }
@@ -113,9 +119,10 @@ env_vars() {
 }
 
 cmd_apply() {
-    local env="$1" base engine prefix host
+    local env="$1" only="${2:-}" base engine prefix host f
     env_vars "$env"
     for f in "$HERE"/sql/[0-9]*.sql; do
+        case "$(basename "$f")" in "$only"*) ;; *) continue ;; esac
         echo ">> $(basename "$f")"
         {
             printf "SET @falcon_email = '%s', @base_url = '%s', @search_engine = '%s', @search_prefix = '%s', @search_host = '%s';\n" \
@@ -125,6 +132,52 @@ cmd_apply() {
     done
     cmd_analyze
     echo ">> applied for $env"
+}
+
+# Index and changelog tables that the full reindex rebuilds: only their structure goes to a server
+# (~9 of 22 GB on 2026-11-24 — the dev server shares its disk with CDR prod).
+DERIVED_RE='(_cl|_replica|_tmp|_idx)$|_index|^catalogrule_(product|group_website)|^cataloginventory_stock_status|_flat_'
+
+cmd_push() {
+    local host="$1" target="$2" need total used now after t state
+    local -a skip=()
+    case "$target" in crossdrilled*|devcdr*|cdr*) echo "✗ $target looks like a CDR database" >&2; exit 1 ;; esac
+
+    # the whole local size, derived tables included: the reindex on the server brings them back
+    need="$(echo "SELECT SUM(data_length + index_length) FROM information_schema.tables WHERE table_schema = '$DB'" | mysql_run -N)"
+    read -r total used <<<"$(ssh "$host" 'df -B1 --output=size,used ~ | tail -1')"
+    now=$(( used * 100 / total )); after=$(( (used + need) * 100 / total ))
+    echo ">> $host disk: ${now}% now, ~${after}% after import + reindex (+$(( need / 1024 / 1024 / 1024 )) GB)"
+    if [ "$after" -ge "${MAX_DISK_PCT:-93}" ]; then
+        echo "✗ over ${MAX_DISK_PCT:-93}%: the server's Elasticsearch (shared with CDR prod) makes every index read-only at 95%" >&2
+        exit 1
+    fi
+
+    # the target must exist (cPanel: uapi Mysql create_database) and be empty
+    state="$(ssh "$host" "mysql -N -e \"SELECT (SELECT COUNT(*) FROM information_schema.schemata WHERE schema_name = '$target'),
+                                               (SELECT COUNT(*) FROM information_schema.tables WHERE table_schema = '$target')\"" 2>/dev/null)"
+    case "$state" in
+        1*0) ;;
+        1*) echo "✗ $host:$target is not empty" >&2; exit 1 ;;
+        *)  echo "✗ $host:$target does not exist (or no privileges on it)" >&2; exit 1 ;;
+    esac
+
+    while read -r t; do skip+=("--ignore-table-data=$DB.$t"); done < <(
+        echo "SELECT table_name FROM information_schema.tables WHERE table_schema = '$DB' AND table_type = 'BASE TABLE'
+              AND table_name REGEXP '$DERIVED_RE'" | mysql_run -N)
+    echo ">> $DB -> $host:$target: ${#skip[@]} derived tables as structure only, no triggers, DEFINERs stripped"
+    if [ -n "${DRY_RUN:-}" ]; then echo ">> DRY_RUN: nothing sent"; return; fi
+
+    # Triggers (mview, DEFINER = the local user) are recreated on the server by indexer:set-mode schedule;
+    # the view's DEFINER becomes the importing cPanel user (no SUPER there).
+    $MYSQLDUMP --single-transaction --quick --no-tablespaces --skip-triggers --hex-blob --max_allowed_packet=1G \
+            "${skip[@]}" "$DB" \
+        | LC_ALL=C sed -E 's/DEFINER=`[^`]+`@`[^`]+`//' \
+        | gzip -1 \
+        | ssh "$host" "gunzip | mysql --max_allowed_packet=1G '$target'"
+
+    local q="SELECT (SELECT COUNT(*) FROM information_schema.tables WHERE table_schema = 'X'), (SELECT COUNT(*) FROM X.catalog_product_entity)"
+    echo ">> tables, products: local $(echo "${q//X/$DB}" | mysql_run -N | tr '\t' ' ') / $host $(ssh "$host" "mysql -N -e \"${q//X/$target}\"" 2>/dev/null | tr '\t' ' ')"
 }
 
 # One old URL: 200 as is, or 301 to a page that answers 200 (a 302 to the login page counts as 200:
@@ -172,7 +225,8 @@ case "${1:-}" in
     ref)    shift; cmd_ref "$@" ;;
     data)   shift; cmd_data "$@" ;;
     apply)  shift; cmd_apply "$@" ;;
+    push)   shift; cmd_push "$@" ;;
     analyze) shift; cmd_analyze ;;
     check)  shift; cmd_check "$@" ;;
-    *) sed -n '2,15p' "$0"; exit 1 ;;
+    *) sed -n '2,21p' "$0"; exit 1 ;;
 esac
