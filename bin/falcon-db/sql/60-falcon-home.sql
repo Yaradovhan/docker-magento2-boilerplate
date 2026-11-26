@@ -240,6 +240,16 @@ UPDATE cms_block SET is_active = 1, content =
 </section>'
 WHERE identifier = 'cdr_home_reviews';
 
+-- homepage meta (CMS page of web/default/cms_home_page): CDR's and old Falcon's were both "Canadian"
+UPDATE cms_page p
+JOIN core_config_data c ON c.path = 'web/default/cms_home_page' AND c.scope = 'default' AND c.value = p.identifier
+SET p.meta_title = 'Performance Brake Rotors, Pads & Kits | Falcon Performance Brakes',
+    p.meta_keywords = NULL,
+    p.meta_description = 'Cross-drilled and slotted brake rotors, brake pads and complete brake kits matched to your vehicle. Free shipping across the USA on orders over $100.';
+
 SELECT identifier, is_active, LENGTH(content) len,
        (content LIKE '%Canad%' OR content LIKE '%BF2026%' OR content LIKE '% CA<%' OR content LIKE '%DBC%' OR content LIKE '%Ontario%' OR content LIKE '%wysiwyg/cdr%') AS cdr_left
 FROM cms_block WHERE identifier LIKE 'cdr_home%';
+
+SELECT identifier, meta_title, meta_keywords FROM cms_page p
+JOIN core_config_data c ON c.path = 'web/default/cms_home_page' AND c.scope = 'default' AND c.value = p.identifier;
