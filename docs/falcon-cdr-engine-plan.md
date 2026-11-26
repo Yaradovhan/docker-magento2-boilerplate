@@ -185,7 +185,7 @@ dev (`devfalcon`). Прод не чіпаємо до Е5, крім безпек�
   51 пара файлів, що відрізняються лише регістром (`pub/images-feed`, `pub/wp/.../Fishpig`), є і в CDR, і в Falcon — на
   macOS у робочій копії лишається одна з пари, у git обидві.
 - `auth.json` у CDR ігнорується (ключі в `shared/auth.json` на сервері). Локальна копія Falcon лежить поруч, ігнорована.
-- **Не запушено.** Далі — окремими комітами: CI під сервери Falcon (`shared/auth.json`, `.origin_token` необов'язковий
+- **25.11 запушено в GitLab `develop`** (fast-forward `711f0ec8..1ac8c146`, без force). Було далі — окремими комітами: CI під сервери Falcon (`shared/auth.json`, `.origin_token` необов'язковий
   до Cloudflare, змінні `DEV_*`), `pub/.htaccess` (виняток для dev-хоста), потім запуск локально на `falcon_cdr`.
 
 #### Локальний запуск — стан 2026-11-24 (`falcon_cdr`, гілка `feature/cdr-engine`)
@@ -303,6 +303,14 @@ Data patch `ConfigureFalconStore` (як `ConfigureCcpStore` у CCP). Діє в �
   `.htaccess` / сервера. Перевірити cron, код і `pub/` на сторонні файли. Видалення на проді робиш ти (auto mode), я даю команду.
 - Нові паролі адмінів. Адмінів CDR видалити (у новій базі їх просто немає, див. 2.3). Нові ключі там, де ділились із CDR.
 
+**Стан 2026-11-26: прод НЕ чіпаємо (рішення користувача), скрипти готові на потім** (`bin/falcon-security/`):
+- `audit.sh` (read-only) запущено один раз: 1 082 вебшели GIF+PHP у `custom_options/quote`, нові щодня (останній 26.11 00:55);
+  у `custom_options/.htaccess` є `Require all denied`; сервер LiteSpeed (`lsphp` для .php/.php8/.phtml), правила Apache в
+  `media/.htaccess` під питанням. 200 на ці файли в поточних логах немає. 14 адмінів, більшість сторонні; сліди вересневого злому
+  (`~/incident_202609*`, `env.php.infected`) → пароль БД і crypt key вважати скомпрометованими: нова БД, користувач і ключ на запуску (Е5).
+- `harden-media.sh`: тест виконання → карантин скриптів з media → правило deny у `media/.htaccess` → повторний тест.
+- `admins-reset.php`: рішення — видалити ВСІХ адмінів, створити одного нового (спершу `admin:user:create`, потім `KEEP=… DRY_RUN=1`).
+
 ### 2.10 Dev на новій базі — у рядку «Git і деплой 2 год»
 
 1. `env.php` dev → `devfalcon_cdr`, ES-префікс `falcon_dev`, кеш / сесії як зараз.
@@ -310,11 +318,61 @@ Data patch `ConfigureFalconStore` (як `ConfigureCcpStore` у CCP). Діє в �
 3. Повний reindex: заміряти час, бо від нього залежить вікно запуску Е5. Під час нього стежити за диском і ES.
 4. Застосувати 2.7 і 2.8, перевірки 2.6 / 2.8.
 5. Smoke: головна, сторінка авто, фіндер, гараж, товар, кошик, checkout (без оплати — це Е3), пошук.
-6. Стару базу `devfalcon_magento` видалити (−5,5 ГБ) після «ок» від тебе.
+6. ✅ 26.11: стару базу `devfalcon_magento` видалено (uapi), `~/.my.cnf` → `devfalcon_cdr`.
 
-**Локальне середовище** (для Е3, не блокує Е2): після 2.10 тонкий дамп dev без `*_cl` і локальний reindex,
-~20 ГБ. Звільнити місце: старі дампи `falconbrakes_m2.sql` (2,2 ГБ), `cdr/crossdrilledroto_mage2.sql` і
-`cdr/devcdr_magento.sql.gz` (5,5 ГБ, липень).
+#### Підготовка — стан 2026-11-25 (на сервері нічого не змінено)
+
+- **Сервер:** диск 891 ГБ, зайнято 826 ГБ (92–93 %), вільно 65 ГБ; квот у `devfalcon` немає. MariaDB 11.4, binlog
+  вимкнено, buffer pool 20 ГБ. PHP 8.2 CLI без ліміту пам'яті, 124 ГБ RAM, 32 ядра — локальних OOM тут не буде.
+  Крону в `devfalcon` немає, тож нічне `catalogrule_apply_all` на dev не запускається.
+- **⚠️ Диск — головний блокер.** ES 7.17 один на всю машину (`cdr_prod_*`, `cdr_dev_*`, `falcon_prod_*`, `falcon_dev_*`),
+  пороги стандартні: на 95 % (≈ 846 ГБ) ES робить read-only **усі** індекси, і `cdr_prod` теж. Зараз запас ~20 ГБ, а нам
+  треба ~21 ГБ на базу (13 ГБ імпорту + 9 ГБ таблиць індексів після reindex) плюс реліз коду CDR. Отже, **до 2.10 на
+  сервері треба звільнити ≥ 15–20 ГБ** (WHM: бекапи, логи, старі релізи інших акаунтів). `devfalcon_magento` (5,9 ГБ)
+  звільниться лише після перемикання. `build.sh push` сам відмовиться, якщо після імпорту й reindex диск перевалить за 93 %.
+- **Фото:** каталог CDR посилається на 1 204 файли, з них 1 200 — ті самі шляхи, що вже лежать у медіа Falcon на dev.
+  Копіювати медіа CDR не треба.
+- **`env.php` dev** уже фіксує пошук (ES, префікс `falcon_dev`), base URL, NOINDEX, вимкнену пошту, FishPig — значення
+  з бази CDR їх не перебивають. Додати треба лише назву бази й розміри батчів (`env-update.php`).
+- **CI** на `feature/cdr-engine` готовий (`1ac8c146`: origin token необов'язковий). Node / magepack не потрібні. Статику
+  деплой збирає до `setup:upgrade`, але теми він бере з бази — у базі CDR теми CDR уже зареєстровані.
+
+**Від тебе перед запуском:**
+1. ✅ 25.11: прибрано мертвий `var/cache` у старих релізах CBP (−129 ГБ), диск 93 % → 79 %.
+2. ✅ 25.11 (GitHub-модулі й repo.magento.com відповідають 200). `~/www/shared/auth.json` на dev (chmod 600): `repo.magento.com` і `composer.amasty.com` (є в `auth.json` Falcon) +
+   `github-oauth` токен з доступом на читання до `magento-ecommerce-lab/magelab-module-setup` і
+   `magelab-module-attributes-setup` (у Falcon `main` цих приватних модулів не було, тож у його `auth.json` токена немає).
+3. ✅ 25.11 `develop` = `feature/cdr-engine` (`1ac8c146`). **`deploy_development` не запускати до кроків 1–5:** інакше
+   `setup:upgrade` коду CDR пройде по старій `devfalcon_magento`, яка є базою для відкату.
+
+**Порядок** (інструменти в `bin/falcon-db/`, перевірки й `env-update.php` прогнані насухо на dev 25.11):
+
+1. ✅ 25.11. База на сервері (cPanel UAPI від `devfalcon`):
+   `ssh falcon_dev 'uapi Mysql create_database name=devfalcon_cdr && uapi Mysql set_privileges_on_database user=devfalcon_magento database=devfalcon_cdr privileges=ALL%20PRIVILEGES'`
+2. ✅ 25.11, 32 хв: 488 таблиць, 4 721 023 товари, як локально. `bin/falcon-db/build.sh push falcon_dev devfalcon_cdr` — локальна `falcon_cdr` потоком (mysqldump → gzip → ssh →
+   mysql, без файлів на дисках). Таблиці індексів і changelog — лише структура, тригерів немає (їх перестворить
+   `setup:upgrade`), DEFINER вирізано (у cPanel немає SUPER). Перевіряє диск ≤ 93 %, що база існує, порожня і не схожа на
+   базу CDR. Краще вночі за Торонто: навантажує спільний MariaDB.
+3. ✅ 25.11. `MYSQL="ssh falcon_dev mysql" DB=devfalcon_cdr bin/falcon-db/build.sh apply dev 90` — URL і пошук dev у базі + ANALYZE.
+4. ✅ Код у `develop` (25.11).
+5. ✅ 25.11 18:44 UTC (бекап `env.php.bak-20261125-184414`). Перемикання (dev недоступний кілька хвилин):
+   `ssh falcon_dev 'cd ~/www/current && php bin/magento maintenance:enable'`, потім
+   `ssh falcon_dev 'cd ~/www && DB_NAME=devfalcon_cdr php' < bin/falcon-db/env-update.php` (бекап `env.php.bak-*` поруч).
+6. ✅ 25.11: реліз `20261125_190831`, 72 тригери, maintenance знято. GitLab → `deploy_development` на новому `develop`. Він сам знімає maintenance. Перевірити тригери:
+   `SELECT COUNT(*) FROM information_schema.triggers WHERE trigger_schema = 'devfalcon_cdr'` ≈ 72 (локально 72).
+7. ✅ 25.11: **71 хв** на 9 індексаторів (Category Products 5,5, Product Categories 4, EAV 11,5, Stock + Inventory 16,
+   правило 16 + 8, ціни 7, пошук 3; фіди Amasty пропущено) — на сервері вдвічі-вп'ятеро швидше, ніж на Mac. Повний reindex у фоні (`nohup php bin/magento indexer:reindex > ~/tmp/reindex.log 2>&1 &`), заміряти час для вікна
+   Е5, стежити за `df` і `_cat/indices`.
+8. ✅ частково 25.11: каталог = локальному (190 754 конфігурейбли, 4 530 080 дітей, 23 363 сторінки авто, 3 748 928
+   нотаток, 190 754 документи в ES), ціни гостя = `price × 0,75` (крім 13 дітей 5185 зі спецціною), smoke 200, пошук
+   працює (на старому Falcon — 500), `build.sh check dev 300` — 912 адрес OK. Повний `check dev all` — ще ні. Перевірки: `build.sh check dev all` (2.8), цифри каталогу (2.6), smoke (головна, сторінка авто, фіндер, гараж, товар,
+   кошик, checkout без оплати, пошук).
+9. Після «ок»: видалити `devfalcon_magento` (−5,9 ГБ).
+
+**Відкат:** `env.php.bak-*` назад, `current` → попередній реліз у `~/www/releases`, `cache:flush`. База
+`devfalcon_magento` лишається до кроку 9.
+
+**Локальне середовище** вже є (`falcon_cdr` на Mac, див. «Локальний запуск»), окремий дамп dev для Е3 не потрібен.
 
 ## Е3. Вигляд, доставка, оплата — 17 год
 
