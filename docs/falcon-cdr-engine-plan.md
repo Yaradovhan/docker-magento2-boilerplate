@@ -400,6 +400,38 @@ Data patch `ConfigureFalconStore` (як `ConfigureCcpStore` у CCP). Діє в �
 | 3.4 | **Доставка й оплата:** тарифи US (зі сторінки доставки Falcon: Standard безкоштовно від $100 / $8.99, Expedited $14.99, Overnight $29.99), без Канади (прибрати «Canada Post Next Day»); PayPal з Apple Pay і Google Pay; купон 10 % за підписку **[замовник: купон]**; на dev по замовленню кожним способом | |
 | 3.5 | **Окремо від CDR:** прибрати трекінг CDR (GTM `GTM-P4LQC89D`, GA4 `G-QC7F3RFW14`, Meta, Reddit, Google Ads, Klaviyo CDR), meta DBC у head; до ID Falcon сайт працює без трекінгу | `docs/falcon-site-findings.md` |
 
+#### Стан 3.1 за `docs/FALCON_THEME_HANDOFF.md` (2026-11-27, локально)
+
+- Крок 0 погоджено: дочірня `Magelab/falcon` на `Magelab/cdr`, лише перекриття. Відповіді: бренд «American», повернення
+  **30 днів**, попап «save up to 23%» лишається, телефон — пізніше, Inter 800/900 — з rsms/inter v3.19 (OFL).
+- Токени за таблицею handoff (`redesign/_tokens.less`): hover/дрібний акцент `#B8241D`, текст `#5D5D5D`, фон `#F7F7F7`,
+  рамки `#EEE`/`#E5E5E5`; IBM Plex Mono → Inter (eyebrow 800 uppercase), Plex більше не вантажиться; preload Inter 900.
+- Головна (крок `sql/60`, повна розмітка блоків): pill «▲ YOUR AMERICAN BRAKE SPECIALIST», H1 72/900, блок вибору авто в
+  темному склі («Select Your Vehicle for Perfect Fit», «SEARCH →»), чипи на фото, картки комплектів з ✓ і «Shop … →»,
+  мозаїка (фото / фото / світла / акцентна), чорний About, відгуки з ★ і аватаркою, чорний футер. Меню: Catalog + Wholesale.
+- Шаблони CDR зроблено налаштовуваними замість копій: колонки футера — аргумент `columns` (Falcon: SHOP / SUPPORT / COMPANY
+  з макета; Warranty → сторінка повернень, FAQ → Customer Service до 4.2).
+- Червоний CDR на картці товару (`@pdp-red`) → токен Falcon. `setup:static-content:deploy` теми — чисто.
+- **Лишилось / помітити:** телефон у футері й «Ask a brake specialist» (з'являться з конфігу); «Read all reviews» прибрано —
+  сторінки відгуків немає; на картці товару нижній ряд довіри CMS без іконок (медіа CDR) і опис «Mississauga» — 4.3/4.4;
+  плитки підкатегорій без фото — 4.4; #d82731 у garage / старому пошуку (майже як червоний Falcon).
+
+#### Стан 3.2 (2026-11-27, локально; на dev — з наступним деплоєм + `build.sh apply dev 65`)
+
+- ✅ **JSON-LD головної** (`HomeStructuredData`): назва, телефон, адреса беруться зі Store Information (Falcon Performance
+  Brakes, 1170 101st Street, Bay Harbor Islands, FL 33154, US), логотип і рік заснування — аргументи layout. Тема Falcon:
+  `logo-falcon.png`, року немає (у CDR 2004). Порожні поля не виводяться, тож телефон з'явиться, щойно його внесуть у конфіг.
+- ✅ **Картка товару:** перша картка довіри «🚚 Free US shipping / On orders over $100» замість «🍁 Canadian company /
+  Ships from Ontario» (шаблон у темі Falcon). Номер CDR 1-877-251-4372 у «Ask a brake specialist» прибрано: телефон тепер
+  аргумент `specialist_phone`, у Falcon порожній, тож посилання ховається.
+- ✅ **Сторінки авто** (23 363 рядки): meta title « | Falcon Performance Brakes» (якщо вміщається в 60 символів), опис
+  «… free US shipping over $100». Шаблони в `RowFactory`, наявні рядки переписує крок `sql/65-falcon-vehicle-pages.sql`.
+- ✅ `pub/llms.txt` — Falcon, US, посилання на falconbrakes.com (без телефону й року).
+- Футер (`your@email.ca`) і 404 («catalogue … across Canada») — уже через `i18n/en_US.csv` теми.
+- **Лишилось:** телефон і чат **[замовник]** (кнопка «Live chat» досі відкриває Zendesk CDR); картка «90-day returns /
+  Wrong fit? Free swap» — політика CDR, підтвердити в замовника (сторінка Returns — 4.2); фото DBC у
+  `category/products.phtml` і в «My product reviews» — 4.4.
+
 ## Е4. Контент і фото — 16 год
 
 | # | Крок | Звідки |
