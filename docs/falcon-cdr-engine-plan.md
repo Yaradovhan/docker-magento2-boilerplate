@@ -88,6 +88,75 @@ Falcon стає клоном CDR, як Canadian Car Parts (`~/www/prj/docs/launc
 | 1.5 | Справжній IP покупця: `CF-Connecting-IP` у LiteSpeed і Magento (замовлення, fraud-перевірки, логи) |
 | 1.6 | Перемкнути NS у GoDaddy у вікно з мінімальним трафіком; перевірити сайт, пошту, SSL |
 
+**Стан 1.1 (2026-11-27): ✅.** Домен у GoDaddy акаунта MageLab (DNSSEC вимкнено, переспрямувань немає, пошти немає —
+MX / SPF / DKIM відсутні). Зона `falconbrakes.com` додана в Cloudflare акаунт `c1568219…` (поруч CDR / CCP / CBP /
+magelab.dev), план Free, статус pending до зміни NS. Записи (звірено `dig @corey.ns.cloudflare.com`):
+A `@` і A `dev` → 148.113.220.215 (proxied), CNAME `www` → `falconbrakes.com` (proxied),
+TXT `@` google-site-verification (DNS only). `_domainconnect` (службовий GoDaddy) не перенесено.
+NS Cloudflare: `corey.ns.cloudflare.com`, `susan.ns.cloudflare.com` — у GoDaddy ще **не** міняли (крок 1.6, після 1.2–1.5).
+`dev.falconbrakes.com` proxied: перед Full (strict) перевірити, чи потрібен і чи є на сервері сертифікат.
+Налаштування онбордингу Cloudflare за замовчуванням: AI-боти Allow, Bot Preference Sync увімкнено (дописує robots.txt) —
+переглянути в 1.3 разом із правилами CDR.
+
+**Стан 1.2 (2026-11-27): ✅ у Cloudflare, сервер — на запуску.**
+- SSL **Full (strict)**; Always Use HTTPS — on; Minimum TLS 1.2. HSTS не вмикали.
+- Origin certificate не потрібен: на проді валідний Let's Encrypt (cPanel AutoSSL) `falconbrakes.com` + `www`
+  до 16.02.2027; AutoSSL продовжує його й за Cloudflare (HTTP-01 іде через проксі).
+- Transform Rule **`origin-token`** (Request Header, усі запити, Set static `X-Origin-Token`) — Active. Токен 48 символів
+  лише в `docs/local-access.local.md` (вставлено в правило вручну, значення звірено).
+- **На запуску (Е5, робить власник проду):** той самий токен у `~/www/shared/.origin_token` (600) на проді, потім
+  деплой — CI (крок 4b) впише його в `pub/.htaccess`. Раніше не ставити: поки NS не на Cloudflare, лок віддав би 403.
+  Старий код Falcon на проді заголовок ігнорує.
+- `dev.falconbrakes.com` (A, proxied) — на сервері лише заглушка cPanel і сертифікат dbcbrakes → після NS буде 526.
+  Запис треба видалити (не видалено: чекає підтвердження).
+
+**Стан 1.3 (2026-11-27): ✅.** Перенесено з зони CDR (Free: 5 custom + 1 rate limit):
+1. **Block scrapers** — UA `meta-externalagent`, IP 161.153.113.113, UA `AionBot` (у CDR — два правила) → Block.
+2. **Challenge multi-filter crawls** — вираз CDR 1:1 (`.html` + `year=` + ще один фільтр, не known bot, без cookie
+   сесії Magento), referer `falconbrakes.com` → Managed Challenge.
+3. **Block AI crawlers on query URLs** — непорожній query + GPTBot / ClaudeBot / Bytespider / Amazonbot / CCBot /
+   PerplexityBot → Block.
+4. **Rate limit** (нове, у CDR немає): POST на `loginPost` / `createpost` / `forgotpasswordpost` / `payment-information` /
+   `newsletter/subscriber/new` — 5 за 10 с з IP → Block 10 с (на Free інших періодів немає).
+- Skip для Klaviyo (правило 2 CDR) не перенесено: на Falcon Klaviyo вимкнено, IP Klaviyo пропускає origin lock у
+  `.htaccess`, під правила 1–3 Klaviyo не потрапляє. Вільних слотів: 2.
+- Security settings як у CDR: Bot Fight Mode off, Browser Integrity Check on, Continuous script monitoring і Leaked
+  credentials detection увімкнено (було off за замовчуванням).
+- Перевірити після NS (1.6): Security → Events — чи не ловить правило 4 checkout (кілька спроб оплати поспіль).
+
+**Стан 1.4 (2026-11-27): ✅.** У CDR кеш-правил немає — працює стандарт Cloudflare: кешується лише статика за
+розширенням (CSS / JS / картинки / шрифти, з урахуванням Cache-Control сервера), HTML і JSON — ні; сторінки кешує
+LiteMage на сервері (браузеру `no-cache`). Зона Falcon налаштована так само:
+- Caching: Level Standard, Browser Cache TTL 4 год, Always Online off, Crawler Hints off — як у CDR.
+- Speed: Rocket Loader **off** (ламає RequireJS Magento), Early Hints / Speed Brain / Cloudflare Fonts off,
+  HTTP/2, HTTP/2 to Origin, HTTP/3 on — як у CDR.
+- Додано (у CDR немає) Cache Rule **Bypass cache for dynamic Magento paths**: `/checkout`, `/customer`, `/sales`,
+  `/wishlist`, `/rest/`, `/graphql`, `/paypal`, `/stripe`, `/newsletter`, `/review`, `/contact`, `/page_cache` →
+  Bypass. Сьогодні це страховка (їх і так не кешують), але захищає, якщо колись увімкнуть Cache Everything для HTML.
+  Умову за cookie сесії свідомо не додавали — вона вимкнула б кеш статики для всіх із сесією.
+- Після NS: заміна фото товару з тим самим URL → Cloudflare може віддавати старе до max-age; тоді Purge by URL.
+
+**Стан 1.5 (2026-11-27): ✅ без змін коду.** LiteSpeed на сервері вже підставляє IP клієнта із заголовка Cloudflare
+(серверне налаштування WHM): dev `falcon.magelab.dev` за Cloudflare пише в access log і в `quote.remote_ip` справжні
+адреси (не діапазони Cloudflare). Для falconbrakes.com спрацює так само після NS. Підміну заголовка напряму на сервер
+після запуску закриває origin lock (1.2). Запасний варіант, якщо знадобиться: `alternativeHeaders`
+(`HTTP_CF_CONNECTING_IP`) для `Magento\Framework\HTTP\PhpEnvironment\RemoteAddress` у di.xml — тільки разом з origin lock.
+Перевірити після 1.6: `remote_ip` першого замовлення / кошика і access log falconbrakes.com.
+
+**Стан 1.6 (2026-11-27): ✅ NS перемкнено** (раніше, ніж планували, — до запуску нового коду: старий код прода origin
+lock не має, тож без токена нічого не ламається). Запис `dev` видалено. GoDaddy → NS `corey` / `susan` (власник
+зробив сам), реєстр .com оновився 19:37, зона Active 19:39.
+- **Урок:** edge-сертифікат Cloudflare (Universal, Let's Encrypt, `*.falconbrakes.com` + корінь, до 25.02.2027)
+  видався лише 19:42 → ~3 хв HTTPS через Cloudflare давав handshake failure для резолверів, що вже бачили нові NS.
+  Наступного разу (CCP / інші): перед зміною NS поставити записи DNS only і вмикати проксі після Active сертифіката.
+- Перевірено через edge: головна 200 (`server: cloudflare`, `cf-cache-status: DYNAMIC`, LiteMage hit), `http` → 301
+  `https`, `www` → 301 корінь, кошик 200, логін 200, about / blog / contact 200, статика MISS → HIT, robots.txt
+  без доповнень Cloudflare.
+- **Не через Cloudflare:** пошук на проді (`/catalogsearch/result/?q=…`) — 500 і напряму з сервера (21 с) → проблема
+  старого коду / OpenSearch проду, до запуску не чіпаємо (прод — власник).
+- Справжній IP на проді не перевірено (доступ `falcon_prod` закрито); на CDR / dev — працює (див. 1.5).
+- **Е1 завершено.** На запуску лишається тільки `~/www/shared/.origin_token` на проді + деплой (1.2).
+
 ## Е2. Каталог і дані — 18 год
 
 **Результат для клієнта:** dev Falcon працює на каталозі CDR з цінами Falcon. Усе збираємо й перевіряємо на
