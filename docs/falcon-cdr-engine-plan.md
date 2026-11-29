@@ -157,6 +157,16 @@ lock не має, тож без токена нічого не ламаєтьс�
 - Справжній IP на проді не перевірено (доступ `falcon_prod` закрито); на CDR / dev — працює (див. 1.5).
 - **Е1 завершено.** На запуску лишається тільки `~/www/shared/.origin_token` на проді + деплой (1.2).
 
+**Доповнення 1.3 (2026-11-29): правило проти завантаження файлів (дірка з 2.9).** Custom rule 4
+**Block cart file uploads (REST items, custom_options)** → Block:
+`(http.request.method in {"POST" "PUT"} and starts_with(lower(path), "/rest/") and lower(path) contains "carts/" and
+lower(path) contains "/items") or starts_with(lower(path), "/media/custom_options")`.
+Вебшели йшли через REST cart items (`file_info` у custom options, base64); тіло запиту на Free не перевірити, тож блокуємо
+сам шлях. Фронт Luma / CDR товари в кошик через REST не додає (код і логи dev — 0 таких запитів), checkout-ендпоінти
+(`estimate-shipping-methods`, `payment-information`) не зачеплено. Перевірено: POST / PUT `…/carts/…/items` (і в іншому
+регістрі) та `/media/custom_options/…` → 403 від Cloudflare; головна, кошик 200. Custom rules 4/5, вільний слот 1.
+Якщо колись з'явиться інтеграція (мобільний застосунок, маркетплейс), що додає товари через REST, — виняток за IP / токеном.
+
 ## Е2. Каталог і дані — 18 год
 
 **Результат для клієнта:** dev Falcon працює на каталозі CDR з цінами Falcon. Усе збираємо й перевіряємо на
@@ -485,6 +495,17 @@ Data patch `ConfigureFalconStore` (як `ConfigureCcpStore` у CCP). Діє в �
   сторінки відгуків немає; на картці товару нижній ряд довіри CMS без іконок (медіа CDR) і опис «Mississauga» — 4.3/4.4;
   плитки підкатегорій без фото — 4.4; #d82731 у garage / старому пошуку (майже як червоний Falcon).
 
+#### Картки товарів як на старому Falcon (2026-11-29, локально; на dev — з деплоєм)
+
+- Категорії, колекції, пошук, сторінки авто: сіра картка `#F7F7F7`, рамка `#CCC`, тінь і зум фото при наведенні, ціна
+  окремим рядком, «Add to Cart» `#B92D27` → `#D9362E` при наведенні (як на проді; токени `@falcon-cta*`), серце wishlist
+  поруч, без червоної смуги CDR під фото. На десктопі тип деталі й нотатка — панель під карткою при наведенні.
+- Шаблони CDR лише розширено (без копій у тему): чипи + нотатка в обгортці `.product-item-attributes`; сторінки авто
+  й колекції виводять дочірній блок `addto` (як категорія), тема Falcon додає його на сторінки авто з одним wishlist.
+- «TAXES AND S/H INCLUDED» (CDR, Канада) → «FREE US SHIPPING OVER $100» (i18n теми): у Falcon доставка до $100 платна.
+- **Помічено:** у configurable-товарів у індексі цін `price = 0`, тож бейдж «-25%» і закреслена ціна на картках не
+  показуються (так само в CDR); на проді Falcon бейдж є.
+
 #### Стан 3.2 (2026-11-27, локально; на dev — з наступним деплоєм + `build.sh apply dev 65`)
 
 - ✅ **JSON-LD головної** (`HomeStructuredData`): назва, телефон, адреса беруться зі Store Information (Falcon Performance
@@ -501,6 +522,42 @@ Data patch `ConfigureFalconStore` (як `ConfigureCcpStore` у CCP). Діє в �
   Wrong fit? Free swap» — політика CDR, підтвердити в замовника (сторінка Returns — 4.2); фото DBC у
   `category/products.phtml` і в «My product reviews» — 4.4.
 
+#### Стан 3.3 (2026-11-29, dev ✅ — `build.sh apply dev 20`)
+
+- Відправник усіх листів — Falcon (`Falcon Sales` / `Falcon Support` / `Falcon Performance Brakes` <info@falconbrakes.com>,
+  `FALCON_EMAIL` у `build.sh`, справжню адресу дасть замовник), форма контактів і `orderemail` — туди ж; `copy_to` усіх
+  листів продажу порожні (кроком 20 з 26.11). Шаблони листів теми (`crossdrilledrotors/theme/Magento_Sales/email`) без
+  CDR / DBC / Canada; логотип листа — `Magelab/falcon/Magento_Email/web/logo_email.png`.
+- **Лист замовлення → повний шаблон Magento**, як на старому Falcon: CDR у конфігу ставить шаблон БД 22 (Thanking_Catalog
+  `cross_email_template`: лише товари й кількість, без адрес, оплати, цін і суми). Крок 20 видаляє
+  `sales_email/order/template` і `guest_template`. Тема листа «Your Falcon Performance Brakes order confirmation».
+- `tax/sales_display/grandtotal` = 0: один рядок «Grand Total» у листах, замовленнях і інвойсах, як у кошику (було
+  Excl. / Tax $0 / Incl. — так і на старому Falcon).
+- Перевірено рендером листа реального замовлення на dev без відправки (пошта dev вимкнена в env.php,
+  `system/smtp/disable = 1`). Поля оплати Payment Services перекладаються («Payment Type», «Card Ending in»…); сирі ключі
+  `cc_type` / `cc_last_4` бачиш лише в CLI-рендері без завантаження перекладів області.
+- **Лишилось:** авто в листі й інвойсі (функція CDR) — на тестовому замовленні з авто в 3.4; адреса відправника
+  **[замовник]**.
+
+#### Стан 3.4 (2026-11-29): доставка ✅ (Expedited — після деплою модуля), оплата ⏳
+
+- **Доставка за сторінкою Falcon `/shipping-info`** (крок `sql/22-falcon-shipping.sql`, лише США):
+  Standard «3-7 business days» — table rate за сумою після знижок: $8.99 до $100, $0 від $100; Expedited «2-3 business
+  days» $14.99 за замовлення; Overnight «1 business day» $29.99 за замовлення. Вимкнено CDR: Canada Post Next Day,
+  Expedited CA/VN $59.99, International $250, Free Shipping (замінено table rate), Iwmart $229.99 (віддалені провінції
+  Канади). На старому Falcon (дамп 07.2026) для США були лише Free від $100 і «US Expedited» $14.99 **за товар**, без
+  $8.99 і Overnight — сторінку доставки конфіг не виконував.
+- `flatrate3..5` у базі — залишок розширення старого Falcon, якого в коді CDR немає (метод просто не з'являвся) →
+  новий модуль **`Magelab_ShippingRates`** (`modules/module-shipping-rates`, carrier `magelab_expedited`: ціна за
+  замовлення або за товар, країни, налаштування в Stores → Shipping Methods). `composer require` + `config.php`.
+  Перевірено локально через `Shipping::collectRates` ($41.12 / $99.99 / $100 / $256.21 — усі три методи, поріг вірний);
+  на dev Standard і Overnight уже працюють через REST кошика, Expedited — після деплою.
+- **Оплата:** на dev способів оплати 0. CDR тримає оплату на Payment Services; у базі лишались merchant ID CDR
+  (`payment/payment_methods/*`) — видалено на dev, крок 10 тепер їх чистить. Falcon на проді приймає оплату через
+  Payment Services (замовлення 26.10: `payment_services_paypal_hosted_fields`, production) — потрібні **ключі Commerce
+  Services і merchant ID Falcon з проду** (власник проду), для dev — sandbox. Тоді PayPal + картки + Apple Pay / Google Pay.
+- Лишилось: оплата; купон 10 % **[замовник]**; тестові замовлення кожним способом (і авто в листі з 3.3).
+
 ## Е4. Контент і фото — 16 год
 
 | # | Крок | Звідки |
@@ -509,6 +566,23 @@ Data patch `ConfigureFalconStore` (як `ConfigureCcpStore` у CCP). Діє в �
 | 4.2 | Сторінки Shipping / Returns / Warranty / Terms для US, About Us. У проді Falcon Returns / Warranty / Terms / FAQ / Privacy зараз порожні; About / Contact / Shipping — є (`MageLab_FalconContent`) | |
 | 4.3 | Описи товарів і нотатки: 190 тис. описів CDR кажуть «склад у Канаді» → генератор CDR з формулюваннями Falcon (`--samples` на вибірці) | CCP 2.7 |
 | 4.4 | Фото Falcon на товарах, у фільтрах і колекціях (коробки FALCON EVO замість DBC); фото комплектів з правильною кількістю роторів — безкоштовно | медіа Falcon за SKU |
+
+#### CMS-блоки опису товару без DBC / CDR (2026-11-29, dev ✅ — `build.sh apply dev 62`; банери — з деплоєм)
+
+- **Банери DBC** «Other Brakes kits available for your vehicle» (`banner1-5.jpg`, DBC Black Drill Slot / Koted /
+  Stainless / Drilled / Silver) вшиті в `crossdrilledrotors/theme/…/product/view/attribute.phtml`, видно при переході
+  з категорії → аргумент `show_kit_banners`, у темі Falcon `false` (`Magento_Catalog/layout/catalog_product_view.xml`).
+- **Блоки серій за префіксом SKU** (111 блоків) брали картинки з `https://www.crossdrilledrotors.ca/media/…` (самі
+  картинки Falcon: Evo pads, EVO rotor modules, break-in) → 41 файл скопійовано в `pub/media/wysiwyg/falcon-desc/`
+  на dev, крок `sql/62-falcon-cms-blocks.sql` переписує посилання на `/media/wysiwyg/falcon-desc/…`. **На запуску:**
+  папку `wysiwyg/falcon-desc` перенести в медіа проду (разом із рештою медіа).
+- Биті й на CDR `BRAKE-PAD-MODULE-2.jpg` / `Mobile-brake-rotor-module-3.jpg.jpg` → `desktop_ceramic.jpg` /
+  `brake-rotor-module-3.jpg`. З `ceramic-` / `kevlar-pads-description` і `g3000-description` прибрано `dbc-1` / `dbc-4`.
+  Категорія «Premium X-Coated Brake Kits»: `page_108` (DBC) → `page_115`.
+- Вимкнено (ніде не рендеряться або лише DBC): базові блоки серій без суфікса, `product-details-page`,
+  `product_pageright_block`, `cms-footer`, `cms-customer-login` (фото супорта DBC на сторінці входу; фото Falcon — коли
+  дасть замовник). Бекап таблиці на dev: `~/cms_block-before-62-20261129-1430.sql.gz`.
+- Перевірено на dev: CER-0001, BC-60001000-K, вхід — 0 посилань на CDR, 0 DBC; усі 39 локальних картинок 200.
 
 ## Е5. Запуск — 5 год
 

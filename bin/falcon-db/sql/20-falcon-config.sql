@@ -73,3 +73,13 @@ WHERE path = 'design/footer/copyright' AND scope <> 'default';
 -- No order / invoice / shipment copies to CDR or DBC inboxes
 UPDATE core_config_data SET value = NULL
 WHERE path LIKE 'sales_email/%/copy_to' OR path = 'checkout/payment_failed/copy_to';
+
+-- Order confirmation: the full Magento template (addresses, payment, shipping, prices, totals) as on Falcon
+-- prod. CDR points it at DB template 22 (Thanking_Catalog "cross_email_template": items and qty only).
+DELETE FROM core_config_data
+WHERE path IN ('sales_email/order/template', 'sales_email/order/guest_template');
+
+-- Orders, emails, invoices: one grand total line, like the cart (US store, no tax charged)
+INSERT INTO core_config_data (scope, scope_id, path, value) VALUES
+  ('default', 0, 'tax/sales_display/grandtotal', '0')
+ON DUPLICATE KEY UPDATE value = VALUES(value);

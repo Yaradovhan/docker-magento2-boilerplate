@@ -14,6 +14,7 @@ DELETE FROM core_config_data WHERE
   OR path LIKE 'payment/vm/%'
   OR path LIKE 'payment_services/%'
   OR path LIKE 'payment/payment_services%'
+  OR path LIKE 'payment/payment_methods/%'
   OR path LIKE 'services_connector/%'
   OR path LIKE 'paypal/%';
 
