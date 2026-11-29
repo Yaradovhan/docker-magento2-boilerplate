@@ -79,7 +79,9 @@ WHERE path LIKE 'sales_email/%/copy_to' OR path = 'checkout/payment_failed/copy_
 DELETE FROM core_config_data
 WHERE path IN ('sales_email/order/template', 'sales_email/order/guest_template');
 
--- Orders, emails, invoices: one grand total line, like the cart (US store, no tax charged)
+-- Orders, emails, invoices: one grand total line, like the cart; no "Tax $0.00" row in the cart
+-- (US store, no tax charged)
 INSERT INTO core_config_data (scope, scope_id, path, value) VALUES
-  ('default', 0, 'tax/sales_display/grandtotal', '0')
+  ('default', 0, 'tax/sales_display/grandtotal', '0'),
+  ('default', 0, 'tax/cart_display/zero_tax', '0')
 ON DUPLICATE KEY UPDATE value = VALUES(value);
