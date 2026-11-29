@@ -584,6 +584,14 @@ Data patch `ConfigureFalconStore` (як `ConfigureCcpStore` у CCP). Діє в �
   дасть замовник). Бекап таблиці на dev: `~/cms_block-before-62-20261129-1430.sql.gz`.
 - Перевірено на dev: CER-0001, BC-60001000-K, вхід — 0 посилань на CDR, 0 DBC; усі 39 локальних картинок 200.
 
+#### LiteMage (2026-11-29, dev ✅)
+
+- Docroot Falcon — `current/pub`, а `LiteMage on` у CDR стоїть у кореневому `.htaccess` → для Falcon сервер не
+  передавав `X-LITEMAGE`, модуль LiteMage був вимкнений: HTML кешувався як публічний (`max-age=86400` у браузері),
+  очищення Magento не доходили (звідси `rm -rf ~/lscache`). Так само й на живому falconbrakes.com.
+- `LiteMage on` додано в `pub/.htaccess`: на dev `X-LITEMAGE=1`, браузеру `no-cache`, `hit,litemage`,
+  `cache:flush full_page` очищає. **На запуску** перевірити ці заголовки на falconbrakes.com.
+
 ## Е5. Запуск — 5 год
 
 | # | Крок |

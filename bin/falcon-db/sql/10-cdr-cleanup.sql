@@ -114,6 +114,14 @@ WHERE path IN ('design/head/includes', 'design/footer/absolute_footer') AND valu
 --    per-user roles and grid bookmarks. A new Falcon admin is created via CLI.
 -- ---------------------------------------------------------------------------
 DELETE FROM authorization_role WHERE role_type = 'U';
+-- The built copy has no admin group and no ACL rules: a user created via admin:user:create gets
+-- parent role 1 and the first login fails ("Parent Role id 1 does not exist"). Core "Administrators", full access.
+INSERT INTO authorization_role (role_id, parent_id, tree_level, sort_order, role_type, user_id, user_type, role_name)
+VALUES (1, 0, 1, 1, 'G', 0, '2', 'Administrators')
+ON DUPLICATE KEY UPDATE parent_id = 0, tree_level = 1, role_type = 'G', user_id = 0, role_name = 'Administrators';
+DELETE FROM authorization_rule WHERE role_id = 1;
+INSERT INTO authorization_rule (role_id, resource_id, privileges, permission)
+VALUES (1, 'Magento_Backend::all', NULL, 'allow');
 
 -- ---------------------------------------------------------------------------
 -- 6. Test products on CDR prod (parent + its fitment children) and their URLs.
