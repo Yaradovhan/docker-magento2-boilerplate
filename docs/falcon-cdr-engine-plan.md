@@ -592,6 +592,17 @@ Data patch `ConfigureFalconStore` (як `ConfigureCcpStore` у CCP). Діє в �
 - `LiteMage on` додано в `pub/.htaccess`: на dev `X-LITEMAGE=1`, браузеру `no-cache`, `hit,litemage`,
   `cache:flush full_page` очищає. **На запуску** перевірити ці заголовки на falconbrakes.com.
 
+#### Мобільна PDP і тексти товарів (2026-11-29)
+
+- **Тексти:** усі 190 943 товари (description + short_description) закінчувались «Shipped from our Mississauga warehouse,
+  with duties and taxes included.» → «Free shipping across the USA on orders over $100.»: генератор (`Wording`
+  closingLine у di.xml модуля virtual-catalog) і крок `sql/66-falcon-product-texts.sql` (dev ✅, 381 886 рядків, ~3 хв;
+  пошуковий індекс підтягує cron). Інших канадських / CDR / DBC фраз в описах немає.
+- **Мобільна PDP:** картки довіри (`product_content`) — сітка 2×2 замість чотирьох карток на весь екран; у «Special
+  offers» ціна над кнопкою (порядок у шаблоні CDR навпаки) — тема Falcon, з деплоєм.
+- Лишилось: кнопка чату (Zendesk CDR) накриває правий край «Add to cart» у липкій панелі — вирішиться разом із чатом
+  Falcon **[замовник]**.
+
 ## Е5. Запуск — 5 год
 
 | # | Крок |
