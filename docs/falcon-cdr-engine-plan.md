@@ -558,6 +558,23 @@ Data patch `ConfigureFalconStore` (як `ConfigureCcpStore` у CCP). Діє в �
   Services і merchant ID Falcon з проду** (власник проду), для dev — sandbox. Тоді PayPal + картки + Apple Pay / Google Pay.
 - Лишилось: оплата; купон 10 % **[замовник]**; тестові замовлення кожним способом (і авто в листі з 3.3).
 
+#### Підбір авто: Year → Make → Model → Engine (2026-11-30, запит замовника)
+
+- Порядок списків — налаштування `magelab_vehiclecatalog/finder/level_order` (Stores → Configuration → MageLab →
+  Vehicle Catalog → Vehicle Finder), за замовчуванням як у CDR (Make першим); Falcon — крок
+  `sql/67-falcon-vehicle-finder.sql`. Дані авто, URL сторінок (`/audi/rs6.html?year=&engine=`) і гаражі не змінюються.
+- Код: провайдер опцій фільтрує за будь-якими вже вибраними рівнями (`FitmentOptionsProviderInterface::getOptions`),
+  endpoint `vehiclecatalog/ajax/options` і `garage/vehicle/children` — без прив'язки до порядку; `finder.js`,
+  `preselect.js`, шаблони селектора (головна, collections / vehiclecatalog, CMS, категорія), гараж у шапці (KO) і
+  сторінка «My Garage» беруть порядок із налаштування. Індекс `(year, make, model)` на
+  `magelab_automotive_vehicle_category_map` (setup:upgrade). «View parts» без двигуна вимагає рік і марку.
+- **magepack:** бандли в темі CDR зібрані заздалегідь і містять старі `finder` / `preselect` / `header-vehicle` →
+  оновлено скриптом `bin/patch-magepack.py` (запускати після змін цих модулів).
+- Крок 67 також прибирає заглушку CDR «MAKE / MODEL / YEAR / ENGINE» (тестова категорія без товарів, була пунктом
+  «MAKE» у списку марок) і вимикає її сторінки `make.html`, `make/model.html`.
+- Перевірено локально: юніт-тести (garage, vehicle-catalog, virtual-catalog-automotive — 196 OK), рендер головної
+  (рік першим, 120 років), каскад 2026 → AUDI → RS6 → 4.0L V8 Turbocharged через endpoint. Кліки в браузері — на dev.
+
 ## Е4. Контент і фото — 16 год
 
 | # | Крок | Звідки |
