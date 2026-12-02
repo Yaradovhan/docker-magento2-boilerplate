@@ -556,7 +556,27 @@ Data patch `ConfigureFalconStore` (як `ConfigureCcpStore` у CCP). Діє в �
   (`payment/payment_methods/*`) — видалено на dev, крок 10 тепер їх чистить. Falcon на проді приймає оплату через
   Payment Services (замовлення 26.10: `payment_services_paypal_hosted_fields`, production) — потрібні **ключі Commerce
   Services і merchant ID Falcon з проду** (власник проду), для dev — sandbox. Тоді PayPal + картки + Apple Pay / Google Pay.
-- Лишилось: оплата; купон 10 % **[замовник]**; тестові замовлення кожним способом (і авто в листі з 3.3).
+- Лишилось: оплата; купон 10 % **[замовник]**.
+
+#### Тестові замовлення на dev (2026-12-02) ✅
+
+- Оплата — тимчасово Check / Money order («TEST ONLY», після тесту вимкнено). Шлях як у покупця: вибір авто на головній
+  (2026 AUDI A4) → картка товару SM-1953 (варіант авто підставився сам) → Add to Cart → REST гостьового кошика.
+- 100038573 Overnight $29.99 (3 шт., $256.38) · 100038574 Standard $8.99 ($85.46) · 100038575 Expedited $14.99
+  ($85.46 → $100.45) + інвойс 100033384.
+- **Авто в замовленні:** CDR передає вибраний варіант через приховане поле `carinfo` форми товару
+  (`pdp-vehicle-fit.js`) → `Thanking_Catalog` пише «Car Info» в `additional_options` рядка, плюс «Note» сумісності й
+  атрибути варіанта (Make / Model / Year / Trim). Є в замовленні, листі замовлення, листі інвойсу і PDF інвойсу ✅.
+- **Знайдено:**
+  - ✅ лист інвойсу (`crossdrilledrotors/theme/Magento_Sales/email/invoice_new*.html`) — політика CDR («Cross Drilled
+    Rotors guarantees 100% fitment…», без повернень обробленого, 50 % за скасування) → «Fitment» і «Returns» Falcon
+    (30 днів, адреса пошти магазину); остаточне формулювання **[замовник]**;
+  - ✅ Terms and Conditions у checkout (`checkout_agreement` 1, обов'язкова галочка) — текст CDR («provinces», доставка
+    «before tax») → текст Falcon кроком `sql/68-falcon-checkout-terms.sql` (dev ✅); правиться в Stores → Terms and
+    Conditions **[замовник]**;
+  - PDF інвойсу: адреса — крок 68 ✅; логотип — завантажити в адмінці (Sales → Invoice and Packing Slip Design), це медіа;
+  - той самий товар, доданий двічі, стає окремими рядками по 1 шт. (так у CDR: `additional_options` додаються після
+    порівняння рядків кошика).
 
 #### Підбір авто: Year → Make → Model → Engine (2026-11-30, запит замовника)
 
@@ -573,7 +593,8 @@ Data patch `ConfigureFalconStore` (як `ConfigureCcpStore` у CCP). Діє в �
 - Крок 67 також прибирає заглушку CDR «MAKE / MODEL / YEAR / ENGINE» (тестова категорія без товарів, була пунктом
   «MAKE» у списку марок) і вимикає її сторінки `make.html`, `make/model.html`.
 - Перевірено локально: юніт-тести (garage, vehicle-catalog, virtual-catalog-automotive — 196 OK), рендер головної
-  (рік першим, 120 років), каскад 2026 → AUDI → RS6 → 4.0L V8 Turbocharged через endpoint. Кліки в браузері — на dev.
+  (рік першим, 120 років), каскад 2026 → AUDI → RS6 → 4.0L V8 Turbocharged через endpoint. На dev (2026-12-02) ✅: каскад, відновлення вибору, Reset, пошук без двигуна,
+  гараж у шапці; поля біліють по кроках (доступні — білі, заблоковані — сірі).
 
 ## Е4. Контент і фото — 16 год
 
