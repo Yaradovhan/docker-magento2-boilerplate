@@ -668,7 +668,8 @@ Data patch `ConfigureFalconStore` (як `ConfigureCcpStore` у CCP). Діє в �
 - **Плитки фільтрів PLP** (позиція, тип, обробка ротора, покриття, матеріал колодок, рівень, тип комплекту): 29 swatch-картинок, у базі є (`eav_attribute_option_swatch`), а файлів у `pub/media/attribute/swatch/` на dev не було, тож Magento віддавав `src=""`. Залито з локальної копії CDR; 4 картинки матеріалу колодок (коробки з логотипом DBC) замінені на нейтральні: колодки з коробки OE Formula на кольоровій підкладці (червоний, чорний, зелений, синій).
 - **Картинки категорій** (29 шт., `catalog/category/*.jpg`, на dev не було жодної): зібрані 900×506 на білому з нейтральних фото (swatch, `collection-*.jpg` теми, фото комплектів Falcon).
 - **Логін**: крок 71.
-- **Запуск (5.x):** ці файли є лише в `shared/pub/media` dev → скопіювати на прод `attribute/swatch/` і `catalog/category/` (rsync з dev).
+- **Картинки описів товарів (2026-12-03, від клієнта, під новий шрифт і кольори):** 14 десктоп + 14 мобільних (`Falcon-description-images*.zip`, з PSD) → `wysiwyg/falcon-desc/assets/` під тими самими назвами, тож блоки описів не змінювались. Стиснуті: десктоп 1600 px, мобільні 780 px, прогресивний JPEG (6,7 МБ). Старі назви колодок (`desktop carbon.jpg`, `desktop-carbon.jpg` → Carbon = PAD-MODULE-1; `desktop ceramic.jpg`, `desktop_ceramic.jpg` → Ceramic = PAD-MODULE-2) і `Mobile-brake-rotor-module-4_1.jpg` перезаписані новими. Старі файли — `falcon-desc/assets-old-20261203/`. `desktop Brake Calipers.jpg` і `evo-track.png` (блок `black-xd-description-r`) нових версій не мають. Описи колодок — крок 72: Carbon → модуль 1, Ceramic → 2, Kevlar → 3, OE Formula і Semi-Metallic → 4 (Evo Metallic); перевірено на CARB-0001, CER-0004, KEV-0004, OEF-0004, SM-0004.
+- **Запуск (5.x):** ці файли є лише в `shared/pub/media` dev → скопіювати на прод `attribute/swatch/`, `catalog/category/` і `wysiwyg/falcon-desc/assets/` (rsync з dev).
 
 ## Е5. Запуск — 5 год
 
