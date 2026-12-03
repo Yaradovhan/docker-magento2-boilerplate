@@ -641,6 +641,28 @@ Data patch `ConfigureFalconStore` (як `ConfigureCcpStore` у CCP). Діє в �
 - Лишилось: кнопка чату (Zendesk CDR) накриває правий край «Add to cart» у липкій панелі — вирішиться разом із чатом
   Falcon **[замовник]**.
 
+#### Аудит Е4 на dev (2026-12-02, read-only)
+
+- **4.3 тексти товарів** — ✅ (крок 66).
+- **4.4 фото товарів:** усі configurable-товари використовують лише 66 файлів (фото серій за типом: `xdb-k.jpg`,
+  `sm.jpg`…) — і вони вже Falcon (логотип, коробки FALCON EVO), DBC немає ✅. Бракує файлу `/w/h/wheel_hubs.jpg`
+  (посилаються **27 470** товарів, маточини; у папці є `wheel-hub-bearings.jpg`, `wheel-bearings.jpg`) і трьох
+  `22013_tm_*_ang.jpg` (по 1 товару). Лишаються: плитки підкатегорій без фото (29 категорій мають image), фото DBC у
+  `category/products.phtml` і «My product reviews», іконки ряду довіри на PDP (медіа CDR), фото на сторінці входу.
+- **4.1 CMS-блоки:** блоки головної чисті (збіги «cdr» — лише CSS-класи `cdr-…`). Слово DBC у 7 блоках опису серій
+  (`ceramic-` / `kevlar-` / `oef-` / `semi-met-pads-`, `slotted-grey-`, `bearings-`, `drums-description`) і логотип
+  DBC у блоці `footer` (41).
+- **4.2 сторінки:** усі CMS-сторінки dev — CDR (титули «- CrossDrilledRotors.ca», About «Canadian…», Shipping /
+  Terms / Privacy / Returns про Канаду, сторінки брендів XDR / DBC, `wholesale`, `automotive-brake-performance-hub`).
+  На живому falconbrakes.com є тексти Falcon: About (`/about-us`, ~3 тис. символів, але title «…in Canada»), Shipping
+  (`/shipping-info`), Contact, Terms (~16 тис.), Customer Service; **Returns, Warranty, FAQ, Privacy — порожні**.
+
+#### Сторінки й блоки (2026-12-02, кроки 69–70, на dev)
+
+- **69** `69-falcon-cms-pages.sql` генерує `bin/falcon-db/gen-cms-pages.py` з `bin/falcon-db/content/pages/<identifier>.html` (шапка-коментар: title, meta, source). Ті самі identifier, що в CDR, тож меню, футер і редиректи кроку 50 працюють. Тексти: About і Shipping — з falconbrakes.com; Terms — адаптовані під США (Флорида, Miami-Dade, USD); **чернетки для клієнта**: Returns & Warranty, FAQ (customer-service), Privacy, як оформити гуртове. Плюс enable-cookies, H1 = `content_heading` (= title), break-in без LUK. Вимкнено 9 сторінок CDR; 301 `contact-us` → `contact` і `home` → `/`. Посилання `{{store direct_url}}` (`url` додає `/` у кінці). Стилі `.falcon-page` — у `Magelab/falcon` `_extend.less`, з'являться після деплою.
+- **70** `70-falcon-cms-blocks.sql`: DBC → Falcon у 7 блоках описів (колодки, ротори, підшипники, барабани), лого DBC у блоці `footer` → `wysiwyg/falcon-logo.png`.
+- Контент самої сторінки `home-page` — CDR (Канада, DBC), але не показується: головну тема збирає з блоків `cdr_home_*`.
+
 ## Е5. Запуск — 5 год
 
 | # | Крок |
