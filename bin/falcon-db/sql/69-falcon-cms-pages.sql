@@ -3,70 +3,257 @@
 -- Same identifiers as CDR's pages, so menu, footer and the old Falcon redirects (step 50) keep working.
 -- Texts: About and Shipping from falconbrakes.com; Terms adapted from falconbrakes.com for the US store;
 -- Returns & Warranty, FAQ, Privacy and the wholesale how-to are DRAFTS for the client (live pages are empty).
--- Layout 1column + the theme's .falcon-page styles (Magelab/falcon _extend.less). After applying: flush the cache.
+-- Layout 1column + the theme's .falcon-page styles (Magelab/falcon _extend.less); About and Wholesale are the client's
+-- own full-width pages (cms-full-width, scoped .fba / .fbw styles and scripts). After applying: flush the cache.
 -- Idempotent.
 
--- about-us: falconbrakes.com/about-us (2026-12-02), shipping line aligned with the shipping page
-UPDATE cms_page SET title = 'About Falcon Performance Brakes', content_heading = 'About Falcon Performance Brakes', meta_title = 'About Us | American Brake Parts Specialist | Falcon Performance Brakes', meta_description = 'Falcon Performance Brakes is an American brake parts specialist: performance and replacement brake kits, rotors and pads for cars, trucks and SUVs, shipped across the USA.', meta_keywords = NULL, page_layout = '1column', is_active = 1, content = '<div class="falcon-page">
-<p><img src="{{media url="wysiwyg/about-hero-bg.jpg"}}" alt="About Falcon Performance" loading="lazy"></p>
+-- about-us: the client's About Us page (Falcon-About-Us-Page.zip, 2026-12-03): own H1, scoped .fba styles and script; Inter comes from the theme, links via {{store direct_url}}, Black XD card shows the black rotor (catalog xdb-r.jpg)
+UPDATE cms_page SET title = 'About Falcon Performance Brakes', content_heading = 'About Falcon Performance Brakes', meta_title = 'About Us | American Brake Parts Specialist | Falcon Performance Brakes', meta_description = 'Falcon Performance Brakes: American brake parts specialist with 15+ years of expertise. Sport and replacement brake kits treated and assembled in the USA, free shipping over $100, 30-day returns.', meta_keywords = NULL, page_layout = 'cms-full-width', is_active = 1, content = '<style>
+.fba{--red:#D9362E;--red-dk:#B02A23;--ink:#111;--body:#555;--muted:#666;--line:#EAEAEA;--soft:#F7F7F7;--pink:#FCEBEA;
+  font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased;line-height:1.5}
+.fba *,.fba *::before,.fba *::after{box-sizing:border-box}
+.fba h1,.fba h2,.fba h3,.fba p{margin:0}
+.fba a{color:var(--red)}
+.fba [hidden]{display:none !important}
+.fba .wrap{max-width:1200px;margin:0 auto;padding-left:40px;padding-right:40px}
+.fba .row{display:flex;flex-wrap:wrap}
+.fba .eyebrow{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--red)}
+.fba .h2{margin-top:12px;font-size:40px;font-weight:800;letter-spacing:-.02em;line-height:1.15}
+.fba .lead{margin-top:14px;font-size:17px;color:var(--body);line-height:1.6;max-width:640px}
+.fba .btn{display:inline-flex;align-items:center;gap:10px;height:54px;padding:0 28px;background:var(--red);color:#fff !important;border-radius:8px;font-weight:700;font-size:16px;text-decoration:none;transition:background .15s,transform .15s}
+.fba .btn:hover{background:var(--red-dk);transform:translateY(-1px)}
+.fba .btn-ghost{display:inline-flex;align-items:center;height:54px;padding:0 24px;border:1px solid rgba(255,255,255,.3);color:#fff !important;border-radius:8px;font-weight:600;font-size:16px;text-decoration:none}
 
-<span class="falcon-page__eyebrow">American automotive premium &amp; brake parts specialist</span>
-<p class="falcon-page__lead">Over 15 years of car enthusiasm and automotive expertise, delivering low prices and great customer service.</p>
+/* hero */
+.fba .hero{position:relative;background:#0b0b0b url(''{{media url="wysiwyg/falcon-about/about-hero.jpg"}}'') center/cover no-repeat;color:#fff}
+.fba .hero::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(10,10,10,.92) 0%,rgba(10,10,10,.78) 45%,rgba(10,10,10,.25) 100%)}
+.fba .hero-in{position:relative;padding-top:120px;padding-bottom:120px}
+.fba .pill{display:inline-flex;background:rgba(217,54,46,.18);color:#FF6B63;font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:8px 14px;border-radius:999px}
+.fba .hero h1{margin-top:22px;font-size:60px;line-height:1.04;font-weight:800;letter-spacing:-.03em;max-width:720px}
+.fba .hero p{margin-top:22px;font-size:19px;line-height:1.6;color:#D0D0D0;max-width:560px}
 
-<h2>Who we are</h2>
-<p>Falcon Performance Brakes was established by Americans for Americans. As car enthusiasts and automotive part specialists for over 15 years, you can be sure our team will give you the low prices and customer service you deserve.</p>
-<p>We are your source for replacement and high performance brake parts online in the United States. Our mission is to help you, so we work hard to get you everyday low prices on high quality products for your car, truck or SUV.</p>
+/* stats */
+.fba .stats{margin-top:-56px;position:relative;z-index:2}
+.fba .stats-box{background:#fff;border-radius:16px;box-shadow:0 24px 60px rgba(17,17,17,.12);display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.fba .stat{padding:30px 28px}
+.fba .stat+.stat{border-left:1px solid #EEE}
+.fba .stat b{display:block;font-size:34px;font-weight:800;letter-spacing:-.03em;line-height:1.1}
+.fba .stat span{display:block;margin-top:6px;font-size:14px;color:var(--muted)}
 
-<h2>What we guarantee</h2>
-<ul>
-<li>High quality sport brake kits that are machined, treated and assembled in the USA</li>
-<li>High quality replacement brake kits that are treated and assembled in the USA</li>
-<li>Great value replacement, performance and racing brake pad sets</li>
-<li>Free US shipping on orders over $100 and 30-day returns</li>
-</ul>
+/* who we are */
+.fba .who{gap:64px;align-items:center}
+.fba .who p.body{margin-top:18px;font-size:17px;line-height:1.7;color:var(--body)}
+.fba .quote{background:var(--ink);color:#fff;border-radius:20px;padding:44px;position:relative;overflow:hidden}
+.fba .quote .mark{font-size:120px;line-height:.8;color:var(--red);font-weight:800;font-family:Georgia,serif}
+.fba .quote p{font-size:24px;font-weight:700;line-height:1.35;letter-spacing:-.01em;margin-top:6px}
+.fba .flag{display:flex;align-items:center;gap:10px;margin-top:26px;font-size:14px;color:#BDBDBD;font-weight:600}
+.fba .flag i{width:28px;height:3px;background:var(--red);display:block}
 
-<h2>Which brake kit is best for you?</h2>
-<p>Not sure which kit to pick? Here is a breakdown of our product lines so you can choose with confidence.</p>
+/* guarantees */
+.fba .gbox{background:var(--soft)}
+.fba .ggrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;margin-top:40px}
+.fba .g{background:#fff;border:1px solid var(--line);border-radius:14px;padding:28px 24px}
+.fba .g .ic{width:48px;height:48px;border-radius:12px;background:var(--pink);color:var(--red);display:flex;align-items:center;justify-content:center}
+.fba .g h3{margin-top:20px;font-size:18px;font-weight:800;line-height:1.3}
+.fba .g p{margin-top:8px;font-size:15px;line-height:1.6;color:var(--body)}
 
-<div class="falcon-page__cards">
-<div class="falcon-page__card">
-<img src="{{media url="wysiwyg/xdb-brake-kit.jpg"}}" alt="Black XD Cross Drilled Brake Kit" loading="lazy">
-<span class="falcon-page__tag">Best overall performance</span>
-<h3>Black XD Cross Drilled Brake Kit</h3>
-<p>A cross drilled brake rotor with anti-rust coating, paired with Carbon performance brake pads.</p>
-<p><strong>Reasons to buy:</strong> rotors keep warping, you need better stopping power, you want something that lasts longer than OEM and looks good behind the wheels.</p>
-<p><strong>Best for:</strong> performance cars with powerful engines, track and race; trucks such as the F-150 or Sierra 1500 that tow or do long trips. Especially good with Kevlar brake pads.</p>
+/* kits */
+.fba .chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px;align-items:center}
+.fba .chips .lbl{font-size:15px;font-weight:700;margin-right:6px}
+.fba .chip{height:44px;padding:0 18px;border-radius:999px;border:1.5px solid #E2E2E2;background:#fff;font:inherit;font-size:15px;font-weight:600;color:var(--ink);cursor:pointer}
+.fba .chip[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+.fba .kits{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:28px}
+.fba .kit{border:1.5px solid var(--line);border-radius:16px;padding:28px;display:flex;flex-direction:column;position:relative;background:#fff;transition:border-color .2s,box-shadow .2s}
+.fba .kit.rec{border-color:var(--red);box-shadow:0 18px 44px rgba(217,54,46,.12)}
+.fba .kit .rec-tag{position:absolute;top:-13px;left:24px;background:var(--red);color:#fff;font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;padding:5px 12px;border-radius:999px}
+.fba .kit img{width:170px;height:170px;object-fit:contain;align-self:center;mix-blend-mode:multiply}
+.fba .badge{display:inline-flex;align-self:flex-start;margin-top:18px;background:var(--soft);border-radius:6px;padding:5px 10px;font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--ink)}
+.fba .kit h3{margin-top:12px;font-size:20px;font-weight:800;line-height:1.25}
+.fba .kit .desc{margin-top:8px;font-size:15px;line-height:1.6;color:var(--body)}
+.fba .kit dl{margin:18px 0 0;padding-top:18px;border-top:1px solid #EEE;flex:1}
+.fba .kit dt{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--red)}
+.fba .kit dd{margin:4px 0 14px;font-size:14.5px;line-height:1.6;color:var(--body)}
+.fba .kit .shop{margin-top:6px;font-weight:700;font-size:15px;text-decoration:none}
+
+/* faq */
+.fba .faq{background:#fff;border-radius:14px;border:1px solid var(--line);overflow:hidden;margin-top:32px}
+.fba .faq details+details{border-top:1px solid #EEE}
+.fba .faq summary{list-style:none;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:22px 26px;font-size:17px;font-weight:700;cursor:pointer}
+.fba .faq summary::-webkit-details-marker{display:none}
+.fba .faq summary svg{flex:none;color:var(--red);transition:transform .2s}
+.fba .faq details[open] summary svg{transform:rotate(45deg)}
+.fba .faq details p{padding:0 26px 24px;font-size:16px;line-height:1.65;color:var(--body)}
+
+@media (max-width:900px){
+  .fba .stats-box,.fba .ggrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .fba .stat:nth-child(3){border-left:0}
+  .fba .stat:nth-child(n+3){border-top:1px solid #EEE}
+  .fba .kits{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:640px){
+  .fba .wrap{padding-left:20px;padding-right:20px}
+  .fba .hero h1{font-size:38px}
+  .fba .hero-in{padding-top:72px;padding-bottom:96px}
+  .fba .h2{font-size:30px}
+  .fba .ggrid{grid-template-columns:minmax(0,1fr)}
+  .fba .quote{padding:32px 26px}
+}
+</style>
+
+<div class="fba">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="wrap hero-in">
+      <span class="pill">About Falcon Performance Brakes</span>
+      <h1>Built by car enthusiasts. Made for American roads.</h1>
+      <p>American automotive premium &amp; brake parts specialist — over 15 years of car enthusiasm and automotive expertise, delivering low prices and great customer service.</p>
+      <div class="row" style="gap:14px;margin-top:34px">
+        <a class="btn" href="{{store direct_url="collections/brake-kits.html"}}">Shop brake kits
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a class="btn-ghost" href="#fba-kits">Which kit is right for me?</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- STATS -->
+  <section class="wrap stats">
+    <div class="stats-box">
+      <div class="stat"><b>15+ years</b><span>of automotive expertise</span></div>
+      <div class="stat"><b style="color:var(--red)">200,000+</b><span>part references, classic to new</span></div>
+      <div class="stat"><b>USA</b><span>brake kits treated &amp; assembled here</span></div>
+      <div class="stat"><b>30-day</b><span>returns · free shipping over $100</span></div>
+    </div>
+  </section>
+
+  <!-- WHO WE ARE -->
+  <section class="wrap row who" style="padding-top:110px;padding-bottom:110px">
+    <div style="flex:1 1 520px;min-width:0">
+      <div class="eyebrow">Who we are</div>
+      <h2 class="h2">By Americans, for Americans.</h2>
+      <p class="body">Falcon Performance Brakes was established by Americans for Americans. As car enthusiasts and automotive part specialists for over 15 years, you can be sure our team will give you the low prices and customer service you deserve.</p>
+      <p class="body">We are your source for replacement and high performance brake parts online in the United States — for your car, truck or SUV.</p>
+    </div>
+    <div style="flex:1 1 420px;min-width:0">
+      <div class="quote">
+        <div class="mark" aria-hidden="true">“</div>
+        <p>Our mission is to help you — so we work hard to get you everyday low prices on high quality products.</p>
+        <div class="flag"><i></i>The Falcon team</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHAT WE GUARANTEE -->
+  <section class="gbox">
+    <div class="wrap" style="padding-top:96px;padding-bottom:96px">
+      <div class="eyebrow">What we guarantee</div>
+      <h2 class="h2">Quality you can feel at the pedal.</h2>
+      <div class="ggrid">
+        <div class="g">
+          <div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/></svg></div>
+          <h3>Sport brake kits</h3>
+          <p>High quality kits, machined, treated and assembled in the USA.</p>
+        </div>
+        <div class="g">
+          <div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><path d="M9 12l2 2 4-4"/></svg></div>
+          <h3>Replacement brake kits</h3>
+          <p>High quality kits, treated and assembled in the USA.</p>
+        </div>
+        <div class="g">
+          <div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="10" rx="2"/><path d="M7 7v10M17 7v10"/></svg></div>
+          <h3>Brake pad sets</h3>
+          <p>Great value replacement, performance and racing pads.</p>
+        </div>
+        <div class="g">
+          <div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="17.5" cy="17.5" r="1.8"/></svg></div>
+          <h3>Free shipping &amp; returns</h3>
+          <p>Free US shipping on orders over $100 and 30-day returns.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHICH KIT -->
+  <section id="fba-kits" class="wrap" style="padding-top:110px;padding-bottom:96px">
+    <div class="eyebrow">Which brake kit is best for you?</div>
+    <h2 class="h2">Choose your kit with confidence.</h2>
+    <p class="lead">Not sure which kit to pick? Tell us how you drive and we’ll point you to the right line.</p>
+
+    <div class="chips" role="group" aria-label="How do you drive?">
+      <span class="lbl">I drive…</span>
+      <button type="button" class="chip" data-kit="0" aria-pressed="true">A performance car / track</button>
+      <button type="button" class="chip" data-kit="0" aria-pressed="false">A truck that tows</button>
+      <button type="button" class="chip" data-kit="1" aria-pressed="false">Hard, want an even pad surface</button>
+      <button type="button" class="chip" data-kit="2" aria-pressed="false">A daily driver / family car</button>
+    </div>
+
+    <div class="kits">
+      <article class="kit rec" data-kit="0">
+        <span class="rec-tag">Recommended for you</span>
+        <img src="{{media url="wysiwyg/falcon-about/rotor-xdb-black.jpg"}}" loading="lazy" alt="Black XD Cross Drilled Brake Kit">
+        <span class="badge">Best overall performance</span>
+        <h3>Black XD Cross Drilled Brake Kit</h3>
+        <p class="desc">A cross drilled brake rotor with anti-rust coating, paired with Carbon performance brake pads.</p>
+        <dl>
+          <dt>Reasons to buy</dt><dd>Rotors keep warping, you need better stopping power, you want something that lasts longer than OEM and looks good behind the wheels.</dd>
+          <dt>Best for</dt><dd>Performance cars with powerful engines, track and race; trucks such as the F-150 or Sierra 1500 that tow or do long trips. Especially good with Kevlar brake pads.</dd>
+        </dl>
+        <a class="shop" href="{{store direct_url="collections/brake-kits/black-x-drilled-brake-kits.html"}}">Shop Black XD kits →</a>
+      </article>
+      <article class="kit" data-kit="1">
+        <span class="rec-tag" hidden>Recommended for you</span>
+        <img src="{{media url="wysiwyg/falcon-about/rotor-ss.png"}}" loading="lazy" alt="Silver Series Cross Drilled and Slotted Brake Kit">
+        <span class="badge">Best overall performance</span>
+        <h3>Silver Series Cross Drilled &amp; Slotted Brake Kit</h3>
+        <p class="desc">A cross drilled and slotted brake rotor with anti-rust coating, paired with Carbon performance brake pads.</p>
+        <dl>
+          <dt>Reasons to buy</dt><dd>Rotors keep warping, you need better stopping power, you want something that lasts longer than OEM and looks good behind the wheels.</dd>
+          <dt>Best for</dt><dd>Performance cars with powerful engines, track and race; trucks that tow or do long trips. Especially good with Kevlar brake pads.</dd>
+        </dl>
+        <a class="shop" href="{{store direct_url="collections/brake-kits/silver-x-drilled-slotted-brake-kits.html"}}">Shop Silver Series kits →</a>
+      </article>
+      <article class="kit" data-kit="2">
+        <span class="rec-tag" hidden>Recommended for you</span>
+        <img src="{{media url="wysiwyg/falcon-about/rotor-blackkote.png"}}" loading="lazy" alt="Premium X-Coated Brake Kit">
+        <span class="badge">Lowest dust · daily driver</span>
+        <h3>Premium X-Coated Brake Kit</h3>
+        <p class="desc">An electrostatic coated, rust proof brake rotor paired with Premium Ceramic brake pads.</p>
+        <dl>
+          <dt>Reasons to buy</dt><dd>Very low brake dust, a smooth and quiet ride, rust resistance and a cleaner wheel look for everyday use.</dd>
+          <dt>Best for</dt><dd>Daily driven sedans, SUVs and family vehicles where low maintenance, comfort and clean wheels matter more than track performance.</dd>
+        </dl>
+        <a class="shop" href="{{store direct_url="collections/brake-kits/premium-x-coated-kits.html"}}">Shop X-Coated kits →</a>
+      </article>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="wrap" style="padding-top:72px;padding-bottom:96px">
+    <div class="row" style="background:var(--ink);color:#fff;border-radius:20px;padding:52px 56px;gap:28px;align-items:center;justify-content:space-between">
+      <div style="flex:1 1 460px">
+        <div style="font-size:32px;font-weight:800;letter-spacing:-.02em;line-height:1.2">Questions about fitment or an order?</div>
+        <div style="font-size:17px;margin-top:10px;color:#BDBDBD">Real brake experts, without robots. Email <a href="mailto:info@falconbrakes.com" style="color:#fff;font-weight:600">info@falconbrakes.com</a></div>
+      </div>
+      <div class="row" style="gap:12px">
+        <a class="btn" href="{{store direct_url="contact"}}">Contact us</a>
+        <a class="btn-ghost" href="{{store direct_url="wholesale"}}">Wholesale program</a>
+      </div>
+    </div>
+  </section>
 </div>
-<div class="falcon-page__card">
-<img src="{{media url="wysiwyg/ss-brake-kit.jpg"}}" alt="Silver Series Cross Drilled and Slotted Brake Kit" loading="lazy">
-<span class="falcon-page__tag">Best overall performance</span>
-<h3>Silver Series Cross Drilled and Slotted Brake Kit</h3>
-<p>A cross drilled and slotted brake rotor with anti-rust coating, paired with Carbon performance brake pads.</p>
-<p><strong>Reasons to buy:</strong> rotors keep warping, you need better stopping power, you want something that lasts longer than OEM and looks good behind the wheels.</p>
-<p><strong>Best for:</strong> performance cars with powerful engines, track and race; trucks that tow or do long trips. Especially good with Kevlar brake pads.</p>
-</div>
-<div class="falcon-page__card">
-<img src="{{media url="wysiwyg/black-kote-kit.jpg"}}" alt="Premium X-Coated Brake Kit" loading="lazy">
-<span class="falcon-page__tag">Lowest dust, daily driver</span>
-<h3>Premium X-Coated Brake Kit</h3>
-<p>An electrostatic coated, rust proof brake rotor paired with Premium Ceramic brake pads.</p>
-<p><strong>Reasons to buy:</strong> very low brake dust, a smooth and quiet ride, rust resistance and a cleaner wheel look for everyday use.</p>
-<p><strong>Best for:</strong> daily driven sedans, SUVs and family vehicles where low maintenance, comfort and clean wheels matter more than track performance.</p>
-</div>
-</div>
 
-<h2>Common questions</h2>
-<details>
-<summary>Black XD or Silver Series?</summary>
-<p>The Silver Series rotors have slots, which level the pad surface and keep it even. The advantage is a constant, flat friction surface; the trade-off is that the slots shave off some pad compound.</p>
-</details>
-<details>
-<summary>X-Coat or Z-Coat?</summary>
-<p>They are the exact same product: one comes in black and the other in grey.</p>
-</details>
-
-<p>Questions about fitment or an order? <a href="{{store direct_url="contact"}}">Contact us</a> or email <a href="mailto:{{config path="trans_email/ident_support/email"}}">{{config path="trans_email/ident_support/email"}}</a>.</p>
-</div>
+<script>
+(function(){
+  var root=document.querySelector(''.fba''); if(!root) return;
+  var chips=root.querySelectorAll(''.chip''), kits=root.querySelectorAll(''.kit'');
+  chips.forEach(function(c){ c.addEventListener(''click'',function(){
+    chips.forEach(function(x){x.setAttribute(''aria-pressed'', x===c?''true'':''false'');});
+    var k=c.getAttribute(''data-kit'');
+    kits.forEach(function(card){ var on=card.getAttribute(''data-kit'')===k;
+      card.classList.toggle(''rec'',on); card.querySelector(''.rec-tag'').hidden=!on; });
+  });});
+})();
+</script>
 '
 WHERE identifier = 'about-us';
 
@@ -244,50 +431,368 @@ UPDATE cms_page SET title = 'Returns & Warranty', content_heading = 'Returns & W
 '
 WHERE identifier = 'return-exchange-warranty-policy';
 
--- shipping-information: falconbrakes.com/shipping-info (2026-12-02); "United States and Canada" corrected to US only, as the store ships
-UPDATE cms_page SET title = 'Shipping Information', content_heading = 'Shipping Information', meta_title = 'Shipping Information | Free US Shipping Over $100 | Falcon Performance Brakes', meta_description = 'Falcon ships brake kits, rotors and pads across the USA: free Standard shipping on orders over $100, Expedited in 2-3 days and Overnight in 1 business day.', meta_keywords = NULL, page_layout = '1column', is_active = 1, content = '<div class="falcon-page">
-<p class="falcon-page__lead">Fast, insured shipping on every order. Below are our rates, delivery times and answers to common shipping questions.</p>
+-- shipping-information: the client's Shipping page (Falcon-Shipping-Page.zip, 2026-12-03): own H1, scoped .fbs styles, ship-date estimator script; Inter comes from the theme. Rates on the page (Expedited $39.99, no Overnight) are the client's: checkout must match
+UPDATE cms_page SET title = 'Shipping Information', content_heading = 'Shipping Information', meta_title = 'Shipping & Returns | Free US Shipping Over $100 | Falcon Performance Brakes', meta_description = 'Free standard shipping on orders over $100, expedited shipping for $39.99, fully insured with UPS & FedEx tracking, and 30-day returns.', meta_keywords = NULL, page_layout = 'cms-full-width', is_active = 1, content = '<style>
+.fbs{--red:#D9362E;--red-dk:#B02A23;--ink:#111;--body:#555;--muted:#666;--line:#EAEAEA;--soft:#F7F7F7;--pink:#FCEBEA;
+  font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased;line-height:1.5}
+.fbs *,.fbs *::before,.fbs *::after{box-sizing:border-box}
+.fbs h1,.fbs h2,.fbs h3,.fbs p{margin:0}
+.fbs a{color:var(--red)}
+.fbs [hidden]{display:none !important}
+.fbs .wrap{max-width:1200px;margin:0 auto;padding-left:40px;padding-right:40px}
+.fbs .row{display:flex;flex-wrap:wrap}
+.fbs .eyebrow{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--red)}
+.fbs .h2{margin-top:12px;font-size:40px;font-weight:800;letter-spacing:-.02em;line-height:1.15}
+.fbs .lead{margin-top:14px;font-size:17px;color:var(--body);line-height:1.6;max-width:640px}
+.fbs .btn{display:inline-flex;align-items:center;gap:10px;height:54px;padding:0 28px;background:var(--red);color:#fff !important;border-radius:8px;font-weight:700;font-size:16px;text-decoration:none;transition:background .15s,transform .15s}
+.fbs .btn:hover{background:var(--red-dk);transform:translateY(-1px)}
+.fbs .btn-ghost{display:inline-flex;align-items:center;height:54px;padding:0 24px;border:1px solid rgba(255,255,255,.3);color:#fff !important;border-radius:8px;font-weight:600;font-size:16px;text-decoration:none}
 
-<h2>Shipping rates</h2>
-<table>
-<thead><tr><th>Method</th><th>Delivery time</th><th>Cost</th><th>Notes</th></tr></thead>
-<tbody>
-<tr><td>Standard</td><td>3-7 business days</td><td>Free over $100<br>$8.99 under $100</td><td></td></tr>
-<tr><td>Expedited</td><td>2-3 business days</td><td>$14.99</td><td>Order by 2pm EST</td></tr>
-<tr><td>Overnight</td><td>1 business day</td><td>$29.99</td><td>Order by 12pm EST</td></tr>
-</tbody>
-</table>
-<p>Rates apply to the contiguous United States. Alaska, Hawaii and Puerto Rico may incur surcharges.</p>
+/* hero */
+.fbs .hero{position:relative;background:#0b0b0b url(''{{media url="wysiwyg/falcon-shipping/about-hero.jpg"}}'') center/cover no-repeat;color:#fff;overflow:hidden}
+.fbs .hero::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(10,10,10,.95) 0%,rgba(10,10,10,.85) 48%,rgba(10,10,10,.55) 100%)}
+.fbs .hero-in{position:relative;padding-top:80px;padding-bottom:88px;gap:48px;align-items:center}
+.fbs .pill{display:inline-flex;background:rgba(217,54,46,.2);color:#FF6B63;font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:8px 14px;border-radius:999px}
+.fbs .hero h1{margin-top:22px;font-size:58px;line-height:1.04;font-weight:800;letter-spacing:-.03em}
+.fbs .hero h1 em{font-style:normal;color:var(--red)}
+.fbs .hero p{margin-top:20px;font-size:19px;line-height:1.6;color:#C9C9C9;max-width:540px}
+.fbs .hl{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.fbs .hl span{display:inline-flex;align-items:center;gap:10px;height:46px;padding:0 18px;border-radius:10px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);font-size:15px;font-weight:600;backdrop-filter:blur(4px)}
+.fbs .hl i{width:8px;height:8px;border-radius:50%;background:var(--red);display:block}
+/* hero scene */
+.fbs .scene{flex:0 1 480px;min-width:300px;position:relative;height:440px}
+.fbs .scene .glow{position:absolute;left:50%;top:52%;width:420px;height:420px;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,rgba(217,54,46,.55) 0%,rgba(217,54,46,0) 68%)}
+.fbs .scene .box{position:absolute;left:50%;bottom:20px;transform:translateX(-50%);width:330px}
+.fbs .scene .r{position:absolute;filter:drop-shadow(0 18px 24px rgba(0,0,0,.5))}
+.fbs .scene .r1{width:200px;left:50px;top:40px;transform:rotate(-14deg)}
+.fbs .scene .r2{width:210px;right:40px;top:14px;transform:rotate(10deg)}
+.fbs .scene .r3{width:150px;left:50%;top:-6px;transform:translateX(-50%) rotate(-4deg)}
+.fbs .float{position:absolute;display:flex;align-items:center;gap:10px;background:#fff;color:var(--ink);border-radius:12px;padding:10px 14px;font-size:14px;font-weight:700;box-shadow:0 14px 30px rgba(0,0,0,.35);white-space:nowrap}
+.fbs .float .dot{width:28px;height:28px;border-radius:8px;background:var(--pink);color:var(--red);display:flex;align-items:center;justify-content:center;flex:none}
+.fbs .float small{display:block;font-size:12px;font-weight:500;color:var(--muted)}
+/* route strip */
+.fbs .route{background:var(--red);color:#fff}
+.fbs .route-in{display:flex;align-items:center;gap:18px;padding-top:22px;padding-bottom:22px;font-weight:700;font-size:15px}
+.fbs .route .line{flex:1;height:2px;background:repeating-linear-gradient(90deg,rgba(255,255,255,.9) 0 10px,transparent 10px 20px);position:relative;min-width:60px}
+.fbs .route .truck{position:absolute;left:58%;top:50%;transform:translate(-50%,-50%);background:#fff;color:var(--red);width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 16px rgba(0,0,0,.2)}
+.fbs .route .pt{display:flex;align-items:center;gap:10px;white-space:nowrap}
+.fbs .route .pt i{width:12px;height:12px;border-radius:50%;background:#fff;display:block;box-shadow:0 0 0 4px rgba(255,255,255,.3)}
 
-<h2>Free Standard shipping</h2>
-<p>Standard shipping is free on all orders over $100 within the contiguous United States. Orders typically ship within 1-2 business days, and Standard delivery takes 3-7 business days after that.</p>
+/* options */
+.fbs .opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:40px}
+.fbs .opt{border:1.5px solid var(--line);border-radius:18px;padding:36px;position:relative;background:#fff;overflow:visible;transition:transform .2s,box-shadow .2s}
+.fbs .opt:hover{transform:translateY(-4px);box-shadow:0 22px 50px rgba(17,17,17,.10)}
+.fbs .opt::after{content:"";position:absolute;left:-1.5px;right:-1.5px;top:-1.5px;height:6px;border-radius:18px 18px 0 0;background:var(--line)}
+.fbs .opt.pop::after{background:var(--red)}
+.fbs .opt.fast::after{background:var(--ink)}
+.fbs .opt.pop{border-color:var(--red)}
+.fbs .opt .tag{position:absolute;top:-13px;left:28px;z-index:1;background:var(--red);color:#fff;font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;padding:5px 12px;border-radius:999px}
+.fbs .opt-head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px}
+.fbs .opt h3{font-size:24px;font-weight:800}
+.fbs .opt .ic{width:56px;height:56px;border-radius:14px;background:var(--red);color:#fff;display:flex;align-items:center;justify-content:center;flex:none}
+.fbs .price{margin-top:18px;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.fbs .price b{font-size:52px;font-weight:800;letter-spacing:-.04em;line-height:1}
+.fbs .price span{font-size:16px;color:var(--muted);font-weight:600}
+.fbs .opt ul{list-style:none;padding:0;margin:24px 0 0;border-top:1px solid #EEE}
+.fbs .opt li{display:flex;gap:12px;align-items:flex-start;padding:14px 0;border-bottom:1px solid #EEE;font-size:16px}
+.fbs .opt li svg{flex:none;color:var(--red);margin-top:2px}
+.fbs .opt li strong{font-weight:700}
+.fbs .no-night{margin-top:20px;display:flex;align-items:center;gap:12px;padding:16px 20px;border-radius:12px;background:var(--soft);font-size:15px;color:var(--body)}
 
-<h2>Insured packages</h2>
-<p>All shipments are fully insured against damage or loss. We ship with UPS and FedEx for reliable tracking and delivery.</p>
+/* estimator */
+.fbs .est{background:linear-gradient(135deg,#FFF 0%,#F7F7F7 60%,#FCEBEA 100%);border:1px solid var(--line);border-radius:20px;padding:44px 48px;gap:40px;align-items:center}
+.fbs .seg{display:inline-flex;background:#fff;border:1px solid var(--line);border-radius:12px;padding:5px;margin-top:24px}
+.fbs .seg button{height:46px;padding:0 22px;border:0;border-radius:9px;background:transparent;font:inherit;font-size:15px;font-weight:600;color:var(--ink);cursor:pointer}
+.fbs .seg button[aria-pressed="true"]{background:var(--ink);color:#fff}
+.fbs .timeline{flex:1 1 520px;min-width:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;position:relative}
+.fbs .timeline::before{content:"";position:absolute;left:8%;right:8%;top:50%;height:3px;background:repeating-linear-gradient(90deg,var(--red) 0 8px,transparent 8px 16px);z-index:0}
+.fbs .tl{position:relative;z-index:1}
+.fbs .tl{background:#fff;border-radius:14px;padding:22px 22px;border:1px solid var(--line)}
+.fbs .tl.hot{background:var(--red);color:#fff;border-color:var(--red);box-shadow:0 14px 30px rgba(217,54,46,.3)}
+.fbs .tl small{display:block;font-size:13px;font-weight:600;color:var(--muted)}
+.fbs .tl.hot small{color:#FFE3E1}
+.fbs .tl b{display:block;margin-top:6px;font-size:22px;font-weight:800;letter-spacing:-.01em;line-height:1.2}
+.fbs .tl em{display:block;margin-top:6px;font-style:normal;font-size:13px;color:var(--muted)}
+.fbs .tl.hot em{color:#FFE3E1}
 
-<h2>30-day returns</h2>
-<p>Unused, uninstalled parts in their original packaging can be returned within 30 days of delivery. Custom orders and installed parts are non-refundable. We cover return shipping on defective items. See our <a href="{{store direct_url="return-exchange-warranty-policy"}}">Returns &amp; Warranty policy</a>.</p>
+/* every package */
+.fbs .pk{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;margin-top:40px}
+.fbs .pk div.c{border:1px solid var(--line);border-radius:14px;padding:26px 22px;transition:transform .2s,border-color .2s}
+.fbs .pk div.c:hover{transform:translateY(-4px);border-color:var(--red)}
+.fbs .pk .ic{width:48px;height:48px;border-radius:50%;background:var(--red);color:#fff;box-shadow:0 8px 18px rgba(217,54,46,.3);display:flex;align-items:center;justify-content:center}
+.fbs .pk h3{margin-top:18px;font-size:17px;font-weight:800}
+.fbs .pk p{margin-top:6px;font-size:15px;line-height:1.6;color:var(--body)}
 
-<h2>Frequently asked questions</h2>
-<details>
-<summary>Do you ship internationally?</summary>
-<p>We currently ship within the United States only. For other destinations, please <a href="{{store direct_url="contact"}}">contact our team</a>.</p>
-</details>
-<details>
-<summary>How do I track my order?</summary>
-<p>You will receive a tracking number by email as soon as your order ships. You can also see it in your account under My Orders.</p>
-</details>
-<details>
-<summary>What if my package arrives damaged?</summary>
-<p>All shipments are fully insured. Take photos of the damage and contact us within 48 hours of delivery, and we will arrange a free replacement.</p>
-</details>
-<details>
-<summary>Can I change my shipping address after ordering?</summary>
-<p>Yes, as long as the order has not shipped yet. Contact us as soon as possible with your order number.</p>
-</details>
+/* returns */
+.fbs .ret{background:var(--red);color:#fff;position:relative;overflow:hidden}
+.fbs .ret .big30{position:absolute;right:-30px;bottom:-110px;font-size:420px;font-weight:800;letter-spacing:-.06em;line-height:1;color:rgba(255,255,255,.08);pointer-events:none}
+.fbs .ret .h2{color:#fff}
+.fbs .ret .lead{color:#FFE3E1}
+.fbs .rcards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;margin-top:40px;position:relative}
+.fbs .rc{background:#fff;color:var(--ink);border-radius:18px;padding:34px}
+.fbs .rc .emoji-free{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--red)}
+.fbs .rc h3{margin-top:10px;font-size:26px;font-weight:800;letter-spacing:-.02em;line-height:1.2}
+.fbs .rc p{margin-top:12px;font-size:16px;line-height:1.65;color:var(--body)}
+.fbs .rc ul{margin:16px 0 0;padding-left:20px;color:var(--body);font-size:15px;line-height:1.8}
+.fbs .fine{margin-top:22px;font-size:14px;color:#FFE3E1;position:relative}
+.fbs .fine a{color:#fff;font-weight:600}
 
-<p>Need help? Our team is happy to walk you through delivery options or returns: <a href="{{store direct_url="contact"}}">contact us</a> or email <a href="mailto:{{config path="trans_email/ident_support/email"}}">{{config path="trans_email/ident_support/email"}}</a>.</p>
+/* faq */
+.fbs .faq{background:#fff;border-radius:14px;border:1px solid var(--line);overflow:hidden;margin-top:32px}
+.fbs .faq details+details{border-top:1px solid #EEE}
+.fbs .faq summary{list-style:none;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:22px 26px;font-size:17px;font-weight:700;cursor:pointer}
+.fbs .faq summary::-webkit-details-marker{display:none}
+.fbs .faq summary svg{flex:none;color:var(--red);transition:transform .2s}
+.fbs .faq details[open] summary svg{transform:rotate(45deg)}
+.fbs .faq details p{padding:0 26px 24px;font-size:16px;line-height:1.65;color:var(--body)}
+
+@media (max-width:900px){
+  .fbs .opts,.fbs .rcards{grid-template-columns:minmax(0,1fr)}
+  .fbs .pk{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .fbs .timeline{grid-template-columns:minmax(0,1fr)}
+  .fbs .timeline::before{display:none}
+  .fbs .scene{height:360px;flex-basis:100%}
+  .fbs .route .line{display:none}
+}
+@media (max-width:640px){
+  .fbs .wrap{padding-left:20px;padding-right:20px}
+  .fbs .hero h1{font-size:38px}
+  .fbs .h2{font-size:30px}
+  .fbs .pk{grid-template-columns:minmax(0,1fr)}
+  .fbs .opt,.fbs .rc{padding:28px 22px}
+  .fbs .est{padding:30px 22px}
+  .fbs .ret .big30{font-size:240px;bottom:-60px}
+}
+/* site fit: no sideways scroll on phones */
+.fbs{overflow-x:clip}
+@media (max-width:640px){.fbs .route-in{flex-wrap:wrap;justify-content:center;gap:10px 18px;font-size:14px}}
+</style>
+
+<div class="fbs">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="wrap row hero-in">
+      <div style="flex:1 1 520px;min-width:0">
+        <span class="pill">Shipping &amp; returns</span>
+        <h1>Your brakes, shipped <em>insured</em> to your door.</h1>
+        <p>Simple options, honest timelines and a 30-day return window. Here’s exactly how and when your parts get to you.</p>
+        <div class="hl">
+          <span><i></i>Free standard shipping over $100</span>
+          <span><i></i>Expedited for $39.99</span>
+          <span><i></i>30-day returns</span>
+        </div>
+      </div>
+      <div class="scene" aria-hidden="true">
+        <div class="glow"></div>
+        <img class="r r3" src="{{media url="wysiwyg/falcon-shipping/rotor-ss-cut.png"}}" alt="">
+        <img class="r r1" src="{{media url="wysiwyg/falcon-shipping/rotor-xdb-cut.png"}}" alt="">
+        <img class="r r2" src="{{media url="wysiwyg/falcon-shipping/rotor-blackkote-cut.png"}}" alt="">
+        <svg class="box" viewBox="0 0 330 210" xmlns="http://www.w3.org/2000/svg">
+          <polygon points="18,40 165,40 140,0 0,0" fill="#B8864F"/>
+          <polygon points="312,40 165,40 190,0 330,0" fill="#B8864F"/>
+          <rect x="18" y="40" width="294" height="170" rx="6" fill="#D4A26A"/>
+          <rect x="18" y="40" width="294" height="22" fill="#C3915A"/>
+          <rect x="140" y="40" width="50" height="170" fill="#D9362E"/>
+          <text x="165" y="150" text-anchor="middle" transform="rotate(-90 165 150)" font-family="Inter,Arial,sans-serif" font-weight="800" font-size="20" letter-spacing="3" fill="#fff">FALCON</text>
+          <rect x="34" y="150" width="82" height="44" rx="4" fill="#fff" opacity=".92"/>
+          <rect x="42" y="160" width="50" height="5" rx="2" fill="#111"/>
+          <rect x="42" y="171" width="62" height="4" rx="2" fill="#999"/>
+          <rect x="42" y="180" width="40" height="4" rx="2" fill="#999"/>
+          <g fill="#7A5634"><path d="M232 160l14-16 14 16h-9v20h-10v-20z"/><path d="M268 160l14-16 14 16h-9v20h-10v-20z"/></g>
+        </svg>
+        <div class="float" style="left:-10px;top:70px"><span class="dot"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/></svg></span><span>Fully insured<small>damage &amp; loss covered</small></span></div>
+        <div class="float" style="right:-14px;top:205px"><span class="dot"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></span><span>Tracking sent<small>the moment it ships</small></span></div>
+        <div class="float" style="left:6px;bottom:44px"><span class="dot"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg></span><span>FREE over $100</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ROUTE STRIP -->
+  <section class="route">
+    <div class="wrap route-in">
+      <span class="pt"><i></i>Our warehouse</span>
+      <span class="line"><span class="truck"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="17.5" cy="17.5" r="1.8"/></svg></span></span>
+      <span class="pt">UPS &amp; FedEx · tracked</span>
+      <span class="line"></span>
+      <span class="pt"><i></i>Your garage</span>
+    </div>
+  </section>
+
+  <!-- OPTIONS -->
+  <section class="wrap" style="padding-top:96px;padding-bottom:40px">
+    <div class="eyebrow">Shipping options</div>
+    <h2 class="h2">Pick your pace.</h2>
+    <p class="lead">Two ways to ship, both fully insured with tracking. Rates apply to the contiguous United States.</p>
+
+    <div class="opts">
+      <div class="opt pop">
+        <span class="tag">Most popular</span>
+        <div class="opt-head">
+          <h3>Standard</h3>
+          <span class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="17.5" cy="17.5" r="1.8"/></svg></span>
+        </div>
+        <div class="price"><b>FREE</b><span>on orders over $100</span></div>
+        <ul>
+          <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span><strong>Ships within 5–7 business days</strong></span></li>
+          <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg><span>Insured, with UPS or FedEx tracking</span></li>
+          <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg><span>Best for planned brake jobs</span></li>
+        </ul>
+      </div>
+      <div class="opt fast">
+        <div class="opt-head">
+          <h3>Expedited</h3>
+          <span class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg></span>
+        </div>
+        <div class="price"><b>$39.99</b><span>flat rate</span></div>
+        <ul>
+          <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span><strong>Ships within 3–5 business days</strong></span></li>
+          <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 8v4M12 16h.01"/><circle cx="12" cy="12" r="9"/></svg><span>Order <strong>before 1 PM EST</strong> to start the clock that day</span></li>
+          <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg><span>Insured, with UPS or FedEx tracking</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="no-night">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      <span><strong style="color:var(--ink)">No overnight shipping.</strong> Need parts fast? Choose Expedited and order before 1 PM EST.</span>
+    </div>
+  </section>
+
+  <!-- ESTIMATOR -->
+  <section class="wrap" style="padding-top:40px;padding-bottom:56px">
+    <div class="est row">
+      <div style="flex:0 1 380px;min-width:260px">
+        <div class="eyebrow">Ship-date estimator</div>
+        <h2 style="margin-top:12px;font-size:32px;font-weight:800;letter-spacing:-.02em;line-height:1.2">When will my order ship?</h2>
+        <p style="margin-top:10px;font-size:15px;color:var(--body);line-height:1.6">Based on an order placed today. Business days only; holidays not counted.</p>
+        <div class="seg" role="group" aria-label="Shipping method">
+          <button type="button" data-m="std" aria-pressed="true">Standard</button>
+          <button type="button" data-m="exp" aria-pressed="false">Expedited</button>
+        </div>
+      </div>
+      <div class="timeline">
+        <div class="tl"><small>Order placed</small><b id="fbs-d0">Today</b><em id="fbs-n0">&nbsp;</em></div>
+        <div class="tl"><small>Earliest ship date</small><b id="fbs-d1">—</b><em id="fbs-n1">&nbsp;</em></div>
+        <div class="tl hot"><small>Ships by</small><b id="fbs-d2">—</b><em id="fbs-n2">tracking emailed at dispatch</em></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EVERY PACKAGE -->
+  <section class="wrap" style="padding-top:56px;padding-bottom:110px">
+    <div class="eyebrow">On every order</div>
+    <h2 class="h2">Packed right. Tracked all the way.</h2>
+    <div class="pk">
+      <div class="c">
+        <div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><path d="M9 12l2 2 4-4"/></svg></div>
+        <h3>Fully insured</h3><p>Every shipment is insured against damage or loss.</p>
+      </div>
+      <div class="c">
+        <div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8l-9-5-9 5v8l9 5 9-5zM3 8l9 5 9-5M12 13v8"/></svg></div>
+        <h3>UPS &amp; FedEx</h3><p>Reliable carriers for reliable tracking and delivery.</p>
+      </div>
+      <div class="c">
+        <div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></div>
+        <h3>Tracking by email</h3><p>Your tracking number lands in your inbox the moment your order ships.</p>
+      </div>
+      <div class="c">
+        <div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></div>
+        <h3>Contiguous US</h3><p>Alaska, Hawaii and Puerto Rico may incur surcharges.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- RETURNS -->
+  <section class="ret">
+    <div class="big30" aria-hidden="true">30</div>
+    <div class="wrap" style="padding-top:100px;padding-bottom:100px;position:relative">
+      <div class="eyebrow" style="color:#fff;opacity:.8">30-day returns</div>
+      <h2 class="h2">Cold feet? We won’t slam the brakes on you.</h2>
+      <p class="lead">Ordered rotors for a Camry when you drive a Corolla? Happens to the best of us. You’ve got 30 days to make it right.</p>
+
+      <div class="rcards">
+        <div class="rc">
+          <div class="emoji-free">Changed your mind</div>
+          <h3>30 days, zero drama.</h3>
+          <p>Send back any unused, uninstalled part in its original packaging within 30 days of delivery.</p>
+          <ul>
+            <li>Keep the box: it’s part of the deal</li>
+            <li>Custom orders and installed parts can’t be returned</li>
+          </ul>
+        </div>
+        <div class="rc">
+          <div class="emoji-free">Our mistake</div>
+          <h3>Our mistake? We take it back.</h3>
+          <p>Wrong part shipped, or something arrived defective? That one’s on us. We take the product back, and we cover return shipping on defective items.</p>
+          <ul>
+            <li>Arrived damaged? Send photos within 48 hours of delivery</li>
+            <li>We’ll arrange a free replacement</li>
+          </ul>
+        </div>
+      </div>
+      <p class="fine">Full details in our <a href="{{store direct_url="return-exchange-warranty-policy"}}">Returns &amp; Warranty policy</a>.</p>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section style="background:var(--soft)">
+    <div class="wrap" style="max-width:880px;padding-top:88px;padding-bottom:88px">
+      <h2 style="font-size:36px;font-weight:800;letter-spacing:-.02em;text-align:center">Shipping FAQ</h2>
+      <div class="faq">
+        <details open><summary>Do you ship internationally?<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary>
+          <p>We currently ship within the United States only. For other destinations, please <a href="{{store direct_url="contact"}}">contact our team</a>.</p></details>
+        <details open><summary>How do I track my order?<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary>
+          <p>You will receive a tracking number by email as soon as your order ships. You can also see it in your account under My Orders.</p></details>
+        <details open><summary>Do you offer overnight shipping?<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary>
+          <p>No. Our fastest option is Expedited ($39.99), which ships within 3–5 business days when you order before 1 PM EST.</p></details>
+        <details open><summary>What if my package arrives damaged?<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary>
+          <p>All shipments are fully insured. Take photos of the damage and contact us within 48 hours of delivery, and we will arrange a free replacement.</p></details>
+        <details open><summary>Can I change my shipping address after ordering?<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary>
+          <p>Yes, as long as the order has not shipped yet. Contact us as soon as possible with your order number.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="wrap" style="padding-top:72px;padding-bottom:96px">
+    <div class="row" style="background:var(--ink);color:#fff;border-radius:20px;padding:52px 56px;gap:28px;align-items:center;justify-content:space-between">
+      <div style="flex:1 1 460px">
+        <div style="font-size:32px;font-weight:800;letter-spacing:-.02em;line-height:1.2">Need help with delivery or a return?</div>
+        <div style="font-size:17px;margin-top:10px;color:#BDBDBD">Our team is happy to walk you through it. Email <a href="mailto:info@falconbrakes.com" style="color:#fff;font-weight:600">info@falconbrakes.com</a></div>
+      </div>
+      <a class="btn" href="{{store direct_url="contact"}}">Contact us</a>
+    </div>
+  </section>
 </div>
+
+<script>
+(function(){
+  var root=document.querySelector(''.fbs''); if(!root) return;
+  var RULES={ std:{min:5,max:7,cutoff:null}, exp:{min:3,max:5,cutoff:13} }; // cutoff = hour in New York time
+  function nyNow(){ return new Date(new Date().toLocaleString(''en-US'',{timeZone:''America/New_York''})); }
+  function isWeekend(d){ var x=d.getDay(); return x===0||x===6; }
+  function addBiz(d,n){ var r=new Date(d); while(n>0){ r.setDate(r.getDate()+1); if(!isWeekend(r)) n--; } return r; }
+  function fmt(d){ return d.toLocaleDateString(''en-US'',{weekday:''short'',month:''short'',day:''numeric''}); }
+  function render(m){
+    var now=nyNow(), rule=RULES[m], start=new Date(now), note=''\\u00a0'';
+    var late = rule.cutoff!==null && now.getHours()>=rule.cutoff;
+    if(isWeekend(now)){ start=addBiz(now,1); note=''weekend order: clock starts Monday''; }
+    else if(late){ start=addBiz(now,1); note=''after 1 PM EST: clock starts next business day''; }
+    else if(rule.cutoff!==null){ note=''before 1 PM EST: clock starts today''; }
+    root.querySelector(''#fbs-d0'').textContent=fmt(now);
+    root.querySelector(''#fbs-n0'').textContent=note;
+    root.querySelector(''#fbs-d1'').textContent=fmt(addBiz(start, rule.min));
+    root.querySelector(''#fbs-n1'').textContent=rule.min+'' business days'';
+    root.querySelector(''#fbs-d2'').textContent=fmt(addBiz(start, rule.max));
+    root.querySelector(''#fbs-n2'').textContent=rule.max+'' business days · tracking emailed at dispatch'';
+  }
+  var btns=root.querySelectorAll(''.seg button'');
+  btns.forEach(function(b){ b.addEventListener(''click'',function(){
+    btns.forEach(function(x){x.setAttribute(''aria-pressed'',x===b?''true'':''false'');}); render(b.getAttribute(''data-m''));
+  });});
+  render(''std'');
+})();
+</script>
 '
 WHERE identifier = 'shipping-information';
 
@@ -359,51 +864,451 @@ UPDATE cms_page SET title = 'Terms and Conditions', content_heading = 'Terms and
 '
 WHERE identifier = 'terms-and-conditions';
 
--- wholesale: falconbrakes.com/wholesale (2026-12-02): headline, "Your American Brake Specialist" and the kit lines. CDR's promo code WHS15 and "minimum 10 sets or $2,000" are not on Falcon's page and were left out; how to apply is a DRAFT for the client.
-UPDATE cms_page SET title = 'Wholesale Orders', content_heading = 'Wholesale Orders', meta_title = 'Wholesale Brake Parts for Shops & Resellers | Falcon Performance Brakes', meta_description = 'Wholesale brake kits, rotors and pads for auto shops, resellers and bulk buyers across the USA: exclusive discounts and free shipping.', meta_keywords = NULL, page_layout = '1column', is_active = 1, content = '<div class="falcon-page">
-<span class="falcon-page__eyebrow">For auto shops, resellers and bulk buyers</span>
-<p class="falcon-page__lead"><strong>15% off + free shipping across the USA.</strong> Exclusive discounts for auto shops, resellers and bulk buyers.</p>
+-- wholesale: the client's Wholesale page (Falcon-Wholesale-Page.zip, 2026-12-03): own H1, scoped .fbw styles and script; the application form posts to the store's contact form (Contacts email); Inter comes from the theme
+UPDATE cms_page SET title = 'Wholesale Orders', content_heading = 'Wholesale Orders', meta_title = 'Wholesale Brake Parts for Garages, Parts Stores & Distributors | Falcon Performance Brakes', meta_description = '15% off + free shipping across the USA. 200,000+ brake part references for classic to newly released vehicles. Apply for a wholesale account in minutes.', meta_keywords = NULL, page_layout = 'cms-full-width', is_active = 1, content = '<style>
+.fbw{--red:#D9362E;--red-dk:#B02A23;--ink:#111;--body:#555;--muted:#666;--line:#EAEAEA;--soft:#F7F7F7;--pink:#FCEBEA;
+  font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased;line-height:1.5}
+.fbw *,.fbw *::before,.fbw *::after{box-sizing:border-box}
+.fbw h1,.fbw h2,.fbw h3,.fbw p{margin:0}
+.fbw a{color:var(--red)}.fbw a:hover{color:var(--red-dk)}
+.fbw .wrap{max-width:1200px;margin:0 auto;padding-left:40px;padding-right:40px}
+.fbw .eyebrow{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--red)}
+.fbw .h2{margin-top:12px;font-size:40px;font-weight:800;letter-spacing:-.02em;line-height:1.15}
+.fbw .lead{margin-top:14px;font-size:17px;color:var(--body);line-height:1.6;max-width:640px}
+.fbw .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:54px;padding:0 28px;background:var(--red);color:#fff !important;border:0;border-radius:8px;font:inherit;font-weight:700;font-size:16px;text-decoration:none;cursor:pointer;transition:background .15s,transform .15s,box-shadow .15s}
+.fbw .btn:hover{background:var(--red-dk);transform:translateY(-1px);box-shadow:0 8px 20px rgba(217,54,46,.25)}
+.fbw .btn-ghost{display:inline-flex;align-items:center;height:54px;padding:0 24px;border:1px solid rgba(255,255,255,.25);color:#fff !important;border-radius:8px;font-weight:600;font-size:16px;text-decoration:none}
+.fbw .btn-ghost:hover{border-color:#fff}
+.fbw .row{display:flex;flex-wrap:wrap}
+.fbw [hidden]{display:none !important}
 
-<h2>How to order wholesale</h2>
-<ol>
-<li>Email <a href="mailto:{{config path="trans_email/ident_sales/email"}}">{{config path="trans_email/ident_sales/email"}}</a> with your business name, address, phone and resale certificate or EIN.</li>
-<li>Tell us which parts and vehicles you work with most and your expected monthly volume.</li>
-<li>We set up your wholesale account and pricing, usually within one business day.</li>
-</ol>
+/* hero */
+.fbw .hero{background:var(--ink);color:#fff;position:relative;overflow:hidden}
+.fbw .hero .ring{position:absolute;border-radius:50%;border:2px solid rgba(255,255,255,.06)}
+.fbw .hero-in{padding-top:88px;padding-bottom:96px;gap:48px;align-items:center;position:relative}
+.fbw .pill{display:inline-flex;background:rgba(217,54,46,.15);color:#FF6B63;font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:8px 14px;border-radius:999px}
+.fbw .hero h1{margin-top:22px;font-size:56px;line-height:1.05;font-weight:800;letter-spacing:-.025em;color:#fff}
+.fbw .hero p{margin-top:22px;font-size:19px;line-height:1.6;color:#C9C9C9;max-width:560px}
+.fbw .offer{background:#fff;color:var(--ink);border-radius:16px;padding:28px}
+.fbw .offer .big{font-size:72px;font-weight:800;letter-spacing:-.04em;line-height:1}
+.fbw .icon-box{width:40px;height:40px;border-radius:10px;background:var(--pink);color:var(--red);display:inline-flex;align-items:center;justify-content:center;flex:none}
+.fbw .mini{flex:1;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:12px;padding:16px 18px}
 
-<h2>Your American brake specialist</h2>
-<p>Falcon Performance Brakes is an American company that makes high-quality brake parts for all types of vehicles, from sports cars to trucks, with fast and reliable shipping across the USA.</p>
-<ul>
-<li>Made in the USA</li>
-<li>OEM-compatible and easy to install</li>
-<li>Expert support, without robots</li>
-<li>Free shipping from $100</li>
-</ul>
+/* coverage */
+.fbw .coverage{border-bottom:1px solid #EEE}
+.fbw .chip{display:inline-flex;align-items:center;height:38px;padding:0 16px;border-radius:999px;background:var(--soft);border:1px solid var(--line);font-size:14px;font-weight:600}
+.fbw .chip.hot{background:var(--pink);border-color:#F6CFCC;color:var(--red-dk);font-weight:700}
 
-<h2>Falcon brake kits</h2>
-<p>Choose the right kit for each customer''s driving style.</p>
-<div class="falcon-page__cards">
-<div class="falcon-page__card">
-<img src="{{media url="wysiwyg/xdb-brake-kit.jpg"}}" alt="Performance XDB Brake Kit" loading="lazy">
-<h3>Performance XDB Brake Kit</h3>
-<p>Cross-drilled rotors help release heat and improve braking confidence.</p>
-<p><a href="{{store direct_url="collections/brake-kits/black-x-drilled-brake-kits.html"}}">Shop XDB kits</a></p>
+/* segments */
+.fbw .tab{display:inline-flex;align-items:center;gap:10px;height:56px;padding:0 22px;border-radius:10px;border:1.5px solid #E2E2E2;background:#fff;color:var(--ink);font:inherit;font-size:16px;font-weight:600;cursor:pointer;transition:all .15s}
+.fbw .tab:hover{border-color:var(--red)}
+.fbw .tab[aria-selected="true"]{background:var(--ink);border-color:var(--ink);color:#fff;font-weight:700}
+.fbw .seg-box{margin-top:20px;border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.fbw .seg-text{flex:1 1 520px;min-width:0;padding:44px 44px 40px}
+.fbw .seg-img{flex:1 1 360px;min-width:0;background:var(--soft);display:flex;align-items:center;justify-content:center;padding:32px;min-height:340px}
+.fbw .seg-img img{width:100%;max-width:340px;height:auto;mix-blend-mode:multiply}
+.fbw .check{display:flex;gap:12px;align-items:flex-start;font-size:16px;line-height:1.5;margin-top:14px}
+.fbw .check i{width:24px;height:24px;border-radius:50%;background:var(--red);color:#fff;display:inline-flex;align-items:center;justify-content:center;flex:none;margin-top:1px}
+
+/* calculator */
+.fbw .calc{background:var(--soft);border-radius:20px;padding:48px;gap:48px;align-items:center}
+.fbw .calc input[type=range]{width:100%;margin-top:14px;accent-color:var(--red);height:28px}
+.fbw .stat{flex:1;background:#fff;border-radius:12px;padding:18px 20px;border:1px solid var(--line)}
+
+/* steps + form */
+.fbw .step{display:flex;gap:20px}
+.fbw .step-n{width:44px;height:44px;border-radius:50%;background:var(--ink);color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;flex:none}
+.fbw .step-line{width:2px;flex:1;background:var(--line);margin:6px 0}
+.fbw .card{border:1px solid var(--line);border-radius:18px;padding:36px;box-shadow:0 20px 50px rgba(17,17,17,.06)}
+.fbw label{display:block;font-size:14px;font-weight:600;margin-bottom:6px}
+.fbw .in{width:100%;height:48px;padding:0 14px;border:1px solid #DADADA;border-radius:8px;font:inherit;font-size:15px;color:var(--ink);background:#fff;box-shadow:none}
+.fbw textarea.in{height:auto;padding:12px 14px;resize:vertical}
+.fbw .in:focus{outline:none;border-color:var(--red);box-shadow:0 0 0 3px rgba(217,54,46,.15)}
+.fbw .fields{display:flex;flex-wrap:wrap;gap:16px}
+.fbw .fields>div{flex:1 1 200px}
+.fbw .hp{position:absolute;left:-9999px}
+
+/* faq */
+.fbw .faq{background:#fff;border-radius:14px;border:1px solid var(--line);overflow:hidden;margin-top:36px}
+.fbw .faq details+details{border-top:1px solid #EEE}
+.fbw .faq summary{list-style:none;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:22px 26px;font-size:17px;font-weight:700;cursor:pointer}
+.fbw .faq summary::-webkit-details-marker{display:none}
+.fbw .faq summary:hover{background:#FAFAFA}
+.fbw .faq summary svg{flex:none;color:var(--red);transition:transform .2s}
+.fbw .faq details[open] summary svg{transform:rotate(45deg)}
+.fbw .faq details p{padding:0 26px 24px;font-size:16px;line-height:1.65;color:var(--body)}
+
+/* responsive */
+@media (max-width:768px){
+  .fbw .wrap{padding-left:20px;padding-right:20px}
+  .fbw .hero h1{font-size:38px}
+  .fbw .h2{font-size:30px}
+  .fbw .hero-in{padding-top:56px;padding-bottom:64px}
+  .fbw .seg-text,.fbw .calc,.fbw .card{padding:28px 22px}
+  .fbw .tab{flex:1 1 calc(50% - 12px);justify-content:center;padding:0 12px;font-size:14px}
+  .fbw .offer .big{font-size:56px}
+  .fbw .cta-box{padding:36px 24px !important}
+}
+</style>
+
+<div class="fbw">
+
+  <!-- ============ HERO ============ -->
+  <section class="hero">
+    <div class="ring" style="right:-120px;top:-60px;width:620px;height:620px" aria-hidden="true"></div>
+    <div class="ring" style="right:-40px;top:20px;width:460px;height:460px" aria-hidden="true"></div>
+    <div class="wrap row hero-in">
+      <div style="flex:1 1 520px;min-width:0">
+        <span class="pill">Falcon Wholesale Program</span>
+        <h1>Brake parts at wholesale prices — for every kind of business.</h1>
+        <p>Small garage, auto parts store, online retailer or distributor — we serve all types of wholesale buyers, with over 200,000 brake part references from classic cars to newly released models.</p>
+        <div class="row" style="gap:14px;margin-top:34px">
+          <a href="#fbw-apply" class="btn">Apply for a wholesale account
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          <a href="mailto:info@falconbrakes.com" class="btn-ghost">info@falconbrakes.com</a>
+        </div>
+      </div>
+      <div style="flex:0 1 420px;min-width:280px;display:flex;flex-direction:column;gap:14px">
+        <div class="offer">
+          <div class="eyebrow">Wholesale pricing</div>
+          <div style="display:flex;align-items:baseline;gap:10px;margin-top:8px"><span class="big">15%</span><span style="font-size:20px;font-weight:700">off</span></div>
+          <div style="font-size:16px;color:var(--body);margin-top:6px">every order on your wholesale account</div>
+          <div style="height:1px;background:#EEE;margin:22px 0"></div>
+          <div style="display:flex;align-items:center;gap:12px;font-weight:600;font-size:16px">
+            <span class="icon-box"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="17.5" cy="17.5" r="1.8"/></svg></span>
+            Free shipping across the USA
+          </div>
+        </div>
+        <div style="display:flex;gap:14px">
+          <div class="mini"><div style="font-weight:700;font-size:15px">1 business day</div><div style="font-size:13px;color:#A8A8A8;margin-top:4px">typical account setup</div></div>
+          <div class="mini"><div style="font-weight:700;font-size:15px">Made in the USA</div><div style="font-size:13px;color:#A8A8A8;margin-top:4px">OEM-compatible fitment</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CATALOG COVERAGE ============ -->
+  <section class="coverage">
+    <div class="wrap row" style="padding-top:56px;padding-bottom:56px;gap:40px;align-items:center">
+      <div style="flex:0 1 380px;min-width:260px">
+        <div style="font-size:64px;font-weight:800;letter-spacing:-.04em;line-height:1;color:var(--red)">200,000+</div>
+        <div style="font-size:20px;font-weight:700;margin-top:8px">part references in our catalog</div>
+      </div>
+      <div style="flex:1 1 520px;min-width:0">
+        <p style="font-size:17px;line-height:1.6;color:var(--body)">Brake parts for almost every car on the road — from classics and discontinued models to newly released vehicles. Whatever comes into your bay or your inbox, we can likely supply it.</p>
+        <div class="row" style="gap:10px;margin-top:20px">
+          <span class="chip">Classic cars</span>
+          <span class="chip">Discontinued models</span>
+          <span class="chip">Imports &amp; rare fitments</span>
+          <span class="chip">Trucks &amp; SUVs</span>
+          <span class="chip hot">Newly released vehicles</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ WHO WE SERVE (tabs) ============ -->
+  <section class="wrap" style="padding-top:96px;padding-bottom:40px">
+    <div class="eyebrow">Who we serve</div>
+    <h2 class="h2">One program. Every type of wholesale buyer.</h2>
+    <p class="lead">Pick your business type to see how Falcon wholesale works for you.</p>
+
+    <div class="row" role="tablist" aria-label="Business type" style="gap:12px;margin-top:36px">
+      <button type="button" class="tab" role="tab" id="fbw-t0" aria-controls="fbw-p0" aria-selected="true" data-seg="0" data-type="Small garage / repair shop">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.4-.6-.6-2.4z"/></svg>Small garages</button>
+      <button type="button" class="tab" role="tab" id="fbw-t1" aria-controls="fbw-p1" aria-selected="false" data-seg="1" data-type="Auto parts store">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9l1.5-5h15L21 9M3 9h18v11H3zM9 20v-6h6v6"/></svg>Auto parts stores</button>
+      <button type="button" class="tab" role="tab" id="fbw-t2" aria-controls="fbw-p2" aria-selected="false" data-seg="2" data-type="Online retailer">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4M7 9h4M7 12h7"/></svg>Online retailers</button>
+      <button type="button" class="tab" role="tab" id="fbw-t3" aria-controls="fbw-p3" aria-selected="false" data-seg="3" data-type="Distributor">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8l-9-5-9 5v8l9 5 9-5zM3 8l9 5 9-5M12 13v8"/></svg>Distributors</button>
+    </div>
+
+    <!-- Panel 0 -->
+    <div class="seg-box row" role="tabpanel" id="fbw-p0" aria-labelledby="fbw-t0">
+      <div class="seg-text">
+        <div style="font-size:14px;font-weight:600;color:#888">For small garages &amp; repair shops</div>
+        <h3 style="margin-top:8px;font-size:30px;font-weight:800;letter-spacing:-.02em;line-height:1.2">The right kit for every job in your bay.</h3>
+        <p style="margin-top:14px;font-size:17px;line-height:1.65;color:var(--body)">Order rotors and pads matched to the vehicles you service, at wholesale pricing, delivered free to your shop.</p>
+        <div style="margin-top:12px">
+          <div class="check"><i><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></i>15% off every order on your wholesale account</div>
+          <div class="check"><i><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></i>Kits matched by vehicle — from daily drivers to trucks</div>
+          <div class="check"><i><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></i>OEM-compatible and easy to install</div>
+          <div class="check"><i><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></i>Real brake experts on the phone, without robots</div>
+        </div>
+        <a href="#fbw-apply" class="btn" style="margin-top:32px;height:50px;padding:0 24px;font-size:15px">Open a garage account</a>
+      </div>
+      <div class="seg-img"><img src="{{media url="wysiwyg/falcon-wholesale/rotor-xdb-black.jpg"}}" alt="Performance XDB cross-drilled rotor" loading="lazy"></div>
+    </div>
+
+    <!-- Panel 1 -->
+    <div class="seg-box row" role="tabpanel" id="fbw-p1" aria-labelledby="fbw-t1" hidden>
+      <div class="seg-text">
+        <div style="font-size:14px;font-weight:600;color:#888">For auto parts stores</div>
+        <h3 style="margin-top:8px;font-size:30px;font-weight:800;letter-spacing:-.02em;line-height:1.2">Fill your shelves with American-made brakes.</h3>
+        <p style="margin-top:14px;font-size:17px;line-height:1.65;color:var(--body)">Stock three kit lines that cover good, better and best for your walk-in customers, with margin left for you.</p>
+        <div style="margin-top:12px">
+          <div class="check"><i><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></i>Wholesale pricing that protects your margin</div>
+          <div class="check"><i><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></i>Three kit lines for every driving style and budget</div>
+          <div class="check"><i><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></i>Made in the USA, OEM-compatible fitment</div>
+          <div class="check"><i><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></i>Free shipping on restock orders</div>
+        </div>
+        <a href="#fbw-apply" class="btn" style="margin-top:32px;height:50px;padding:0 24px;font-size:15px">Open a store account</a>
+      </div>
+      <div class="seg-img"><img src="{{media url="wysiwyg/falcon-wholesale/rotor-blackkote.png"}}" alt="Premium Black Kote coated rotor" loading="lazy"></div>
+    </div>
+
+    <!-- Panel 2 -->
+    <div class="seg-box row" role="tabpanel" id="fbw-p2" aria-labelledby="fbw-t2" hidden>
+      <div class="seg-text">
+        <div style="font-size:14px;font-weight:600;color:#888">For online retailers</div>
+        <h3 style="margin-top:8px;font-size:30px;font-weight:800;letter-spacing:-.02em;line-height:1.2">Sell Falcon kits on your store or marketplaces.</h3>
+        <p style="margin-top:14px;font-size:17px;line-height:1.65;color:var(--body)">Add performance brake kits to your online catalog and ship your customers quality parts at a competitive price.</p>
+        <div style="margin-top:12px">
+          <div class="check"><i><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></i>15% off for resellers with a resale certificate or EIN</div>
+          <div class="check"><i><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></i>Performance, coated and drilled-and-slotted lines</div>
+          <div class="check"><i><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></i>Ask us about product photos and fitment info</div>
+          <div class="check"><i><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></i>Free shipping across the USA</div>
+        </div>
+        <a href="#fbw-apply" class="btn" style="margin-top:32px;height:50px;padding:0 24px;font-size:15px">Open a retailer account</a>
+      </div>
+      <div class="seg-img"><img src="{{media url="wysiwyg/falcon-wholesale/rotor-ss.png"}}" alt="Performance SS drilled and slotted rotor" loading="lazy"></div>
+    </div>
+
+    <!-- Panel 3 -->
+    <div class="seg-box row" role="tabpanel" id="fbw-p3" aria-labelledby="fbw-t3" hidden>
+      <div class="seg-text">
+        <div style="font-size:14px;font-weight:600;color:#888">For distributors</div>
+        <h3 style="margin-top:8px;font-size:30px;font-weight:800;letter-spacing:-.02em;line-height:1.2">Volume supply, built around your numbers.</h3>
+        <p style="margin-top:14px;font-size:17px;line-height:1.65;color:var(--body)">Tell us your expected monthly volume and the vehicles you cover — our team will set up pricing to match.</p>
+        <div style="margin-top:12px">
+          <div class="check"><i><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></i>Pricing set up around your monthly volume</div>
+          <div class="check"><i><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></i>Full range: brake kits, rotors and pads</div>
+          <div class="check"><i><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></i>Fast, reliable shipping across the USA</div>
+          <div class="check"><i><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></i>One dedicated contact for your account</div>
+        </div>
+        <a href="#fbw-apply" class="btn" style="margin-top:32px;height:50px;padding:0 24px;font-size:15px">Talk to our wholesale team</a>
+      </div>
+      <div class="seg-img"><img src="{{media url="wysiwyg/falcon-wholesale/rotor-xdb-black.jpg"}}" alt="Performance XDB cross-drilled rotor" loading="lazy"></div>
+    </div>
+  </section>
+
+  <!-- ============ SAVINGS CALCULATOR ============ -->
+  <section class="wrap" style="padding-top:56px;padding-bottom:56px">
+    <div class="calc row">
+      <div style="flex:1 1 440px;min-width:0">
+        <div class="eyebrow">Savings calculator</div>
+        <h2 style="margin-top:12px;font-size:34px;font-weight:800;letter-spacing:-.02em;line-height:1.2">See what 15% off adds up to.</h2>
+        <p style="margin-top:12px;font-size:16px;color:var(--body);line-height:1.6">Drag to your typical monthly brake-parts spend.</p>
+        <label for="fbw-spend" style="display:flex;justify-content:space-between;align-items:baseline;margin-top:32px;font-weight:600;font-size:15px">
+          <span>Monthly spend</span><span id="fbw-spend-out" style="font-size:28px;font-weight:800;letter-spacing:-.02em">$5,000</span></label>
+        <input id="fbw-spend" type="range" min="500" max="50000" step="500" value="5000">
+        <div style="display:flex;justify-content:space-between;font-size:13px;color:#777;margin-top:4px"><span>$500</span><span>$50,000+</span></div>
+      </div>
+      <div style="flex:0 1 400px;min-width:260px;display:flex;flex-direction:column;gap:14px">
+        <div style="background:var(--ink);color:#fff;border-radius:14px;padding:26px 28px">
+          <div style="font-size:14px;color:#BDBDBD;font-weight:500">You save every year</div>
+          <div id="fbw-year" style="font-size:52px;font-weight:800;letter-spacing:-.03em;line-height:1.1;margin-top:6px">$9,000</div>
+        </div>
+        <div style="display:flex;gap:14px">
+          <div class="stat"><div style="font-size:13px;color:var(--muted)">Per month</div><div id="fbw-month" style="font-size:22px;font-weight:800;margin-top:4px">$750</div></div>
+          <div class="stat"><div style="font-size:13px;color:var(--muted)">Shipping</div><div style="font-size:22px;font-weight:800;margin-top:4px;color:var(--red)">Free</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ HOW IT WORKS + APPLICATION FORM ============ -->
+  <section id="fbw-apply" class="wrap row" style="padding-top:56px;padding-bottom:72px;gap:56px;scroll-margin-top:120px">
+    <div style="flex:1 1 400px;min-width:0">
+      <div class="eyebrow">How it works</div>
+      <h2 class="h2">Open your account in 3 steps.</h2>
+      <div style="margin-top:36px">
+        <div class="step">
+          <div style="display:flex;flex-direction:column;align-items:center"><span class="step-n" style="background:var(--red)">1</span><span class="step-line"></span></div>
+          <div style="padding-bottom:30px"><div style="font-size:18px;font-weight:700;margin-top:10px">Send your business details</div><p style="margin-top:6px;font-size:15px;color:var(--body);line-height:1.6">Business name, address, phone and resale certificate or EIN — through the form or by email to <a href="mailto:info@falconbrakes.com">info@falconbrakes.com</a>.</p></div>
+        </div>
+        <div class="step">
+          <div style="display:flex;flex-direction:column;align-items:center"><span class="step-n">2</span><span class="step-line"></span></div>
+          <div style="padding-bottom:30px"><div style="font-size:18px;font-weight:700;margin-top:10px">Tell us what you work with</div><p style="margin-top:6px;font-size:15px;color:var(--body);line-height:1.6">The parts and vehicles you handle most, and your expected monthly volume.</p></div>
+        </div>
+        <div class="step">
+          <div style="display:flex;flex-direction:column;align-items:center"><span class="step-n">3</span></div>
+          <div><div style="font-size:18px;font-weight:700;margin-top:10px">Start ordering at wholesale</div><p style="margin-top:6px;font-size:15px;color:var(--body);line-height:1.6">We set up your account and pricing, usually within one business day.</p></div>
+        </div>
+      </div>
+      <div style="margin-top:40px;background:var(--soft);border-radius:14px;padding:24px 26px">
+        <div style="color:#F8B92A;font-size:18px;letter-spacing:2px" role="img" aria-label="5 out of 5 stars">★★★★★</div>
+        <p style="margin-top:10px;font-size:16px;line-height:1.6">“I run a small shop and we stock rotors from Falcon Brakes for our rare and import jobs. They’ve never let us down.”</p>
+        <div style="margin-top:14px;font-size:14px"><strong>Tony C.</strong> <span style="color:var(--muted)">· Shop owner, Phoenix, AZ</span></div>
+      </div>
+    </div>
+
+    <div style="flex:1 1 480px;min-width:0">
+      <div class="card">
+        <form id="fbw-form" novalidate style="display:flex;flex-direction:column;gap:18px">
+          <div><div style="font-size:24px;font-weight:800;letter-spacing:-.01em">Apply for wholesale</div><div style="font-size:15px;color:var(--muted);margin-top:6px">Free to apply. No commitment.</div></div>
+          <div class="fields">
+            <div><label for="fbw-biz">Business name</label><input id="fbw-biz" name="business" class="in" required autocomplete="organization"></div>
+            <div><label for="fbw-name">Contact name</label><input id="fbw-name" name="name" class="in" required autocomplete="name"></div>
+          </div>
+          <div class="fields">
+            <div><label for="fbw-mail">Email</label><input id="fbw-mail" name="email" type="email" class="in" required autocomplete="email"></div>
+            <div><label for="fbw-tel">Phone</label><input id="fbw-tel" name="telephone" type="tel" class="in" autocomplete="tel"></div>
+          </div>
+          <div class="fields">
+            <div><label for="fbw-type">Business type</label>
+              <select id="fbw-type" name="business_type" class="in"><option>Small garage / repair shop</option><option>Auto parts store</option><option>Online retailer</option><option>Distributor</option><option>Other</option></select></div>
+            <div><label for="fbw-vol">Expected monthly volume</label>
+              <select id="fbw-vol" name="volume" class="in"><option>Under $1,000</option><option>$1,000 – $5,000</option><option>$5,000 – $20,000</option><option>$20,000+</option></select></div>
+          </div>
+          <div><label for="fbw-ein">Resale certificate # or EIN</label><input id="fbw-ein" name="ein" class="in" required></div>
+          <div><label for="fbw-msg">Parts &amp; vehicles you work with most</label><textarea id="fbw-msg" name="parts" class="in" rows="3"></textarea></div>
+          <input type="text" name="hideit" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <div id="fbw-err" role="alert" style="display:none;color:var(--red-dk);font-size:14px;font-weight:600"></div>
+          <button type="submit" class="btn">Submit application</button>
+          <div style="font-size:13px;color:var(--muted);text-align:center">We reply within one business day.</div>
+        </form>
+        <div id="fbw-done" hidden style="text-align:center;padding:40px 10px">
+          <span style="width:72px;height:72px;border-radius:50%;background:var(--pink);color:var(--red);display:inline-flex;align-items:center;justify-content:center"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></span>
+          <div style="font-size:26px;font-weight:800;margin-top:20px">Application received</div>
+          <p style="font-size:16px;color:var(--body);line-height:1.6;margin:10px auto 0;max-width:360px">Thanks! Our wholesale team will set up your account and pricing, usually within one business day.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ WHOLESALE FAQ ============ -->
+  <section style="background:var(--soft)">
+    <div class="wrap" style="max-width:880px;padding-top:88px;padding-bottom:88px">
+      <h2 style="font-size:36px;font-weight:800;letter-spacing:-.02em;text-align:center">Wholesale FAQ</h2>
+      <div class="faq">
+        <details open><summary>Who can apply for a wholesale account?<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary>
+          <p>Any business that installs or resells brake parts: small garages and repair shops, auto parts stores, online retailers (including marketplace sellers) and distributors. If you buy brake parts to resell or install for customers, you qualify.</p></details>
+        <details open><summary>What do I need to apply?<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary>
+          <p>Your business name, address and phone number, plus a resale certificate or EIN. Tell us which parts and vehicles you work with most and your expected monthly volume so we can set up the right pricing.</p></details>
+        <details open><summary>How much do I save?<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary>
+          <p>Wholesale accounts get 15% off every order plus free shipping across the USA. Distributors and high-volume buyers can contact our team to discuss pricing based on their monthly volume.</p></details>
+        <details open><summary>How long does it take to get approved?<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary>
+          <p>We usually set up your wholesale account and pricing within one business day after receiving your application and documents.</p></details>
+        <details open><summary>Which vehicles do you cover?<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary>
+          <p>Our catalog has over 200,000 part references for almost every car possible — from classic and discontinued models to newly released vehicles, including imports, rare fitments, trucks and SUVs. If you can’t find a part, email us and we’ll look it up.</p></details>
+        <details open><summary>Which products can I order at wholesale prices?<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary>
+          <p>Our full range of brake kits, rotors and pads, including the Performance XDB (cross-drilled), Premium Black Kote (coated with ceramic pads) and Performance SS (drilled and slotted) lines. All parts are made in the USA and OEM-compatible.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FINAL CTA ============ -->
+  <section class="wrap" style="padding-top:72px;padding-bottom:96px">
+    <div class="cta-box row" style="background:var(--red);color:#fff;border-radius:20px;padding:52px 56px;gap:28px;align-items:center;justify-content:space-between">
+      <div style="flex:1 1 460px">
+        <div style="font-size:34px;font-weight:800;letter-spacing:-.02em;line-height:1.2">Garage, store, e-shop or distributor — we’ve got you covered.</div>
+        <div style="font-size:17px;margin-top:10px;color:#FFE3E1">15% off + free shipping across the USA. Expert support, without robots.</div>
+      </div>
+      <a href="#fbw-apply" style="display:inline-flex;align-items:center;height:56px;padding:0 30px;background:#fff;color:#111;border-radius:8px;font-weight:700;font-size:16px;text-decoration:none">Get wholesale pricing</a>
+    </div>
+  </section>
 </div>
-<div class="falcon-page__card">
-<img src="{{media url="wysiwyg/black-kote-kit.jpg"}}" alt="Premium Black Kote Brake Kit" loading="lazy">
-<h3>Premium Black Kote</h3>
-<p>Anti-corrosion coated rotors with ceramic pads for quiet daily performance.</p>
-<p><a href="{{store direct_url="collections/brake-kits/premium-x-coated-kits.html"}}">Shop coated kits</a></p>
-</div>
-<div class="falcon-page__card">
-<img src="{{media url="wysiwyg/ss-brake-kit.jpg"}}" alt="Performance SS Brake Kit" loading="lazy">
-<h3>Performance SS</h3>
-<p>A slotted surface channels gas and debris away under heavier use.</p>
-<p><a href="{{store direct_url="collections/brake-kits/silver-x-drilled-slotted-brake-kits.html"}}">Shop SS kits</a></p>
-</div>
-</div>
-</div>
-{{block id="cdr_home_reviews"}}
+
+<script>
+(function () {
+  /* ---- SETTINGS (developer: adjust if needed) ---- */
+  var FORM_ENDPOINT  = ''/contact/index/post'';     // Magento 2 built-in contact form; sends to the Contacts email set in Stores > Config > General > Contacts
+  var FALLBACK_EMAIL = ''info@falconbrakes.com'';   // used if the POST fails
+
+  var root = document.querySelector(''.fbw'');
+  if (!root) return;
+
+  /* Tabs: business type */
+  var tabs = root.querySelectorAll(''[role="tab"]'');
+  var typeSelect = root.querySelector(''#fbw-type'');
+  function selectTab(tab) {
+    tabs.forEach(function (t) {
+      var on = t === tab;
+      t.setAttribute(''aria-selected'', on ? ''true'' : ''false'');
+      t.tabIndex = on ? 0 : -1;
+      root.querySelector(''#'' + t.getAttribute(''aria-controls'')).hidden = !on;
+    });
+    if (typeSelect) typeSelect.value = tab.getAttribute(''data-type'');
+  }
+  tabs.forEach(function (t, i) {
+    t.addEventListener(''click'', function () { selectTab(t); });
+    t.addEventListener(''keydown'', function (e) {
+      if (e.key !== ''ArrowRight'' && e.key !== ''ArrowLeft'') return;
+      var n = tabs[(i + (e.key === ''ArrowRight'' ? 1 : tabs.length - 1)) % tabs.length];
+      selectTab(n); n.focus();
+    });
+  });
+
+  /* Savings calculator */
+  var range = root.querySelector(''#fbw-spend'');
+  function usd(n) { return ''$'' + Math.round(n).toLocaleString(''en-US''); }
+  function calc() {
+    var v = Number(range.value);
+    root.querySelector(''#fbw-spend-out'').textContent = usd(v) + (v >= 50000 ? ''+'' : '''');
+    root.querySelector(''#fbw-month'').textContent = usd(v * 0.15);
+    root.querySelector(''#fbw-year'').textContent = usd(v * 0.15 * 12);
+  }
+  if (range) { range.addEventListener(''input'', calc); calc(); }
+
+  /* Application form -> Magento contact form */
+  var form = root.querySelector(''#fbw-form'');
+  var err = root.querySelector(''#fbw-err'');
+  function getFormKey() {
+    var m = document.cookie.match(/(?:^|;\\s*)form_key=([^;]+)/);
+    if (m) return decodeURIComponent(m[1]);
+    var i = document.querySelector(''input[name="form_key"]'');
+    return i ? i.value : '''';
+  }
+  function done() { form.hidden = true; root.querySelector(''#fbw-done'').hidden = false; }
+  if (form) form.addEventListener(''submit'', function (e) {
+    e.preventDefault();
+    err.style.display = ''none'';
+    var required = form.querySelectorAll(''[required]'');
+    for (var i = 0; i < required.length; i++) {
+      if (!required[i].value.trim() || (required[i].type === ''email'' && !/^\\S+@\\S+\\.\\S+$/.test(required[i].value))) {
+        err.textContent = ''Please fill in '' + form.querySelector(''label[for="'' + required[i].id + ''"]'').textContent.toLowerCase() + ''.'';
+        err.style.display = ''block''; required[i].focus(); return;
+      }
+    }
+    var f = form.elements;
+    var comment =
+      ''WHOLESALE APPLICATION\\n'' +
+      ''Business: '' + f.business.value + ''\\n'' +
+      ''Business type: '' + f.business_type.value + ''\\n'' +
+      ''Monthly volume: '' + f.volume.value + ''\\n'' +
+      ''Resale cert / EIN: '' + f.ein.value + ''\\n'' +
+      ''Parts & vehicles: '' + f.parts.value;
+    var data = new FormData();
+    data.append(''name'', f.name.value);
+    data.append(''email'', f.email.value);
+    data.append(''telephone'', f.telephone.value);
+    data.append(''comment'', comment);
+    data.append(''hideit'', f.hideit.value);
+    data.append(''form_key'', getFormKey());
+
+    var btn = form.querySelector(''button[type="submit"]'');
+    btn.disabled = true; btn.textContent = ''Sending…'';
+    fetch(FORM_ENDPOINT, { method: ''POST'', body: data, credentials: ''same-origin'' })
+      .then(function (r) {
+        if (!r.ok) throw new Error(r.status);
+        /* Magento answers with a redirect either way; an error (e.g. invalid form key) comes back as an error message
+           in the mage-messages cookie. Read it, then drop it so it does not pop up on the next page. */
+        var m = document.cookie.match(/(?:^|;\\s*)mage-messages=([^;]*)/), msgs = [];
+        try { msgs = m ? JSON.parse(decodeURIComponent(m[1])) : []; } catch (x) {}
+        document.cookie = ''mage-messages=; path=/; expires=Thu, 01 Jan 1970 00:00:00 GMT'';
+        if (msgs.some(function (x) { return x.type === ''error''; })) throw new Error(''rejected'');
+        done();
+      })
+      .catch(function () {
+        window.location.href = ''mailto:'' + FALLBACK_EMAIL + ''?subject='' + encodeURIComponent(''Wholesale application — '' + f.business.value) +
+          ''&body='' + encodeURIComponent(comment + ''\\nContact: '' + f.name.value + '' / '' + f.email.value + '' / '' + f.telephone.value);
+        done();
+      });
+  });
+})();
+</script>
 '
 WHERE identifier = 'wholesale';
 

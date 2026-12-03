@@ -1,66 +1,253 @@
 <!--
 title: About Falcon Performance Brakes
+layout: cms-full-width
 meta_title: About Us | American Brake Parts Specialist | Falcon Performance Brakes
-meta_description: Falcon Performance Brakes is an American brake parts specialist: performance and replacement brake kits, rotors and pads for cars, trucks and SUVs, shipped across the USA.
-source: falconbrakes.com/about-us (2026-12-02), shipping line aligned with the shipping page
+meta_description: Falcon Performance Brakes: American brake parts specialist with 15+ years of expertise. Sport and replacement brake kits treated and assembled in the USA, free shipping over $100, 30-day returns.
+source: the client's About Us page (Falcon-About-Us-Page.zip, 2026-12-03): own H1, scoped .fba styles and script; Inter comes from the theme, links via {{store direct_url}}, Black XD card shows the black rotor (catalog xdb-r.jpg)
 -->
-<div class="falcon-page">
-<p><img src="{{media url="wysiwyg/about-hero-bg.jpg"}}" alt="About Falcon Performance" loading="lazy"></p>
+<style>
+.fba{--red:#D9362E;--red-dk:#B02A23;--ink:#111;--body:#555;--muted:#666;--line:#EAEAEA;--soft:#F7F7F7;--pink:#FCEBEA;
+  font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased;line-height:1.5}
+.fba *,.fba *::before,.fba *::after{box-sizing:border-box}
+.fba h1,.fba h2,.fba h3,.fba p{margin:0}
+.fba a{color:var(--red)}
+.fba [hidden]{display:none !important}
+.fba .wrap{max-width:1200px;margin:0 auto;padding-left:40px;padding-right:40px}
+.fba .row{display:flex;flex-wrap:wrap}
+.fba .eyebrow{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--red)}
+.fba .h2{margin-top:12px;font-size:40px;font-weight:800;letter-spacing:-.02em;line-height:1.15}
+.fba .lead{margin-top:14px;font-size:17px;color:var(--body);line-height:1.6;max-width:640px}
+.fba .btn{display:inline-flex;align-items:center;gap:10px;height:54px;padding:0 28px;background:var(--red);color:#fff !important;border-radius:8px;font-weight:700;font-size:16px;text-decoration:none;transition:background .15s,transform .15s}
+.fba .btn:hover{background:var(--red-dk);transform:translateY(-1px)}
+.fba .btn-ghost{display:inline-flex;align-items:center;height:54px;padding:0 24px;border:1px solid rgba(255,255,255,.3);color:#fff !important;border-radius:8px;font-weight:600;font-size:16px;text-decoration:none}
 
-<span class="falcon-page__eyebrow">American automotive premium &amp; brake parts specialist</span>
-<p class="falcon-page__lead">Over 15 years of car enthusiasm and automotive expertise, delivering low prices and great customer service.</p>
+/* hero */
+.fba .hero{position:relative;background:#0b0b0b url('{{media url="wysiwyg/falcon-about/about-hero.jpg"}}') center/cover no-repeat;color:#fff}
+.fba .hero::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(10,10,10,.92) 0%,rgba(10,10,10,.78) 45%,rgba(10,10,10,.25) 100%)}
+.fba .hero-in{position:relative;padding-top:120px;padding-bottom:120px}
+.fba .pill{display:inline-flex;background:rgba(217,54,46,.18);color:#FF6B63;font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:8px 14px;border-radius:999px}
+.fba .hero h1{margin-top:22px;font-size:60px;line-height:1.04;font-weight:800;letter-spacing:-.03em;max-width:720px}
+.fba .hero p{margin-top:22px;font-size:19px;line-height:1.6;color:#D0D0D0;max-width:560px}
 
-<h2>Who we are</h2>
-<p>Falcon Performance Brakes was established by Americans for Americans. As car enthusiasts and automotive part specialists for over 15 years, you can be sure our team will give you the low prices and customer service you deserve.</p>
-<p>We are your source for replacement and high performance brake parts online in the United States. Our mission is to help you, so we work hard to get you everyday low prices on high quality products for your car, truck or SUV.</p>
+/* stats */
+.fba .stats{margin-top:-56px;position:relative;z-index:2}
+.fba .stats-box{background:#fff;border-radius:16px;box-shadow:0 24px 60px rgba(17,17,17,.12);display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.fba .stat{padding:30px 28px}
+.fba .stat+.stat{border-left:1px solid #EEE}
+.fba .stat b{display:block;font-size:34px;font-weight:800;letter-spacing:-.03em;line-height:1.1}
+.fba .stat span{display:block;margin-top:6px;font-size:14px;color:var(--muted)}
 
-<h2>What we guarantee</h2>
-<ul>
-<li>High quality sport brake kits that are machined, treated and assembled in the USA</li>
-<li>High quality replacement brake kits that are treated and assembled in the USA</li>
-<li>Great value replacement, performance and racing brake pad sets</li>
-<li>Free US shipping on orders over $100 and 30-day returns</li>
-</ul>
+/* who we are */
+.fba .who{gap:64px;align-items:center}
+.fba .who p.body{margin-top:18px;font-size:17px;line-height:1.7;color:var(--body)}
+.fba .quote{background:var(--ink);color:#fff;border-radius:20px;padding:44px;position:relative;overflow:hidden}
+.fba .quote .mark{font-size:120px;line-height:.8;color:var(--red);font-weight:800;font-family:Georgia,serif}
+.fba .quote p{font-size:24px;font-weight:700;line-height:1.35;letter-spacing:-.01em;margin-top:6px}
+.fba .flag{display:flex;align-items:center;gap:10px;margin-top:26px;font-size:14px;color:#BDBDBD;font-weight:600}
+.fba .flag i{width:28px;height:3px;background:var(--red);display:block}
 
-<h2>Which brake kit is best for you?</h2>
-<p>Not sure which kit to pick? Here is a breakdown of our product lines so you can choose with confidence.</p>
+/* guarantees */
+.fba .gbox{background:var(--soft)}
+.fba .ggrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;margin-top:40px}
+.fba .g{background:#fff;border:1px solid var(--line);border-radius:14px;padding:28px 24px}
+.fba .g .ic{width:48px;height:48px;border-radius:12px;background:var(--pink);color:var(--red);display:flex;align-items:center;justify-content:center}
+.fba .g h3{margin-top:20px;font-size:18px;font-weight:800;line-height:1.3}
+.fba .g p{margin-top:8px;font-size:15px;line-height:1.6;color:var(--body)}
 
-<div class="falcon-page__cards">
-<div class="falcon-page__card">
-<img src="{{media url="wysiwyg/xdb-brake-kit.jpg"}}" alt="Black XD Cross Drilled Brake Kit" loading="lazy">
-<span class="falcon-page__tag">Best overall performance</span>
-<h3>Black XD Cross Drilled Brake Kit</h3>
-<p>A cross drilled brake rotor with anti-rust coating, paired with Carbon performance brake pads.</p>
-<p><strong>Reasons to buy:</strong> rotors keep warping, you need better stopping power, you want something that lasts longer than OEM and looks good behind the wheels.</p>
-<p><strong>Best for:</strong> performance cars with powerful engines, track and race; trucks such as the F-150 or Sierra 1500 that tow or do long trips. Especially good with Kevlar brake pads.</p>
+/* kits */
+.fba .chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px;align-items:center}
+.fba .chips .lbl{font-size:15px;font-weight:700;margin-right:6px}
+.fba .chip{height:44px;padding:0 18px;border-radius:999px;border:1.5px solid #E2E2E2;background:#fff;font:inherit;font-size:15px;font-weight:600;color:var(--ink);cursor:pointer}
+.fba .chip[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+.fba .kits{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:28px}
+.fba .kit{border:1.5px solid var(--line);border-radius:16px;padding:28px;display:flex;flex-direction:column;position:relative;background:#fff;transition:border-color .2s,box-shadow .2s}
+.fba .kit.rec{border-color:var(--red);box-shadow:0 18px 44px rgba(217,54,46,.12)}
+.fba .kit .rec-tag{position:absolute;top:-13px;left:24px;background:var(--red);color:#fff;font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;padding:5px 12px;border-radius:999px}
+.fba .kit img{width:170px;height:170px;object-fit:contain;align-self:center;mix-blend-mode:multiply}
+.fba .badge{display:inline-flex;align-self:flex-start;margin-top:18px;background:var(--soft);border-radius:6px;padding:5px 10px;font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--ink)}
+.fba .kit h3{margin-top:12px;font-size:20px;font-weight:800;line-height:1.25}
+.fba .kit .desc{margin-top:8px;font-size:15px;line-height:1.6;color:var(--body)}
+.fba .kit dl{margin:18px 0 0;padding-top:18px;border-top:1px solid #EEE;flex:1}
+.fba .kit dt{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--red)}
+.fba .kit dd{margin:4px 0 14px;font-size:14.5px;line-height:1.6;color:var(--body)}
+.fba .kit .shop{margin-top:6px;font-weight:700;font-size:15px;text-decoration:none}
+
+/* faq */
+.fba .faq{background:#fff;border-radius:14px;border:1px solid var(--line);overflow:hidden;margin-top:32px}
+.fba .faq details+details{border-top:1px solid #EEE}
+.fba .faq summary{list-style:none;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:22px 26px;font-size:17px;font-weight:700;cursor:pointer}
+.fba .faq summary::-webkit-details-marker{display:none}
+.fba .faq summary svg{flex:none;color:var(--red);transition:transform .2s}
+.fba .faq details[open] summary svg{transform:rotate(45deg)}
+.fba .faq details p{padding:0 26px 24px;font-size:16px;line-height:1.65;color:var(--body)}
+
+@media (max-width:900px){
+  .fba .stats-box,.fba .ggrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .fba .stat:nth-child(3){border-left:0}
+  .fba .stat:nth-child(n+3){border-top:1px solid #EEE}
+  .fba .kits{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:640px){
+  .fba .wrap{padding-left:20px;padding-right:20px}
+  .fba .hero h1{font-size:38px}
+  .fba .hero-in{padding-top:72px;padding-bottom:96px}
+  .fba .h2{font-size:30px}
+  .fba .ggrid{grid-template-columns:minmax(0,1fr)}
+  .fba .quote{padding:32px 26px}
+}
+</style>
+
+<div class="fba">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="wrap hero-in">
+      <span class="pill">About Falcon Performance Brakes</span>
+      <h1>Built by car enthusiasts. Made for American roads.</h1>
+      <p>American automotive premium &amp; brake parts specialist — over 15 years of car enthusiasm and automotive expertise, delivering low prices and great customer service.</p>
+      <div class="row" style="gap:14px;margin-top:34px">
+        <a class="btn" href="{{store direct_url="collections/brake-kits.html"}}">Shop brake kits
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a class="btn-ghost" href="#fba-kits">Which kit is right for me?</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- STATS -->
+  <section class="wrap stats">
+    <div class="stats-box">
+      <div class="stat"><b>15+ years</b><span>of automotive expertise</span></div>
+      <div class="stat"><b style="color:var(--red)">200,000+</b><span>part references, classic to new</span></div>
+      <div class="stat"><b>USA</b><span>brake kits treated &amp; assembled here</span></div>
+      <div class="stat"><b>30-day</b><span>returns · free shipping over $100</span></div>
+    </div>
+  </section>
+
+  <!-- WHO WE ARE -->
+  <section class="wrap row who" style="padding-top:110px;padding-bottom:110px">
+    <div style="flex:1 1 520px;min-width:0">
+      <div class="eyebrow">Who we are</div>
+      <h2 class="h2">By Americans, for Americans.</h2>
+      <p class="body">Falcon Performance Brakes was established by Americans for Americans. As car enthusiasts and automotive part specialists for over 15 years, you can be sure our team will give you the low prices and customer service you deserve.</p>
+      <p class="body">We are your source for replacement and high performance brake parts online in the United States — for your car, truck or SUV.</p>
+    </div>
+    <div style="flex:1 1 420px;min-width:0">
+      <div class="quote">
+        <div class="mark" aria-hidden="true">“</div>
+        <p>Our mission is to help you — so we work hard to get you everyday low prices on high quality products.</p>
+        <div class="flag"><i></i>The Falcon team</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHAT WE GUARANTEE -->
+  <section class="gbox">
+    <div class="wrap" style="padding-top:96px;padding-bottom:96px">
+      <div class="eyebrow">What we guarantee</div>
+      <h2 class="h2">Quality you can feel at the pedal.</h2>
+      <div class="ggrid">
+        <div class="g">
+          <div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/></svg></div>
+          <h3>Sport brake kits</h3>
+          <p>High quality kits, machined, treated and assembled in the USA.</p>
+        </div>
+        <div class="g">
+          <div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><path d="M9 12l2 2 4-4"/></svg></div>
+          <h3>Replacement brake kits</h3>
+          <p>High quality kits, treated and assembled in the USA.</p>
+        </div>
+        <div class="g">
+          <div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="10" rx="2"/><path d="M7 7v10M17 7v10"/></svg></div>
+          <h3>Brake pad sets</h3>
+          <p>Great value replacement, performance and racing pads.</p>
+        </div>
+        <div class="g">
+          <div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="17.5" cy="17.5" r="1.8"/></svg></div>
+          <h3>Free shipping &amp; returns</h3>
+          <p>Free US shipping on orders over $100 and 30-day returns.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHICH KIT -->
+  <section id="fba-kits" class="wrap" style="padding-top:110px;padding-bottom:96px">
+    <div class="eyebrow">Which brake kit is best for you?</div>
+    <h2 class="h2">Choose your kit with confidence.</h2>
+    <p class="lead">Not sure which kit to pick? Tell us how you drive and we’ll point you to the right line.</p>
+
+    <div class="chips" role="group" aria-label="How do you drive?">
+      <span class="lbl">I drive…</span>
+      <button type="button" class="chip" data-kit="0" aria-pressed="true">A performance car / track</button>
+      <button type="button" class="chip" data-kit="0" aria-pressed="false">A truck that tows</button>
+      <button type="button" class="chip" data-kit="1" aria-pressed="false">Hard, want an even pad surface</button>
+      <button type="button" class="chip" data-kit="2" aria-pressed="false">A daily driver / family car</button>
+    </div>
+
+    <div class="kits">
+      <article class="kit rec" data-kit="0">
+        <span class="rec-tag">Recommended for you</span>
+        <img src="{{media url="wysiwyg/falcon-about/rotor-xdb-black.jpg"}}" loading="lazy" alt="Black XD Cross Drilled Brake Kit">
+        <span class="badge">Best overall performance</span>
+        <h3>Black XD Cross Drilled Brake Kit</h3>
+        <p class="desc">A cross drilled brake rotor with anti-rust coating, paired with Carbon performance brake pads.</p>
+        <dl>
+          <dt>Reasons to buy</dt><dd>Rotors keep warping, you need better stopping power, you want something that lasts longer than OEM and looks good behind the wheels.</dd>
+          <dt>Best for</dt><dd>Performance cars with powerful engines, track and race; trucks such as the F-150 or Sierra 1500 that tow or do long trips. Especially good with Kevlar brake pads.</dd>
+        </dl>
+        <a class="shop" href="{{store direct_url="collections/brake-kits/black-x-drilled-brake-kits.html"}}">Shop Black XD kits →</a>
+      </article>
+      <article class="kit" data-kit="1">
+        <span class="rec-tag" hidden>Recommended for you</span>
+        <img src="{{media url="wysiwyg/falcon-about/rotor-ss.png"}}" loading="lazy" alt="Silver Series Cross Drilled and Slotted Brake Kit">
+        <span class="badge">Best overall performance</span>
+        <h3>Silver Series Cross Drilled &amp; Slotted Brake Kit</h3>
+        <p class="desc">A cross drilled and slotted brake rotor with anti-rust coating, paired with Carbon performance brake pads.</p>
+        <dl>
+          <dt>Reasons to buy</dt><dd>Rotors keep warping, you need better stopping power, you want something that lasts longer than OEM and looks good behind the wheels.</dd>
+          <dt>Best for</dt><dd>Performance cars with powerful engines, track and race; trucks that tow or do long trips. Especially good with Kevlar brake pads.</dd>
+        </dl>
+        <a class="shop" href="{{store direct_url="collections/brake-kits/silver-x-drilled-slotted-brake-kits.html"}}">Shop Silver Series kits →</a>
+      </article>
+      <article class="kit" data-kit="2">
+        <span class="rec-tag" hidden>Recommended for you</span>
+        <img src="{{media url="wysiwyg/falcon-about/rotor-blackkote.png"}}" loading="lazy" alt="Premium X-Coated Brake Kit">
+        <span class="badge">Lowest dust · daily driver</span>
+        <h3>Premium X-Coated Brake Kit</h3>
+        <p class="desc">An electrostatic coated, rust proof brake rotor paired with Premium Ceramic brake pads.</p>
+        <dl>
+          <dt>Reasons to buy</dt><dd>Very low brake dust, a smooth and quiet ride, rust resistance and a cleaner wheel look for everyday use.</dd>
+          <dt>Best for</dt><dd>Daily driven sedans, SUVs and family vehicles where low maintenance, comfort and clean wheels matter more than track performance.</dd>
+        </dl>
+        <a class="shop" href="{{store direct_url="collections/brake-kits/premium-x-coated-kits.html"}}">Shop X-Coated kits →</a>
+      </article>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="wrap" style="padding-top:72px;padding-bottom:96px">
+    <div class="row" style="background:var(--ink);color:#fff;border-radius:20px;padding:52px 56px;gap:28px;align-items:center;justify-content:space-between">
+      <div style="flex:1 1 460px">
+        <div style="font-size:32px;font-weight:800;letter-spacing:-.02em;line-height:1.2">Questions about fitment or an order?</div>
+        <div style="font-size:17px;margin-top:10px;color:#BDBDBD">Real brake experts, without robots. Email <a href="mailto:info@falconbrakes.com" style="color:#fff;font-weight:600">info@falconbrakes.com</a></div>
+      </div>
+      <div class="row" style="gap:12px">
+        <a class="btn" href="{{store direct_url="contact"}}">Contact us</a>
+        <a class="btn-ghost" href="{{store direct_url="wholesale"}}">Wholesale program</a>
+      </div>
+    </div>
+  </section>
 </div>
-<div class="falcon-page__card">
-<img src="{{media url="wysiwyg/ss-brake-kit.jpg"}}" alt="Silver Series Cross Drilled and Slotted Brake Kit" loading="lazy">
-<span class="falcon-page__tag">Best overall performance</span>
-<h3>Silver Series Cross Drilled and Slotted Brake Kit</h3>
-<p>A cross drilled and slotted brake rotor with anti-rust coating, paired with Carbon performance brake pads.</p>
-<p><strong>Reasons to buy:</strong> rotors keep warping, you need better stopping power, you want something that lasts longer than OEM and looks good behind the wheels.</p>
-<p><strong>Best for:</strong> performance cars with powerful engines, track and race; trucks that tow or do long trips. Especially good with Kevlar brake pads.</p>
-</div>
-<div class="falcon-page__card">
-<img src="{{media url="wysiwyg/black-kote-kit.jpg"}}" alt="Premium X-Coated Brake Kit" loading="lazy">
-<span class="falcon-page__tag">Lowest dust, daily driver</span>
-<h3>Premium X-Coated Brake Kit</h3>
-<p>An electrostatic coated, rust proof brake rotor paired with Premium Ceramic brake pads.</p>
-<p><strong>Reasons to buy:</strong> very low brake dust, a smooth and quiet ride, rust resistance and a cleaner wheel look for everyday use.</p>
-<p><strong>Best for:</strong> daily driven sedans, SUVs and family vehicles where low maintenance, comfort and clean wheels matter more than track performance.</p>
-</div>
-</div>
 
-<h2>Common questions</h2>
-<details>
-<summary>Black XD or Silver Series?</summary>
-<p>The Silver Series rotors have slots, which level the pad surface and keep it even. The advantage is a constant, flat friction surface; the trade-off is that the slots shave off some pad compound.</p>
-</details>
-<details>
-<summary>X-Coat or Z-Coat?</summary>
-<p>They are the exact same product: one comes in black and the other in grey.</p>
-</details>
-
-<p>Questions about fitment or an order? <a href="{{store direct_url="contact"}}">Contact us</a> or email <a href="mailto:{{config path="trans_email/ident_support/email"}}">{{config path="trans_email/ident_support/email"}}</a>.</p>
-</div>
+<script>
+(function(){
+  var root=document.querySelector('.fba'); if(!root) return;
+  var chips=root.querySelectorAll('.chip'), kits=root.querySelectorAll('.kit');
+  chips.forEach(function(c){ c.addEventListener('click',function(){
+    chips.forEach(function(x){x.setAttribute('aria-pressed', x===c?'true':'false');});
+    var k=c.getAttribute('data-kit');
+    kits.forEach(function(card){ var on=card.getAttribute('data-kit')===k;
+      card.classList.toggle('rec',on); card.querySelector('.rec-tag').hidden=!on; });
+  });});
+})();
+</script>

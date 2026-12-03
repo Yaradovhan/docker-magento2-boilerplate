@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Build sql/69-falcon-cms-pages.sql from content/pages/<identifier>.html.
 
-Each page file starts with an HTML comment of `key: value` lines (title, meta_title, meta_description, source);
+Each page file starts with an HTML comment of `key: value` lines (title, meta_title, meta_description, source,
+optional layout, default 1column);
 the rest is the page content. Edit the HTML, run `python3 bin/falcon-db/gen-cms-pages.py`, commit both.
 """
 import re
@@ -61,7 +62,8 @@ def main() -> None:
         "-- Same identifiers as CDR's pages, so menu, footer and the old Falcon redirects (step 50) keep working.",
         "-- Texts: About and Shipping from falconbrakes.com; Terms adapted from falconbrakes.com for the US store;",
         "-- Returns & Warranty, FAQ, Privacy and the wholesale how-to are DRAFTS for the client (live pages are empty).",
-        "-- Layout 1column + the theme's .falcon-page styles (Magelab/falcon _extend.less). After applying: flush the cache.",
+        "-- Layout 1column + the theme's .falcon-page styles (Magelab/falcon _extend.less); About and Wholesale are the client's",
+        "-- own full-width pages (cms-full-width, scoped .fba / .fbw styles and scripts). After applying: flush the cache.",
         "-- Idempotent.",
         "",
     ]
@@ -73,7 +75,7 @@ def main() -> None:
             "UPDATE cms_page SET "
             f"title = {sql(meta['title'])}, content_heading = {sql(meta['title'])}, "  # content_heading is the page's H1
             f"meta_title = {sql(meta['meta_title'])}, meta_description = {sql(meta['meta_description'])}, "
-            "meta_keywords = NULL, page_layout = '1column', is_active = 1, "
+            f"meta_keywords = NULL, page_layout = {sql(meta.get('layout', '1column'))}, is_active = 1, "
             f"content = {sql(content)}\nWHERE identifier = {sql(identifier)};"
         )
         out.append("")

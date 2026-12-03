@@ -1,49 +1,368 @@
 <!--
 title: Shipping Information
-meta_title: Shipping Information | Free US Shipping Over $100 | Falcon Performance Brakes
-meta_description: Falcon ships brake kits, rotors and pads across the USA: free Standard shipping on orders over $100, Expedited in 2-3 days and Overnight in 1 business day.
-source: falconbrakes.com/shipping-info (2026-12-02); "United States and Canada" corrected to US only, as the store ships
+layout: cms-full-width
+meta_title: Shipping & Returns | Free US Shipping Over $100 | Falcon Performance Brakes
+meta_description: Free standard shipping on orders over $100, expedited shipping for $39.99, fully insured with UPS & FedEx tracking, and 30-day returns.
+source: the client's Shipping page (Falcon-Shipping-Page.zip, 2026-12-03): own H1, scoped .fbs styles, ship-date estimator script; Inter comes from the theme. Rates on the page (Expedited $39.99, no Overnight) are the client's: checkout must match
 -->
-<div class="falcon-page">
-<p class="falcon-page__lead">Fast, insured shipping on every order. Below are our rates, delivery times and answers to common shipping questions.</p>
+<style>
+.fbs{--red:#D9362E;--red-dk:#B02A23;--ink:#111;--body:#555;--muted:#666;--line:#EAEAEA;--soft:#F7F7F7;--pink:#FCEBEA;
+  font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased;line-height:1.5}
+.fbs *,.fbs *::before,.fbs *::after{box-sizing:border-box}
+.fbs h1,.fbs h2,.fbs h3,.fbs p{margin:0}
+.fbs a{color:var(--red)}
+.fbs [hidden]{display:none !important}
+.fbs .wrap{max-width:1200px;margin:0 auto;padding-left:40px;padding-right:40px}
+.fbs .row{display:flex;flex-wrap:wrap}
+.fbs .eyebrow{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--red)}
+.fbs .h2{margin-top:12px;font-size:40px;font-weight:800;letter-spacing:-.02em;line-height:1.15}
+.fbs .lead{margin-top:14px;font-size:17px;color:var(--body);line-height:1.6;max-width:640px}
+.fbs .btn{display:inline-flex;align-items:center;gap:10px;height:54px;padding:0 28px;background:var(--red);color:#fff !important;border-radius:8px;font-weight:700;font-size:16px;text-decoration:none;transition:background .15s,transform .15s}
+.fbs .btn:hover{background:var(--red-dk);transform:translateY(-1px)}
+.fbs .btn-ghost{display:inline-flex;align-items:center;height:54px;padding:0 24px;border:1px solid rgba(255,255,255,.3);color:#fff !important;border-radius:8px;font-weight:600;font-size:16px;text-decoration:none}
 
-<h2>Shipping rates</h2>
-<table>
-<thead><tr><th>Method</th><th>Delivery time</th><th>Cost</th><th>Notes</th></tr></thead>
-<tbody>
-<tr><td>Standard</td><td>3-7 business days</td><td>Free over $100<br>$8.99 under $100</td><td></td></tr>
-<tr><td>Expedited</td><td>2-3 business days</td><td>$14.99</td><td>Order by 2pm EST</td></tr>
-<tr><td>Overnight</td><td>1 business day</td><td>$29.99</td><td>Order by 12pm EST</td></tr>
-</tbody>
-</table>
-<p>Rates apply to the contiguous United States. Alaska, Hawaii and Puerto Rico may incur surcharges.</p>
+/* hero */
+.fbs .hero{position:relative;background:#0b0b0b url('{{media url="wysiwyg/falcon-shipping/about-hero.jpg"}}') center/cover no-repeat;color:#fff;overflow:hidden}
+.fbs .hero::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(10,10,10,.95) 0%,rgba(10,10,10,.85) 48%,rgba(10,10,10,.55) 100%)}
+.fbs .hero-in{position:relative;padding-top:80px;padding-bottom:88px;gap:48px;align-items:center}
+.fbs .pill{display:inline-flex;background:rgba(217,54,46,.2);color:#FF6B63;font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:8px 14px;border-radius:999px}
+.fbs .hero h1{margin-top:22px;font-size:58px;line-height:1.04;font-weight:800;letter-spacing:-.03em}
+.fbs .hero h1 em{font-style:normal;color:var(--red)}
+.fbs .hero p{margin-top:20px;font-size:19px;line-height:1.6;color:#C9C9C9;max-width:540px}
+.fbs .hl{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.fbs .hl span{display:inline-flex;align-items:center;gap:10px;height:46px;padding:0 18px;border-radius:10px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);font-size:15px;font-weight:600;backdrop-filter:blur(4px)}
+.fbs .hl i{width:8px;height:8px;border-radius:50%;background:var(--red);display:block}
+/* hero scene */
+.fbs .scene{flex:0 1 480px;min-width:300px;position:relative;height:440px}
+.fbs .scene .glow{position:absolute;left:50%;top:52%;width:420px;height:420px;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,rgba(217,54,46,.55) 0%,rgba(217,54,46,0) 68%)}
+.fbs .scene .box{position:absolute;left:50%;bottom:20px;transform:translateX(-50%);width:330px}
+.fbs .scene .r{position:absolute;filter:drop-shadow(0 18px 24px rgba(0,0,0,.5))}
+.fbs .scene .r1{width:200px;left:50px;top:40px;transform:rotate(-14deg)}
+.fbs .scene .r2{width:210px;right:40px;top:14px;transform:rotate(10deg)}
+.fbs .scene .r3{width:150px;left:50%;top:-6px;transform:translateX(-50%) rotate(-4deg)}
+.fbs .float{position:absolute;display:flex;align-items:center;gap:10px;background:#fff;color:var(--ink);border-radius:12px;padding:10px 14px;font-size:14px;font-weight:700;box-shadow:0 14px 30px rgba(0,0,0,.35);white-space:nowrap}
+.fbs .float .dot{width:28px;height:28px;border-radius:8px;background:var(--pink);color:var(--red);display:flex;align-items:center;justify-content:center;flex:none}
+.fbs .float small{display:block;font-size:12px;font-weight:500;color:var(--muted)}
+/* route strip */
+.fbs .route{background:var(--red);color:#fff}
+.fbs .route-in{display:flex;align-items:center;gap:18px;padding-top:22px;padding-bottom:22px;font-weight:700;font-size:15px}
+.fbs .route .line{flex:1;height:2px;background:repeating-linear-gradient(90deg,rgba(255,255,255,.9) 0 10px,transparent 10px 20px);position:relative;min-width:60px}
+.fbs .route .truck{position:absolute;left:58%;top:50%;transform:translate(-50%,-50%);background:#fff;color:var(--red);width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 16px rgba(0,0,0,.2)}
+.fbs .route .pt{display:flex;align-items:center;gap:10px;white-space:nowrap}
+.fbs .route .pt i{width:12px;height:12px;border-radius:50%;background:#fff;display:block;box-shadow:0 0 0 4px rgba(255,255,255,.3)}
 
-<h2>Free Standard shipping</h2>
-<p>Standard shipping is free on all orders over $100 within the contiguous United States. Orders typically ship within 1-2 business days, and Standard delivery takes 3-7 business days after that.</p>
+/* options */
+.fbs .opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:40px}
+.fbs .opt{border:1.5px solid var(--line);border-radius:18px;padding:36px;position:relative;background:#fff;overflow:visible;transition:transform .2s,box-shadow .2s}
+.fbs .opt:hover{transform:translateY(-4px);box-shadow:0 22px 50px rgba(17,17,17,.10)}
+.fbs .opt::after{content:"";position:absolute;left:-1.5px;right:-1.5px;top:-1.5px;height:6px;border-radius:18px 18px 0 0;background:var(--line)}
+.fbs .opt.pop::after{background:var(--red)}
+.fbs .opt.fast::after{background:var(--ink)}
+.fbs .opt.pop{border-color:var(--red)}
+.fbs .opt .tag{position:absolute;top:-13px;left:28px;z-index:1;background:var(--red);color:#fff;font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;padding:5px 12px;border-radius:999px}
+.fbs .opt-head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px}
+.fbs .opt h3{font-size:24px;font-weight:800}
+.fbs .opt .ic{width:56px;height:56px;border-radius:14px;background:var(--red);color:#fff;display:flex;align-items:center;justify-content:center;flex:none}
+.fbs .price{margin-top:18px;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.fbs .price b{font-size:52px;font-weight:800;letter-spacing:-.04em;line-height:1}
+.fbs .price span{font-size:16px;color:var(--muted);font-weight:600}
+.fbs .opt ul{list-style:none;padding:0;margin:24px 0 0;border-top:1px solid #EEE}
+.fbs .opt li{display:flex;gap:12px;align-items:flex-start;padding:14px 0;border-bottom:1px solid #EEE;font-size:16px}
+.fbs .opt li svg{flex:none;color:var(--red);margin-top:2px}
+.fbs .opt li strong{font-weight:700}
+.fbs .no-night{margin-top:20px;display:flex;align-items:center;gap:12px;padding:16px 20px;border-radius:12px;background:var(--soft);font-size:15px;color:var(--body)}
 
-<h2>Insured packages</h2>
-<p>All shipments are fully insured against damage or loss. We ship with UPS and FedEx for reliable tracking and delivery.</p>
+/* estimator */
+.fbs .est{background:linear-gradient(135deg,#FFF 0%,#F7F7F7 60%,#FCEBEA 100%);border:1px solid var(--line);border-radius:20px;padding:44px 48px;gap:40px;align-items:center}
+.fbs .seg{display:inline-flex;background:#fff;border:1px solid var(--line);border-radius:12px;padding:5px;margin-top:24px}
+.fbs .seg button{height:46px;padding:0 22px;border:0;border-radius:9px;background:transparent;font:inherit;font-size:15px;font-weight:600;color:var(--ink);cursor:pointer}
+.fbs .seg button[aria-pressed="true"]{background:var(--ink);color:#fff}
+.fbs .timeline{flex:1 1 520px;min-width:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;position:relative}
+.fbs .timeline::before{content:"";position:absolute;left:8%;right:8%;top:50%;height:3px;background:repeating-linear-gradient(90deg,var(--red) 0 8px,transparent 8px 16px);z-index:0}
+.fbs .tl{position:relative;z-index:1}
+.fbs .tl{background:#fff;border-radius:14px;padding:22px 22px;border:1px solid var(--line)}
+.fbs .tl.hot{background:var(--red);color:#fff;border-color:var(--red);box-shadow:0 14px 30px rgba(217,54,46,.3)}
+.fbs .tl small{display:block;font-size:13px;font-weight:600;color:var(--muted)}
+.fbs .tl.hot small{color:#FFE3E1}
+.fbs .tl b{display:block;margin-top:6px;font-size:22px;font-weight:800;letter-spacing:-.01em;line-height:1.2}
+.fbs .tl em{display:block;margin-top:6px;font-style:normal;font-size:13px;color:var(--muted)}
+.fbs .tl.hot em{color:#FFE3E1}
 
-<h2>30-day returns</h2>
-<p>Unused, uninstalled parts in their original packaging can be returned within 30 days of delivery. Custom orders and installed parts are non-refundable. We cover return shipping on defective items. See our <a href="{{store direct_url="return-exchange-warranty-policy"}}">Returns &amp; Warranty policy</a>.</p>
+/* every package */
+.fbs .pk{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;margin-top:40px}
+.fbs .pk div.c{border:1px solid var(--line);border-radius:14px;padding:26px 22px;transition:transform .2s,border-color .2s}
+.fbs .pk div.c:hover{transform:translateY(-4px);border-color:var(--red)}
+.fbs .pk .ic{width:48px;height:48px;border-radius:50%;background:var(--red);color:#fff;box-shadow:0 8px 18px rgba(217,54,46,.3);display:flex;align-items:center;justify-content:center}
+.fbs .pk h3{margin-top:18px;font-size:17px;font-weight:800}
+.fbs .pk p{margin-top:6px;font-size:15px;line-height:1.6;color:var(--body)}
 
-<h2>Frequently asked questions</h2>
-<details>
-<summary>Do you ship internationally?</summary>
-<p>We currently ship within the United States only. For other destinations, please <a href="{{store direct_url="contact"}}">contact our team</a>.</p>
-</details>
-<details>
-<summary>How do I track my order?</summary>
-<p>You will receive a tracking number by email as soon as your order ships. You can also see it in your account under My Orders.</p>
-</details>
-<details>
-<summary>What if my package arrives damaged?</summary>
-<p>All shipments are fully insured. Take photos of the damage and contact us within 48 hours of delivery, and we will arrange a free replacement.</p>
-</details>
-<details>
-<summary>Can I change my shipping address after ordering?</summary>
-<p>Yes, as long as the order has not shipped yet. Contact us as soon as possible with your order number.</p>
-</details>
+/* returns */
+.fbs .ret{background:var(--red);color:#fff;position:relative;overflow:hidden}
+.fbs .ret .big30{position:absolute;right:-30px;bottom:-110px;font-size:420px;font-weight:800;letter-spacing:-.06em;line-height:1;color:rgba(255,255,255,.08);pointer-events:none}
+.fbs .ret .h2{color:#fff}
+.fbs .ret .lead{color:#FFE3E1}
+.fbs .rcards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;margin-top:40px;position:relative}
+.fbs .rc{background:#fff;color:var(--ink);border-radius:18px;padding:34px}
+.fbs .rc .emoji-free{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--red)}
+.fbs .rc h3{margin-top:10px;font-size:26px;font-weight:800;letter-spacing:-.02em;line-height:1.2}
+.fbs .rc p{margin-top:12px;font-size:16px;line-height:1.65;color:var(--body)}
+.fbs .rc ul{margin:16px 0 0;padding-left:20px;color:var(--body);font-size:15px;line-height:1.8}
+.fbs .fine{margin-top:22px;font-size:14px;color:#FFE3E1;position:relative}
+.fbs .fine a{color:#fff;font-weight:600}
 
-<p>Need help? Our team is happy to walk you through delivery options or returns: <a href="{{store direct_url="contact"}}">contact us</a> or email <a href="mailto:{{config path="trans_email/ident_support/email"}}">{{config path="trans_email/ident_support/email"}}</a>.</p>
+/* faq */
+.fbs .faq{background:#fff;border-radius:14px;border:1px solid var(--line);overflow:hidden;margin-top:32px}
+.fbs .faq details+details{border-top:1px solid #EEE}
+.fbs .faq summary{list-style:none;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:22px 26px;font-size:17px;font-weight:700;cursor:pointer}
+.fbs .faq summary::-webkit-details-marker{display:none}
+.fbs .faq summary svg{flex:none;color:var(--red);transition:transform .2s}
+.fbs .faq details[open] summary svg{transform:rotate(45deg)}
+.fbs .faq details p{padding:0 26px 24px;font-size:16px;line-height:1.65;color:var(--body)}
+
+@media (max-width:900px){
+  .fbs .opts,.fbs .rcards{grid-template-columns:minmax(0,1fr)}
+  .fbs .pk{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .fbs .timeline{grid-template-columns:minmax(0,1fr)}
+  .fbs .timeline::before{display:none}
+  .fbs .scene{height:360px;flex-basis:100%}
+  .fbs .route .line{display:none}
+}
+@media (max-width:640px){
+  .fbs .wrap{padding-left:20px;padding-right:20px}
+  .fbs .hero h1{font-size:38px}
+  .fbs .h2{font-size:30px}
+  .fbs .pk{grid-template-columns:minmax(0,1fr)}
+  .fbs .opt,.fbs .rc{padding:28px 22px}
+  .fbs .est{padding:30px 22px}
+  .fbs .ret .big30{font-size:240px;bottom:-60px}
+}
+/* site fit: no sideways scroll on phones */
+.fbs{overflow-x:clip}
+@media (max-width:640px){.fbs .route-in{flex-wrap:wrap;justify-content:center;gap:10px 18px;font-size:14px}}
+</style>
+
+<div class="fbs">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="wrap row hero-in">
+      <div style="flex:1 1 520px;min-width:0">
+        <span class="pill">Shipping &amp; returns</span>
+        <h1>Your brakes, shipped <em>insured</em> to your door.</h1>
+        <p>Simple options, honest timelines and a 30-day return window. Here’s exactly how and when your parts get to you.</p>
+        <div class="hl">
+          <span><i></i>Free standard shipping over $100</span>
+          <span><i></i>Expedited for $39.99</span>
+          <span><i></i>30-day returns</span>
+        </div>
+      </div>
+      <div class="scene" aria-hidden="true">
+        <div class="glow"></div>
+        <img class="r r3" src="{{media url="wysiwyg/falcon-shipping/rotor-ss-cut.png"}}" alt="">
+        <img class="r r1" src="{{media url="wysiwyg/falcon-shipping/rotor-xdb-cut.png"}}" alt="">
+        <img class="r r2" src="{{media url="wysiwyg/falcon-shipping/rotor-blackkote-cut.png"}}" alt="">
+        <svg class="box" viewBox="0 0 330 210" xmlns="http://www.w3.org/2000/svg">
+          <polygon points="18,40 165,40 140,0 0,0" fill="#B8864F"/>
+          <polygon points="312,40 165,40 190,0 330,0" fill="#B8864F"/>
+          <rect x="18" y="40" width="294" height="170" rx="6" fill="#D4A26A"/>
+          <rect x="18" y="40" width="294" height="22" fill="#C3915A"/>
+          <rect x="140" y="40" width="50" height="170" fill="#D9362E"/>
+          <text x="165" y="150" text-anchor="middle" transform="rotate(-90 165 150)" font-family="Inter,Arial,sans-serif" font-weight="800" font-size="20" letter-spacing="3" fill="#fff">FALCON</text>
+          <rect x="34" y="150" width="82" height="44" rx="4" fill="#fff" opacity=".92"/>
+          <rect x="42" y="160" width="50" height="5" rx="2" fill="#111"/>
+          <rect x="42" y="171" width="62" height="4" rx="2" fill="#999"/>
+          <rect x="42" y="180" width="40" height="4" rx="2" fill="#999"/>
+          <g fill="#7A5634"><path d="M232 160l14-16 14 16h-9v20h-10v-20z"/><path d="M268 160l14-16 14 16h-9v20h-10v-20z"/></g>
+        </svg>
+        <div class="float" style="left:-10px;top:70px"><span class="dot"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/></svg></span><span>Fully insured<small>damage &amp; loss covered</small></span></div>
+        <div class="float" style="right:-14px;top:205px"><span class="dot"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></span><span>Tracking sent<small>the moment it ships</small></span></div>
+        <div class="float" style="left:6px;bottom:44px"><span class="dot"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg></span><span>FREE over $100</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ROUTE STRIP -->
+  <section class="route">
+    <div class="wrap route-in">
+      <span class="pt"><i></i>Our warehouse</span>
+      <span class="line"><span class="truck"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="17.5" cy="17.5" r="1.8"/></svg></span></span>
+      <span class="pt">UPS &amp; FedEx · tracked</span>
+      <span class="line"></span>
+      <span class="pt"><i></i>Your garage</span>
+    </div>
+  </section>
+
+  <!-- OPTIONS -->
+  <section class="wrap" style="padding-top:96px;padding-bottom:40px">
+    <div class="eyebrow">Shipping options</div>
+    <h2 class="h2">Pick your pace.</h2>
+    <p class="lead">Two ways to ship, both fully insured with tracking. Rates apply to the contiguous United States.</p>
+
+    <div class="opts">
+      <div class="opt pop">
+        <span class="tag">Most popular</span>
+        <div class="opt-head">
+          <h3>Standard</h3>
+          <span class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="17.5" cy="17.5" r="1.8"/></svg></span>
+        </div>
+        <div class="price"><b>FREE</b><span>on orders over $100</span></div>
+        <ul>
+          <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span><strong>Ships within 5–7 business days</strong></span></li>
+          <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg><span>Insured, with UPS or FedEx tracking</span></li>
+          <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg><span>Best for planned brake jobs</span></li>
+        </ul>
+      </div>
+      <div class="opt fast">
+        <div class="opt-head">
+          <h3>Expedited</h3>
+          <span class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg></span>
+        </div>
+        <div class="price"><b>$39.99</b><span>flat rate</span></div>
+        <ul>
+          <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span><strong>Ships within 3–5 business days</strong></span></li>
+          <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 8v4M12 16h.01"/><circle cx="12" cy="12" r="9"/></svg><span>Order <strong>before 1 PM EST</strong> to start the clock that day</span></li>
+          <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg><span>Insured, with UPS or FedEx tracking</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="no-night">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      <span><strong style="color:var(--ink)">No overnight shipping.</strong> Need parts fast? Choose Expedited and order before 1 PM EST.</span>
+    </div>
+  </section>
+
+  <!-- ESTIMATOR -->
+  <section class="wrap" style="padding-top:40px;padding-bottom:56px">
+    <div class="est row">
+      <div style="flex:0 1 380px;min-width:260px">
+        <div class="eyebrow">Ship-date estimator</div>
+        <h2 style="margin-top:12px;font-size:32px;font-weight:800;letter-spacing:-.02em;line-height:1.2">When will my order ship?</h2>
+        <p style="margin-top:10px;font-size:15px;color:var(--body);line-height:1.6">Based on an order placed today. Business days only; holidays not counted.</p>
+        <div class="seg" role="group" aria-label="Shipping method">
+          <button type="button" data-m="std" aria-pressed="true">Standard</button>
+          <button type="button" data-m="exp" aria-pressed="false">Expedited</button>
+        </div>
+      </div>
+      <div class="timeline">
+        <div class="tl"><small>Order placed</small><b id="fbs-d0">Today</b><em id="fbs-n0">&nbsp;</em></div>
+        <div class="tl"><small>Earliest ship date</small><b id="fbs-d1">—</b><em id="fbs-n1">&nbsp;</em></div>
+        <div class="tl hot"><small>Ships by</small><b id="fbs-d2">—</b><em id="fbs-n2">tracking emailed at dispatch</em></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EVERY PACKAGE -->
+  <section class="wrap" style="padding-top:56px;padding-bottom:110px">
+    <div class="eyebrow">On every order</div>
+    <h2 class="h2">Packed right. Tracked all the way.</h2>
+    <div class="pk">
+      <div class="c">
+        <div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><path d="M9 12l2 2 4-4"/></svg></div>
+        <h3>Fully insured</h3><p>Every shipment is insured against damage or loss.</p>
+      </div>
+      <div class="c">
+        <div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8l-9-5-9 5v8l9 5 9-5zM3 8l9 5 9-5M12 13v8"/></svg></div>
+        <h3>UPS &amp; FedEx</h3><p>Reliable carriers for reliable tracking and delivery.</p>
+      </div>
+      <div class="c">
+        <div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></div>
+        <h3>Tracking by email</h3><p>Your tracking number lands in your inbox the moment your order ships.</p>
+      </div>
+      <div class="c">
+        <div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></div>
+        <h3>Contiguous US</h3><p>Alaska, Hawaii and Puerto Rico may incur surcharges.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- RETURNS -->
+  <section class="ret">
+    <div class="big30" aria-hidden="true">30</div>
+    <div class="wrap" style="padding-top:100px;padding-bottom:100px;position:relative">
+      <div class="eyebrow" style="color:#fff;opacity:.8">30-day returns</div>
+      <h2 class="h2">Cold feet? We won’t slam the brakes on you.</h2>
+      <p class="lead">Ordered rotors for a Camry when you drive a Corolla? Happens to the best of us. You’ve got 30 days to make it right.</p>
+
+      <div class="rcards">
+        <div class="rc">
+          <div class="emoji-free">Changed your mind</div>
+          <h3>30 days, zero drama.</h3>
+          <p>Send back any unused, uninstalled part in its original packaging within 30 days of delivery.</p>
+          <ul>
+            <li>Keep the box: it’s part of the deal</li>
+            <li>Custom orders and installed parts can’t be returned</li>
+          </ul>
+        </div>
+        <div class="rc">
+          <div class="emoji-free">Our mistake</div>
+          <h3>Our mistake? We take it back.</h3>
+          <p>Wrong part shipped, or something arrived defective? That one’s on us. We take the product back, and we cover return shipping on defective items.</p>
+          <ul>
+            <li>Arrived damaged? Send photos within 48 hours of delivery</li>
+            <li>We’ll arrange a free replacement</li>
+          </ul>
+        </div>
+      </div>
+      <p class="fine">Full details in our <a href="{{store direct_url="return-exchange-warranty-policy"}}">Returns &amp; Warranty policy</a>.</p>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section style="background:var(--soft)">
+    <div class="wrap" style="max-width:880px;padding-top:88px;padding-bottom:88px">
+      <h2 style="font-size:36px;font-weight:800;letter-spacing:-.02em;text-align:center">Shipping FAQ</h2>
+      <div class="faq">
+        <details open><summary>Do you ship internationally?<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary>
+          <p>We currently ship within the United States only. For other destinations, please <a href="{{store direct_url="contact"}}">contact our team</a>.</p></details>
+        <details open><summary>How do I track my order?<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary>
+          <p>You will receive a tracking number by email as soon as your order ships. You can also see it in your account under My Orders.</p></details>
+        <details open><summary>Do you offer overnight shipping?<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary>
+          <p>No. Our fastest option is Expedited ($39.99), which ships within 3–5 business days when you order before 1 PM EST.</p></details>
+        <details open><summary>What if my package arrives damaged?<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary>
+          <p>All shipments are fully insured. Take photos of the damage and contact us within 48 hours of delivery, and we will arrange a free replacement.</p></details>
+        <details open><summary>Can I change my shipping address after ordering?<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary>
+          <p>Yes, as long as the order has not shipped yet. Contact us as soon as possible with your order number.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="wrap" style="padding-top:72px;padding-bottom:96px">
+    <div class="row" style="background:var(--ink);color:#fff;border-radius:20px;padding:52px 56px;gap:28px;align-items:center;justify-content:space-between">
+      <div style="flex:1 1 460px">
+        <div style="font-size:32px;font-weight:800;letter-spacing:-.02em;line-height:1.2">Need help with delivery or a return?</div>
+        <div style="font-size:17px;margin-top:10px;color:#BDBDBD">Our team is happy to walk you through it. Email <a href="mailto:info@falconbrakes.com" style="color:#fff;font-weight:600">info@falconbrakes.com</a></div>
+      </div>
+      <a class="btn" href="{{store direct_url="contact"}}">Contact us</a>
+    </div>
+  </section>
 </div>
+
+<script>
+(function(){
+  var root=document.querySelector('.fbs'); if(!root) return;
+  var RULES={ std:{min:5,max:7,cutoff:null}, exp:{min:3,max:5,cutoff:13} }; // cutoff = hour in New York time
+  function nyNow(){ return new Date(new Date().toLocaleString('en-US',{timeZone:'America/New_York'})); }
+  function isWeekend(d){ var x=d.getDay(); return x===0||x===6; }
+  function addBiz(d,n){ var r=new Date(d); while(n>0){ r.setDate(r.getDate()+1); if(!isWeekend(r)) n--; } return r; }
+  function fmt(d){ return d.toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'}); }
+  function render(m){
+    var now=nyNow(), rule=RULES[m], start=new Date(now), note='\u00a0';
+    var late = rule.cutoff!==null && now.getHours()>=rule.cutoff;
+    if(isWeekend(now)){ start=addBiz(now,1); note='weekend order: clock starts Monday'; }
+    else if(late){ start=addBiz(now,1); note='after 1 PM EST: clock starts next business day'; }
+    else if(rule.cutoff!==null){ note='before 1 PM EST: clock starts today'; }
+    root.querySelector('#fbs-d0').textContent=fmt(now);
+    root.querySelector('#fbs-n0').textContent=note;
+    root.querySelector('#fbs-d1').textContent=fmt(addBiz(start, rule.min));
+    root.querySelector('#fbs-n1').textContent=rule.min+' business days';
+    root.querySelector('#fbs-d2').textContent=fmt(addBiz(start, rule.max));
+    root.querySelector('#fbs-n2').textContent=rule.max+' business days · tracking emailed at dispatch';
+  }
+  var btns=root.querySelectorAll('.seg button');
+  btns.forEach(function(b){ b.addEventListener('click',function(){
+    btns.forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false');}); render(b.getAttribute('data-m'));
+  });});
+  render('std');
+})();
+</script>

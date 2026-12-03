@@ -1,50 +1,451 @@
 <!--
 title: Wholesale Orders
-meta_title: Wholesale Brake Parts for Shops & Resellers | Falcon Performance Brakes
-meta_description: Wholesale brake kits, rotors and pads for auto shops, resellers and bulk buyers across the USA: exclusive discounts and free shipping.
-source: falconbrakes.com/wholesale (2026-12-02): headline, "Your American Brake Specialist" and the kit lines. CDR's promo code WHS15 and "minimum 10 sets or $2,000" are not on Falcon's page and were left out; how to apply is a DRAFT for the client.
+layout: cms-full-width
+meta_title: Wholesale Brake Parts for Garages, Parts Stores & Distributors | Falcon Performance Brakes
+meta_description: 15% off + free shipping across the USA. 200,000+ brake part references for classic to newly released vehicles. Apply for a wholesale account in minutes.
+source: the client's Wholesale page (Falcon-Wholesale-Page.zip, 2026-12-03): own H1, scoped .fbw styles and script; the application form posts to the store's contact form (Contacts email); Inter comes from the theme
 -->
-<div class="falcon-page">
-<span class="falcon-page__eyebrow">For auto shops, resellers and bulk buyers</span>
-<p class="falcon-page__lead"><strong>15% off + free shipping across the USA.</strong> Exclusive discounts for auto shops, resellers and bulk buyers.</p>
+<style>
+.fbw{--red:#D9362E;--red-dk:#B02A23;--ink:#111;--body:#555;--muted:#666;--line:#EAEAEA;--soft:#F7F7F7;--pink:#FCEBEA;
+  font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased;line-height:1.5}
+.fbw *,.fbw *::before,.fbw *::after{box-sizing:border-box}
+.fbw h1,.fbw h2,.fbw h3,.fbw p{margin:0}
+.fbw a{color:var(--red)}.fbw a:hover{color:var(--red-dk)}
+.fbw .wrap{max-width:1200px;margin:0 auto;padding-left:40px;padding-right:40px}
+.fbw .eyebrow{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--red)}
+.fbw .h2{margin-top:12px;font-size:40px;font-weight:800;letter-spacing:-.02em;line-height:1.15}
+.fbw .lead{margin-top:14px;font-size:17px;color:var(--body);line-height:1.6;max-width:640px}
+.fbw .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:54px;padding:0 28px;background:var(--red);color:#fff !important;border:0;border-radius:8px;font:inherit;font-weight:700;font-size:16px;text-decoration:none;cursor:pointer;transition:background .15s,transform .15s,box-shadow .15s}
+.fbw .btn:hover{background:var(--red-dk);transform:translateY(-1px);box-shadow:0 8px 20px rgba(217,54,46,.25)}
+.fbw .btn-ghost{display:inline-flex;align-items:center;height:54px;padding:0 24px;border:1px solid rgba(255,255,255,.25);color:#fff !important;border-radius:8px;font-weight:600;font-size:16px;text-decoration:none}
+.fbw .btn-ghost:hover{border-color:#fff}
+.fbw .row{display:flex;flex-wrap:wrap}
+.fbw [hidden]{display:none !important}
 
-<h2>How to order wholesale</h2>
-<ol>
-<li>Email <a href="mailto:{{config path="trans_email/ident_sales/email"}}">{{config path="trans_email/ident_sales/email"}}</a> with your business name, address, phone and resale certificate or EIN.</li>
-<li>Tell us which parts and vehicles you work with most and your expected monthly volume.</li>
-<li>We set up your wholesale account and pricing, usually within one business day.</li>
-</ol>
+/* hero */
+.fbw .hero{background:var(--ink);color:#fff;position:relative;overflow:hidden}
+.fbw .hero .ring{position:absolute;border-radius:50%;border:2px solid rgba(255,255,255,.06)}
+.fbw .hero-in{padding-top:88px;padding-bottom:96px;gap:48px;align-items:center;position:relative}
+.fbw .pill{display:inline-flex;background:rgba(217,54,46,.15);color:#FF6B63;font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:8px 14px;border-radius:999px}
+.fbw .hero h1{margin-top:22px;font-size:56px;line-height:1.05;font-weight:800;letter-spacing:-.025em;color:#fff}
+.fbw .hero p{margin-top:22px;font-size:19px;line-height:1.6;color:#C9C9C9;max-width:560px}
+.fbw .offer{background:#fff;color:var(--ink);border-radius:16px;padding:28px}
+.fbw .offer .big{font-size:72px;font-weight:800;letter-spacing:-.04em;line-height:1}
+.fbw .icon-box{width:40px;height:40px;border-radius:10px;background:var(--pink);color:var(--red);display:inline-flex;align-items:center;justify-content:center;flex:none}
+.fbw .mini{flex:1;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:12px;padding:16px 18px}
 
-<h2>Your American brake specialist</h2>
-<p>Falcon Performance Brakes is an American company that makes high-quality brake parts for all types of vehicles, from sports cars to trucks, with fast and reliable shipping across the USA.</p>
-<ul>
-<li>Made in the USA</li>
-<li>OEM-compatible and easy to install</li>
-<li>Expert support, without robots</li>
-<li>Free shipping from $100</li>
-</ul>
+/* coverage */
+.fbw .coverage{border-bottom:1px solid #EEE}
+.fbw .chip{display:inline-flex;align-items:center;height:38px;padding:0 16px;border-radius:999px;background:var(--soft);border:1px solid var(--line);font-size:14px;font-weight:600}
+.fbw .chip.hot{background:var(--pink);border-color:#F6CFCC;color:var(--red-dk);font-weight:700}
 
-<h2>Falcon brake kits</h2>
-<p>Choose the right kit for each customer's driving style.</p>
-<div class="falcon-page__cards">
-<div class="falcon-page__card">
-<img src="{{media url="wysiwyg/xdb-brake-kit.jpg"}}" alt="Performance XDB Brake Kit" loading="lazy">
-<h3>Performance XDB Brake Kit</h3>
-<p>Cross-drilled rotors help release heat and improve braking confidence.</p>
-<p><a href="{{store direct_url="collections/brake-kits/black-x-drilled-brake-kits.html"}}">Shop XDB kits</a></p>
+/* segments */
+.fbw .tab{display:inline-flex;align-items:center;gap:10px;height:56px;padding:0 22px;border-radius:10px;border:1.5px solid #E2E2E2;background:#fff;color:var(--ink);font:inherit;font-size:16px;font-weight:600;cursor:pointer;transition:all .15s}
+.fbw .tab:hover{border-color:var(--red)}
+.fbw .tab[aria-selected="true"]{background:var(--ink);border-color:var(--ink);color:#fff;font-weight:700}
+.fbw .seg-box{margin-top:20px;border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.fbw .seg-text{flex:1 1 520px;min-width:0;padding:44px 44px 40px}
+.fbw .seg-img{flex:1 1 360px;min-width:0;background:var(--soft);display:flex;align-items:center;justify-content:center;padding:32px;min-height:340px}
+.fbw .seg-img img{width:100%;max-width:340px;height:auto;mix-blend-mode:multiply}
+.fbw .check{display:flex;gap:12px;align-items:flex-start;font-size:16px;line-height:1.5;margin-top:14px}
+.fbw .check i{width:24px;height:24px;border-radius:50%;background:var(--red);color:#fff;display:inline-flex;align-items:center;justify-content:center;flex:none;margin-top:1px}
+
+/* calculator */
+.fbw .calc{background:var(--soft);border-radius:20px;padding:48px;gap:48px;align-items:center}
+.fbw .calc input[type=range]{width:100%;margin-top:14px;accent-color:var(--red);height:28px}
+.fbw .stat{flex:1;background:#fff;border-radius:12px;padding:18px 20px;border:1px solid var(--line)}
+
+/* steps + form */
+.fbw .step{display:flex;gap:20px}
+.fbw .step-n{width:44px;height:44px;border-radius:50%;background:var(--ink);color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;flex:none}
+.fbw .step-line{width:2px;flex:1;background:var(--line);margin:6px 0}
+.fbw .card{border:1px solid var(--line);border-radius:18px;padding:36px;box-shadow:0 20px 50px rgba(17,17,17,.06)}
+.fbw label{display:block;font-size:14px;font-weight:600;margin-bottom:6px}
+.fbw .in{width:100%;height:48px;padding:0 14px;border:1px solid #DADADA;border-radius:8px;font:inherit;font-size:15px;color:var(--ink);background:#fff;box-shadow:none}
+.fbw textarea.in{height:auto;padding:12px 14px;resize:vertical}
+.fbw .in:focus{outline:none;border-color:var(--red);box-shadow:0 0 0 3px rgba(217,54,46,.15)}
+.fbw .fields{display:flex;flex-wrap:wrap;gap:16px}
+.fbw .fields>div{flex:1 1 200px}
+.fbw .hp{position:absolute;left:-9999px}
+
+/* faq */
+.fbw .faq{background:#fff;border-radius:14px;border:1px solid var(--line);overflow:hidden;margin-top:36px}
+.fbw .faq details+details{border-top:1px solid #EEE}
+.fbw .faq summary{list-style:none;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:22px 26px;font-size:17px;font-weight:700;cursor:pointer}
+.fbw .faq summary::-webkit-details-marker{display:none}
+.fbw .faq summary:hover{background:#FAFAFA}
+.fbw .faq summary svg{flex:none;color:var(--red);transition:transform .2s}
+.fbw .faq details[open] summary svg{transform:rotate(45deg)}
+.fbw .faq details p{padding:0 26px 24px;font-size:16px;line-height:1.65;color:var(--body)}
+
+/* responsive */
+@media (max-width:768px){
+  .fbw .wrap{padding-left:20px;padding-right:20px}
+  .fbw .hero h1{font-size:38px}
+  .fbw .h2{font-size:30px}
+  .fbw .hero-in{padding-top:56px;padding-bottom:64px}
+  .fbw .seg-text,.fbw .calc,.fbw .card{padding:28px 22px}
+  .fbw .tab{flex:1 1 calc(50% - 12px);justify-content:center;padding:0 12px;font-size:14px}
+  .fbw .offer .big{font-size:56px}
+  .fbw .cta-box{padding:36px 24px !important}
+}
+</style>
+
+<div class="fbw">
+
+  <!-- ============ HERO ============ -->
+  <section class="hero">
+    <div class="ring" style="right:-120px;top:-60px;width:620px;height:620px" aria-hidden="true"></div>
+    <div class="ring" style="right:-40px;top:20px;width:460px;height:460px" aria-hidden="true"></div>
+    <div class="wrap row hero-in">
+      <div style="flex:1 1 520px;min-width:0">
+        <span class="pill">Falcon Wholesale Program</span>
+        <h1>Brake parts at wholesale prices — for every kind of business.</h1>
+        <p>Small garage, auto parts store, online retailer or distributor — we serve all types of wholesale buyers, with over 200,000 brake part references from classic cars to newly released models.</p>
+        <div class="row" style="gap:14px;margin-top:34px">
+          <a href="#fbw-apply" class="btn">Apply for a wholesale account
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          <a href="mailto:info@falconbrakes.com" class="btn-ghost">info@falconbrakes.com</a>
+        </div>
+      </div>
+      <div style="flex:0 1 420px;min-width:280px;display:flex;flex-direction:column;gap:14px">
+        <div class="offer">
+          <div class="eyebrow">Wholesale pricing</div>
+          <div style="display:flex;align-items:baseline;gap:10px;margin-top:8px"><span class="big">15%</span><span style="font-size:20px;font-weight:700">off</span></div>
+          <div style="font-size:16px;color:var(--body);margin-top:6px">every order on your wholesale account</div>
+          <div style="height:1px;background:#EEE;margin:22px 0"></div>
+          <div style="display:flex;align-items:center;gap:12px;font-weight:600;font-size:16px">
+            <span class="icon-box"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="17.5" cy="17.5" r="1.8"/></svg></span>
+            Free shipping across the USA
+          </div>
+        </div>
+        <div style="display:flex;gap:14px">
+          <div class="mini"><div style="font-weight:700;font-size:15px">1 business day</div><div style="font-size:13px;color:#A8A8A8;margin-top:4px">typical account setup</div></div>
+          <div class="mini"><div style="font-weight:700;font-size:15px">Made in the USA</div><div style="font-size:13px;color:#A8A8A8;margin-top:4px">OEM-compatible fitment</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CATALOG COVERAGE ============ -->
+  <section class="coverage">
+    <div class="wrap row" style="padding-top:56px;padding-bottom:56px;gap:40px;align-items:center">
+      <div style="flex:0 1 380px;min-width:260px">
+        <div style="font-size:64px;font-weight:800;letter-spacing:-.04em;line-height:1;color:var(--red)">200,000+</div>
+        <div style="font-size:20px;font-weight:700;margin-top:8px">part references in our catalog</div>
+      </div>
+      <div style="flex:1 1 520px;min-width:0">
+        <p style="font-size:17px;line-height:1.6;color:var(--body)">Brake parts for almost every car on the road — from classics and discontinued models to newly released vehicles. Whatever comes into your bay or your inbox, we can likely supply it.</p>
+        <div class="row" style="gap:10px;margin-top:20px">
+          <span class="chip">Classic cars</span>
+          <span class="chip">Discontinued models</span>
+          <span class="chip">Imports &amp; rare fitments</span>
+          <span class="chip">Trucks &amp; SUVs</span>
+          <span class="chip hot">Newly released vehicles</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ WHO WE SERVE (tabs) ============ -->
+  <section class="wrap" style="padding-top:96px;padding-bottom:40px">
+    <div class="eyebrow">Who we serve</div>
+    <h2 class="h2">One program. Every type of wholesale buyer.</h2>
+    <p class="lead">Pick your business type to see how Falcon wholesale works for you.</p>
+
+    <div class="row" role="tablist" aria-label="Business type" style="gap:12px;margin-top:36px">
+      <button type="button" class="tab" role="tab" id="fbw-t0" aria-controls="fbw-p0" aria-selected="true" data-seg="0" data-type="Small garage / repair shop">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.4-.6-.6-2.4z"/></svg>Small garages</button>
+      <button type="button" class="tab" role="tab" id="fbw-t1" aria-controls="fbw-p1" aria-selected="false" data-seg="1" data-type="Auto parts store">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9l1.5-5h15L21 9M3 9h18v11H3zM9 20v-6h6v6"/></svg>Auto parts stores</button>
+      <button type="button" class="tab" role="tab" id="fbw-t2" aria-controls="fbw-p2" aria-selected="false" data-seg="2" data-type="Online retailer">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4M7 9h4M7 12h7"/></svg>Online retailers</button>
+      <button type="button" class="tab" role="tab" id="fbw-t3" aria-controls="fbw-p3" aria-selected="false" data-seg="3" data-type="Distributor">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8l-9-5-9 5v8l9 5 9-5zM3 8l9 5 9-5M12 13v8"/></svg>Distributors</button>
+    </div>
+
+    <!-- Panel 0 -->
+    <div class="seg-box row" role="tabpanel" id="fbw-p0" aria-labelledby="fbw-t0">
+      <div class="seg-text">
+        <div style="font-size:14px;font-weight:600;color:#888">For small garages &amp; repair shops</div>
+        <h3 style="margin-top:8px;font-size:30px;font-weight:800;letter-spacing:-.02em;line-height:1.2">The right kit for every job in your bay.</h3>
+        <p style="margin-top:14px;font-size:17px;line-height:1.65;color:var(--body)">Order rotors and pads matched to the vehicles you service, at wholesale pricing, delivered free to your shop.</p>
+        <div style="margin-top:12px">
+          <div class="check"><i><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></i>15% off every order on your wholesale account</div>
+          <div class="check"><i><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></i>Kits matched by vehicle — from daily drivers to trucks</div>
+          <div class="check"><i><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></i>OEM-compatible and easy to install</div>
+          <div class="check"><i><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></i>Real brake experts on the phone, without robots</div>
+        </div>
+        <a href="#fbw-apply" class="btn" style="margin-top:32px;height:50px;padding:0 24px;font-size:15px">Open a garage account</a>
+      </div>
+      <div class="seg-img"><img src="{{media url="wysiwyg/falcon-wholesale/rotor-xdb-black.jpg"}}" alt="Performance XDB cross-drilled rotor" loading="lazy"></div>
+    </div>
+
+    <!-- Panel 1 -->
+    <div class="seg-box row" role="tabpanel" id="fbw-p1" aria-labelledby="fbw-t1" hidden>
+      <div class="seg-text">
+        <div style="font-size:14px;font-weight:600;color:#888">For auto parts stores</div>
+        <h3 style="margin-top:8px;font-size:30px;font-weight:800;letter-spacing:-.02em;line-height:1.2">Fill your shelves with American-made brakes.</h3>
+        <p style="margin-top:14px;font-size:17px;line-height:1.65;color:var(--body)">Stock three kit lines that cover good, better and best for your walk-in customers, with margin left for you.</p>
+        <div style="margin-top:12px">
+          <div class="check"><i><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></i>Wholesale pricing that protects your margin</div>
+          <div class="check"><i><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></i>Three kit lines for every driving style and budget</div>
+          <div class="check"><i><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></i>Made in the USA, OEM-compatible fitment</div>
+          <div class="check"><i><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></i>Free shipping on restock orders</div>
+        </div>
+        <a href="#fbw-apply" class="btn" style="margin-top:32px;height:50px;padding:0 24px;font-size:15px">Open a store account</a>
+      </div>
+      <div class="seg-img"><img src="{{media url="wysiwyg/falcon-wholesale/rotor-blackkote.png"}}" alt="Premium Black Kote coated rotor" loading="lazy"></div>
+    </div>
+
+    <!-- Panel 2 -->
+    <div class="seg-box row" role="tabpanel" id="fbw-p2" aria-labelledby="fbw-t2" hidden>
+      <div class="seg-text">
+        <div style="font-size:14px;font-weight:600;color:#888">For online retailers</div>
+        <h3 style="margin-top:8px;font-size:30px;font-weight:800;letter-spacing:-.02em;line-height:1.2">Sell Falcon kits on your store or marketplaces.</h3>
+        <p style="margin-top:14px;font-size:17px;line-height:1.65;color:var(--body)">Add performance brake kits to your online catalog and ship your customers quality parts at a competitive price.</p>
+        <div style="margin-top:12px">
+          <div class="check"><i><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></i>15% off for resellers with a resale certificate or EIN</div>
+          <div class="check"><i><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></i>Performance, coated and drilled-and-slotted lines</div>
+          <div class="check"><i><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></i>Ask us about product photos and fitment info</div>
+          <div class="check"><i><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></i>Free shipping across the USA</div>
+        </div>
+        <a href="#fbw-apply" class="btn" style="margin-top:32px;height:50px;padding:0 24px;font-size:15px">Open a retailer account</a>
+      </div>
+      <div class="seg-img"><img src="{{media url="wysiwyg/falcon-wholesale/rotor-ss.png"}}" alt="Performance SS drilled and slotted rotor" loading="lazy"></div>
+    </div>
+
+    <!-- Panel 3 -->
+    <div class="seg-box row" role="tabpanel" id="fbw-p3" aria-labelledby="fbw-t3" hidden>
+      <div class="seg-text">
+        <div style="font-size:14px;font-weight:600;color:#888">For distributors</div>
+        <h3 style="margin-top:8px;font-size:30px;font-weight:800;letter-spacing:-.02em;line-height:1.2">Volume supply, built around your numbers.</h3>
+        <p style="margin-top:14px;font-size:17px;line-height:1.65;color:var(--body)">Tell us your expected monthly volume and the vehicles you cover — our team will set up pricing to match.</p>
+        <div style="margin-top:12px">
+          <div class="check"><i><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></i>Pricing set up around your monthly volume</div>
+          <div class="check"><i><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></i>Full range: brake kits, rotors and pads</div>
+          <div class="check"><i><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></i>Fast, reliable shipping across the USA</div>
+          <div class="check"><i><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></i>One dedicated contact for your account</div>
+        </div>
+        <a href="#fbw-apply" class="btn" style="margin-top:32px;height:50px;padding:0 24px;font-size:15px">Talk to our wholesale team</a>
+      </div>
+      <div class="seg-img"><img src="{{media url="wysiwyg/falcon-wholesale/rotor-xdb-black.jpg"}}" alt="Performance XDB cross-drilled rotor" loading="lazy"></div>
+    </div>
+  </section>
+
+  <!-- ============ SAVINGS CALCULATOR ============ -->
+  <section class="wrap" style="padding-top:56px;padding-bottom:56px">
+    <div class="calc row">
+      <div style="flex:1 1 440px;min-width:0">
+        <div class="eyebrow">Savings calculator</div>
+        <h2 style="margin-top:12px;font-size:34px;font-weight:800;letter-spacing:-.02em;line-height:1.2">See what 15% off adds up to.</h2>
+        <p style="margin-top:12px;font-size:16px;color:var(--body);line-height:1.6">Drag to your typical monthly brake-parts spend.</p>
+        <label for="fbw-spend" style="display:flex;justify-content:space-between;align-items:baseline;margin-top:32px;font-weight:600;font-size:15px">
+          <span>Monthly spend</span><span id="fbw-spend-out" style="font-size:28px;font-weight:800;letter-spacing:-.02em">$5,000</span></label>
+        <input id="fbw-spend" type="range" min="500" max="50000" step="500" value="5000">
+        <div style="display:flex;justify-content:space-between;font-size:13px;color:#777;margin-top:4px"><span>$500</span><span>$50,000+</span></div>
+      </div>
+      <div style="flex:0 1 400px;min-width:260px;display:flex;flex-direction:column;gap:14px">
+        <div style="background:var(--ink);color:#fff;border-radius:14px;padding:26px 28px">
+          <div style="font-size:14px;color:#BDBDBD;font-weight:500">You save every year</div>
+          <div id="fbw-year" style="font-size:52px;font-weight:800;letter-spacing:-.03em;line-height:1.1;margin-top:6px">$9,000</div>
+        </div>
+        <div style="display:flex;gap:14px">
+          <div class="stat"><div style="font-size:13px;color:var(--muted)">Per month</div><div id="fbw-month" style="font-size:22px;font-weight:800;margin-top:4px">$750</div></div>
+          <div class="stat"><div style="font-size:13px;color:var(--muted)">Shipping</div><div style="font-size:22px;font-weight:800;margin-top:4px;color:var(--red)">Free</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ HOW IT WORKS + APPLICATION FORM ============ -->
+  <section id="fbw-apply" class="wrap row" style="padding-top:56px;padding-bottom:72px;gap:56px;scroll-margin-top:120px">
+    <div style="flex:1 1 400px;min-width:0">
+      <div class="eyebrow">How it works</div>
+      <h2 class="h2">Open your account in 3 steps.</h2>
+      <div style="margin-top:36px">
+        <div class="step">
+          <div style="display:flex;flex-direction:column;align-items:center"><span class="step-n" style="background:var(--red)">1</span><span class="step-line"></span></div>
+          <div style="padding-bottom:30px"><div style="font-size:18px;font-weight:700;margin-top:10px">Send your business details</div><p style="margin-top:6px;font-size:15px;color:var(--body);line-height:1.6">Business name, address, phone and resale certificate or EIN — through the form or by email to <a href="mailto:info@falconbrakes.com">info@falconbrakes.com</a>.</p></div>
+        </div>
+        <div class="step">
+          <div style="display:flex;flex-direction:column;align-items:center"><span class="step-n">2</span><span class="step-line"></span></div>
+          <div style="padding-bottom:30px"><div style="font-size:18px;font-weight:700;margin-top:10px">Tell us what you work with</div><p style="margin-top:6px;font-size:15px;color:var(--body);line-height:1.6">The parts and vehicles you handle most, and your expected monthly volume.</p></div>
+        </div>
+        <div class="step">
+          <div style="display:flex;flex-direction:column;align-items:center"><span class="step-n">3</span></div>
+          <div><div style="font-size:18px;font-weight:700;margin-top:10px">Start ordering at wholesale</div><p style="margin-top:6px;font-size:15px;color:var(--body);line-height:1.6">We set up your account and pricing, usually within one business day.</p></div>
+        </div>
+      </div>
+      <div style="margin-top:40px;background:var(--soft);border-radius:14px;padding:24px 26px">
+        <div style="color:#F8B92A;font-size:18px;letter-spacing:2px" role="img" aria-label="5 out of 5 stars">★★★★★</div>
+        <p style="margin-top:10px;font-size:16px;line-height:1.6">“I run a small shop and we stock rotors from Falcon Brakes for our rare and import jobs. They’ve never let us down.”</p>
+        <div style="margin-top:14px;font-size:14px"><strong>Tony C.</strong> <span style="color:var(--muted)">· Shop owner, Phoenix, AZ</span></div>
+      </div>
+    </div>
+
+    <div style="flex:1 1 480px;min-width:0">
+      <div class="card">
+        <form id="fbw-form" novalidate style="display:flex;flex-direction:column;gap:18px">
+          <div><div style="font-size:24px;font-weight:800;letter-spacing:-.01em">Apply for wholesale</div><div style="font-size:15px;color:var(--muted);margin-top:6px">Free to apply. No commitment.</div></div>
+          <div class="fields">
+            <div><label for="fbw-biz">Business name</label><input id="fbw-biz" name="business" class="in" required autocomplete="organization"></div>
+            <div><label for="fbw-name">Contact name</label><input id="fbw-name" name="name" class="in" required autocomplete="name"></div>
+          </div>
+          <div class="fields">
+            <div><label for="fbw-mail">Email</label><input id="fbw-mail" name="email" type="email" class="in" required autocomplete="email"></div>
+            <div><label for="fbw-tel">Phone</label><input id="fbw-tel" name="telephone" type="tel" class="in" autocomplete="tel"></div>
+          </div>
+          <div class="fields">
+            <div><label for="fbw-type">Business type</label>
+              <select id="fbw-type" name="business_type" class="in"><option>Small garage / repair shop</option><option>Auto parts store</option><option>Online retailer</option><option>Distributor</option><option>Other</option></select></div>
+            <div><label for="fbw-vol">Expected monthly volume</label>
+              <select id="fbw-vol" name="volume" class="in"><option>Under $1,000</option><option>$1,000 – $5,000</option><option>$5,000 – $20,000</option><option>$20,000+</option></select></div>
+          </div>
+          <div><label for="fbw-ein">Resale certificate # or EIN</label><input id="fbw-ein" name="ein" class="in" required></div>
+          <div><label for="fbw-msg">Parts &amp; vehicles you work with most</label><textarea id="fbw-msg" name="parts" class="in" rows="3"></textarea></div>
+          <input type="text" name="hideit" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <div id="fbw-err" role="alert" style="display:none;color:var(--red-dk);font-size:14px;font-weight:600"></div>
+          <button type="submit" class="btn">Submit application</button>
+          <div style="font-size:13px;color:var(--muted);text-align:center">We reply within one business day.</div>
+        </form>
+        <div id="fbw-done" hidden style="text-align:center;padding:40px 10px">
+          <span style="width:72px;height:72px;border-radius:50%;background:var(--pink);color:var(--red);display:inline-flex;align-items:center;justify-content:center"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></span>
+          <div style="font-size:26px;font-weight:800;margin-top:20px">Application received</div>
+          <p style="font-size:16px;color:var(--body);line-height:1.6;margin:10px auto 0;max-width:360px">Thanks! Our wholesale team will set up your account and pricing, usually within one business day.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ WHOLESALE FAQ ============ -->
+  <section style="background:var(--soft)">
+    <div class="wrap" style="max-width:880px;padding-top:88px;padding-bottom:88px">
+      <h2 style="font-size:36px;font-weight:800;letter-spacing:-.02em;text-align:center">Wholesale FAQ</h2>
+      <div class="faq">
+        <details open><summary>Who can apply for a wholesale account?<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary>
+          <p>Any business that installs or resells brake parts: small garages and repair shops, auto parts stores, online retailers (including marketplace sellers) and distributors. If you buy brake parts to resell or install for customers, you qualify.</p></details>
+        <details open><summary>What do I need to apply?<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary>
+          <p>Your business name, address and phone number, plus a resale certificate or EIN. Tell us which parts and vehicles you work with most and your expected monthly volume so we can set up the right pricing.</p></details>
+        <details open><summary>How much do I save?<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary>
+          <p>Wholesale accounts get 15% off every order plus free shipping across the USA. Distributors and high-volume buyers can contact our team to discuss pricing based on their monthly volume.</p></details>
+        <details open><summary>How long does it take to get approved?<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary>
+          <p>We usually set up your wholesale account and pricing within one business day after receiving your application and documents.</p></details>
+        <details open><summary>Which vehicles do you cover?<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary>
+          <p>Our catalog has over 200,000 part references for almost every car possible — from classic and discontinued models to newly released vehicles, including imports, rare fitments, trucks and SUVs. If you can’t find a part, email us and we’ll look it up.</p></details>
+        <details open><summary>Which products can I order at wholesale prices?<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary>
+          <p>Our full range of brake kits, rotors and pads, including the Performance XDB (cross-drilled), Premium Black Kote (coated with ceramic pads) and Performance SS (drilled and slotted) lines. All parts are made in the USA and OEM-compatible.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FINAL CTA ============ -->
+  <section class="wrap" style="padding-top:72px;padding-bottom:96px">
+    <div class="cta-box row" style="background:var(--red);color:#fff;border-radius:20px;padding:52px 56px;gap:28px;align-items:center;justify-content:space-between">
+      <div style="flex:1 1 460px">
+        <div style="font-size:34px;font-weight:800;letter-spacing:-.02em;line-height:1.2">Garage, store, e-shop or distributor — we’ve got you covered.</div>
+        <div style="font-size:17px;margin-top:10px;color:#FFE3E1">15% off + free shipping across the USA. Expert support, without robots.</div>
+      </div>
+      <a href="#fbw-apply" style="display:inline-flex;align-items:center;height:56px;padding:0 30px;background:#fff;color:#111;border-radius:8px;font-weight:700;font-size:16px;text-decoration:none">Get wholesale pricing</a>
+    </div>
+  </section>
 </div>
-<div class="falcon-page__card">
-<img src="{{media url="wysiwyg/black-kote-kit.jpg"}}" alt="Premium Black Kote Brake Kit" loading="lazy">
-<h3>Premium Black Kote</h3>
-<p>Anti-corrosion coated rotors with ceramic pads for quiet daily performance.</p>
-<p><a href="{{store direct_url="collections/brake-kits/premium-x-coated-kits.html"}}">Shop coated kits</a></p>
-</div>
-<div class="falcon-page__card">
-<img src="{{media url="wysiwyg/ss-brake-kit.jpg"}}" alt="Performance SS Brake Kit" loading="lazy">
-<h3>Performance SS</h3>
-<p>A slotted surface channels gas and debris away under heavier use.</p>
-<p><a href="{{store direct_url="collections/brake-kits/silver-x-drilled-slotted-brake-kits.html"}}">Shop SS kits</a></p>
-</div>
-</div>
-</div>
-{{block id="cdr_home_reviews"}}
+
+<script>
+(function () {
+  /* ---- SETTINGS (developer: adjust if needed) ---- */
+  var FORM_ENDPOINT  = '/contact/index/post';     // Magento 2 built-in contact form; sends to the Contacts email set in Stores > Config > General > Contacts
+  var FALLBACK_EMAIL = 'info@falconbrakes.com';   // used if the POST fails
+
+  var root = document.querySelector('.fbw');
+  if (!root) return;
+
+  /* Tabs: business type */
+  var tabs = root.querySelectorAll('[role="tab"]');
+  var typeSelect = root.querySelector('#fbw-type');
+  function selectTab(tab) {
+    tabs.forEach(function (t) {
+      var on = t === tab;
+      t.setAttribute('aria-selected', on ? 'true' : 'false');
+      t.tabIndex = on ? 0 : -1;
+      root.querySelector('#' + t.getAttribute('aria-controls')).hidden = !on;
+    });
+    if (typeSelect) typeSelect.value = tab.getAttribute('data-type');
+  }
+  tabs.forEach(function (t, i) {
+    t.addEventListener('click', function () { selectTab(t); });
+    t.addEventListener('keydown', function (e) {
+      if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+      var n = tabs[(i + (e.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length];
+      selectTab(n); n.focus();
+    });
+  });
+
+  /* Savings calculator */
+  var range = root.querySelector('#fbw-spend');
+  function usd(n) { return '$' + Math.round(n).toLocaleString('en-US'); }
+  function calc() {
+    var v = Number(range.value);
+    root.querySelector('#fbw-spend-out').textContent = usd(v) + (v >= 50000 ? '+' : '');
+    root.querySelector('#fbw-month').textContent = usd(v * 0.15);
+    root.querySelector('#fbw-year').textContent = usd(v * 0.15 * 12);
+  }
+  if (range) { range.addEventListener('input', calc); calc(); }
+
+  /* Application form -> Magento contact form */
+  var form = root.querySelector('#fbw-form');
+  var err = root.querySelector('#fbw-err');
+  function getFormKey() {
+    var m = document.cookie.match(/(?:^|;\s*)form_key=([^;]+)/);
+    if (m) return decodeURIComponent(m[1]);
+    var i = document.querySelector('input[name="form_key"]');
+    return i ? i.value : '';
+  }
+  function done() { form.hidden = true; root.querySelector('#fbw-done').hidden = false; }
+  if (form) form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    err.style.display = 'none';
+    var required = form.querySelectorAll('[required]');
+    for (var i = 0; i < required.length; i++) {
+      if (!required[i].value.trim() || (required[i].type === 'email' && !/^\S+@\S+\.\S+$/.test(required[i].value))) {
+        err.textContent = 'Please fill in ' + form.querySelector('label[for="' + required[i].id + '"]').textContent.toLowerCase() + '.';
+        err.style.display = 'block'; required[i].focus(); return;
+      }
+    }
+    var f = form.elements;
+    var comment =
+      'WHOLESALE APPLICATION\n' +
+      'Business: ' + f.business.value + '\n' +
+      'Business type: ' + f.business_type.value + '\n' +
+      'Monthly volume: ' + f.volume.value + '\n' +
+      'Resale cert / EIN: ' + f.ein.value + '\n' +
+      'Parts & vehicles: ' + f.parts.value;
+    var data = new FormData();
+    data.append('name', f.name.value);
+    data.append('email', f.email.value);
+    data.append('telephone', f.telephone.value);
+    data.append('comment', comment);
+    data.append('hideit', f.hideit.value);
+    data.append('form_key', getFormKey());
+
+    var btn = form.querySelector('button[type="submit"]');
+    btn.disabled = true; btn.textContent = 'Sending…';
+    fetch(FORM_ENDPOINT, { method: 'POST', body: data, credentials: 'same-origin' })
+      .then(function (r) {
+        if (!r.ok) throw new Error(r.status);
+        /* Magento answers with a redirect either way; an error (e.g. invalid form key) comes back as an error message
+           in the mage-messages cookie. Read it, then drop it so it does not pop up on the next page. */
+        var m = document.cookie.match(/(?:^|;\s*)mage-messages=([^;]*)/), msgs = [];
+        try { msgs = m ? JSON.parse(decodeURIComponent(m[1])) : []; } catch (x) {}
+        document.cookie = 'mage-messages=; path=/; expires=Thu, 01 Jan 1970 00:00:00 GMT';
+        if (msgs.some(function (x) { return x.type === 'error'; })) throw new Error('rejected');
+        done();
+      })
+      .catch(function () {
+        window.location.href = 'mailto:' + FALLBACK_EMAIL + '?subject=' + encodeURIComponent('Wholesale application — ' + f.business.value) +
+          '&body=' + encodeURIComponent(comment + '\nContact: ' + f.name.value + ' / ' + f.email.value + ' / ' + f.telephone.value);
+        done();
+      });
+  });
+})();
+</script>
