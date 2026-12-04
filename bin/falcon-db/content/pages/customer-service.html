@@ -1,77 +1,421 @@
 <!--
 title: Customer Service & FAQ
+layout: cms-full-width
 meta_title: Customer Service & FAQ | Falcon Performance Brakes
-meta_description: Answers about ordering brake parts from Falcon: fitment, shipping, tracking, returns, payment and your account.
-source: DRAFT for the client. The live page is Lorem ipsum; answers use the store's real setup (vehicle finder, garage, shipping page, 30-day returns).
+meta_description: Fitment help, shipping costs and times, returns, warranty and account answers from Falcon Performance Brakes' brake specialists.
+source: the client's Customer Service & FAQ page (Drive folder, Falcon-Customer-Service-Developer-Package.zip, 2026-12-04): own H1, scoped .fpb-help styles, FAQ search script and FAQPage JSON-LD; Inter comes from the theme. Shipping answer and calculator rates updated to the 2026-12-04 rates
 -->
-<div class="falcon-page">
-<p class="falcon-page__lead">Answers to the questions we hear most. Can't find yours? <a href="{{store direct_url="contact"}}">Contact us</a> or email <a href="mailto:{{config path="trans_email/ident_support/email"}}">{{config path="trans_email/ident_support/email"}}</a>.</p>
+<style>
+/* Falcon Performance Brakes — Customer Service & FAQ. Scoped to .fpb-help */
+.fpb-help{--red:#D9362E;--red-d:#B82A23;--ink:#111;--txt:#2B2B2B;--mut:#5F5F5F;--line:#E7E7E7;--soft:#F6F6F6;--blk:#0A0A0A;
+  font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--txt);font-size:16px;line-height:1.65;-webkit-font-smoothing:antialiased}
+.fpb-help *,.fpb-help *::before,.fpb-help *::after{box-sizing:border-box}
+.fpb-help button{font:inherit;cursor:pointer}
+.fpb-help a{color:var(--red)}
+.fpb-help .fh-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.fpb-help .fh-wrap{max-width:1200px;margin:0 auto;padding:0 24px}
+.fpb-help .fh-pill{display:inline-flex;align-items:center;gap:8px;background:var(--red);color:#fff;font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;padding:7px 16px;border-radius:999px}
 
-<h2>Fitment</h2>
-<details>
-<summary>How do I find parts that fit my vehicle?</summary>
-<p>Use the vehicle finder at the top of the home page or any catalog page: pick the year, make, model and engine, and we show only parts that fit. Your vehicle is remembered on every page, and you can change it with Reset.</p>
-</details>
-<details>
-<summary>Can I save more than one vehicle?</summary>
-<p>Yes. Add your vehicles to My Garage from the garage icon in the header and switch between them anytime. With an account, your garage is saved for your next visit.</p>
-</details>
-<details>
-<summary>What if I'm not sure about my engine or trim?</summary>
-<p>Check your vehicle registration or the label in the driver's door jamb, or send us your VIN and we will confirm the right parts before you order.</p>
-</details>
+/* Hero */
+.fpb-help .fh-hero{position:relative;overflow:hidden;background:var(--blk);color:#fff;padding:72px 0 96px;text-align:center}
+.fpb-help .fh-hero::before{content:"";position:absolute;width:620px;height:620px;right:-160px;top:-220px;border-radius:50%;
+  background:radial-gradient(circle,#0A0A0A 0 19%,transparent 19.5%),repeating-conic-gradient(from 0deg,#1b1b1b 0 4deg,#141414 4deg 12deg);
+  -webkit-mask:radial-gradient(circle,transparent 0 18%,#000 18.5% 49%,transparent 49.5%);mask:radial-gradient(circle,transparent 0 18%,#000 18.5% 49%,transparent 49.5%);
+  animation:fh-spin 60s linear infinite;opacity:.9}
+.fpb-help .fh-hero::after{content:"";position:absolute;inset:0;background:radial-gradient(600px 300px at 80% 10%,rgba(217,54,46,.35),transparent 70%);pointer-events:none}
+.fpb-help .fh-hero .fh-wrap{position:relative;z-index:1}
+.fpb-help .fh-hero h1{margin:18px 0 10px;font-size:clamp(40px,6vw,68px);line-height:1.02;font-weight:800;letter-spacing:-.03em;color:#fff}
+.fpb-help .fh-lead{margin:0 auto;max-width:560px;color:#CFCFCF;font-size:18px}
+.fpb-help .fh-search{position:relative;display:flex;align-items:center;gap:12px;max-width:680px;margin:32px auto 0;background:#fff;border-radius:14px;padding:0 18px;color:#777;box-shadow:0 20px 50px rgba(0,0,0,.45);transition:box-shadow .2s,transform .2s}
+.fpb-help .fh-search:focus-within{box-shadow:0 0 0 4px rgba(217,54,46,.45),0 20px 50px rgba(0,0,0,.45);transform:translateY(-1px)}
+.fpb-help .fh-search input{flex:1;min-width:0;border:0;outline:0;height:60px;font:500 17px Inter,system-ui,sans-serif;color:var(--ink);background:transparent}
+.fpb-help .fh-count{flex:none;font-size:12px;font-weight:700;color:var(--red);background:#FCEDEC;padding:5px 10px;border-radius:999px}
+.fpb-help .fh-quick{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px;margin-top:18px;font-size:13px;color:#9a9a9a}
+.fpb-help .fh-quick button{border:1px solid #333;background:#161616;color:#eee;border-radius:999px;padding:8px 14px;min-height:36px;transition:background .15s,border-color .15s}
+.fpb-help .fh-quick button:hover{background:var(--red);border-color:var(--red)}
 
-<h2>Ordering and payment</h2>
-<details>
-<summary>Which payment methods do you accept?</summary>
-<p>Major credit and debit cards and PayPal. Apple Pay and Google Pay are available on supported devices.</p>
-</details>
-<details>
-<summary>How do I use a discount code?</summary>
-<p>Enter the code in the cart or at checkout under "Apply Discount Code". One code per order.</p>
-</details>
-<details>
-<summary>Can I change or cancel my order?</summary>
-<p>Yes, until it ships. Contact us as soon as possible with your order number.</p>
-</details>
+/* Topics */
+.fpb-help .fh-topics{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:12px;margin:-44px 0 0;position:relative;z-index:2}
+.fpb-help .fh-topic{display:flex;flex-direction:column;align-items:flex-start;gap:4px;text-align:left;background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px;min-height:132px;color:var(--ink);box-shadow:0 10px 24px rgba(0,0,0,.07);transition:transform .18s,box-shadow .18s,border-color .18s,background .18s}
+.fpb-help .fh-topic:hover{transform:translateY(-4px);box-shadow:0 16px 32px rgba(0,0,0,.12)}
+.fpb-help .fh-topic b{font-size:14.5px;line-height:1.25;margin-top:auto}
+.fpb-help .fh-topic small{font-size:12px;color:var(--mut)}
+.fpb-help .fh-ic{width:40px;height:40px;border-radius:10px;background:#FCEDEC;display:flex;align-items:center;justify-content:center;margin-bottom:8px;transition:background .18s}
+.fpb-help .fh-ic svg{width:22px;height:22px;fill:none;stroke:var(--red);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.fpb-help .fh-topic.is-on{background:var(--blk);border-color:var(--blk);color:#fff}
+.fpb-help .fh-topic.is-on small{color:#bbb}
+.fpb-help .fh-topic.is-on .fh-ic{background:var(--red)}
+.fpb-help .fh-topic.is-on .fh-ic svg{stroke:#fff}
 
-<h2>Shipping and tracking</h2>
-<details>
-<summary>How much is shipping and how long does it take?</summary>
-<p>Standard shipping is free over $100 ($8.99 under $100) and takes 3-7 business days. Expedited takes 2-3 business days for $14.99, Overnight 1 business day for $29.99. See <a href="{{store direct_url="shipping-information"}}">Shipping Information</a>.</p>
-</details>
-<details>
-<summary>Where is my order?</summary>
-<p>We email a tracking number as soon as your order ships. Signed-in customers can also see it under My Account &gt; My Orders.</p>
-</details>
-<details>
-<summary>Do you ship outside the US?</summary>
-<p>We currently ship within the United States only.</p>
-</details>
+/* Layout */
+.fpb-help .fh-grid{max-width:880px;margin:0 auto;padding:56px 0 64px}
 
-<h2>Returns and warranty</h2>
-<details>
-<summary>What is your return policy?</summary>
-<p>Unused, uninstalled parts in original packaging can be returned within 30 days of delivery. See <a href="{{store direct_url="return-exchange-warranty-policy"}}">Returns &amp; Warranty</a>.</p>
-</details>
-<details>
-<summary>My part arrived damaged or doesn't fit. What now?</summary>
-<p>Send us photos within 48 hours of delivery and we will arrange a free replacement. Parts that don't fit the vehicle selected at checkout are replaced free of charge.</p>
-</details>
+/* FAQ */
+.fpb-help .fh-group{margin-bottom:36px}
+.fpb-help .fh-group h2{margin:0 0 12px;font-size:13px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--red)}
+.fpb-help .fh-item{border:1px solid var(--line);border-radius:12px;margin-bottom:10px;background:#fff;transition:border-color .2s,box-shadow .2s}
+.fpb-help .fh-item:hover{border-color:#d0d0d0}
+.fpb-help .fh-item.is-open{border-color:var(--ink);box-shadow:0 10px 26px rgba(0,0,0,.08)}
+.fpb-help .fh-item h3{margin:0;font-size:17px}
+.fpb-help .fh-item h3 button{display:flex;width:100%;align-items:center;justify-content:space-between;gap:16px;text-align:left;background:none;border:0;padding:18px 20px;min-height:56px;font-weight:700;font-size:17px;line-height:1.35;color:var(--ink)}
+/* mini rotor icon */
+.fpb-help .fh-item h3 i{flex:none;width:26px;height:26px;border-radius:50%;border:3px solid #CFCFCF;position:relative;transition:transform .5s cubic-bezier(.2,.8,.2,1),border-color .2s}
+.fpb-help .fh-item h3 i::before{content:"";position:absolute;inset:5px;border-radius:50%;background:#CFCFCF;transition:background .2s}
+.fpb-help .fh-item h3 i::after{content:"";position:absolute;left:50%;top:-6px;width:3px;height:6px;margin-left:-1.5px;background:#CFCFCF;border-radius:2px;transition:background .2s}
+.fpb-help .fh-item h3 button:hover i{border-color:var(--red)}
+.fpb-help .fh-item.is-open h3 i{transform:rotate(540deg);border-color:var(--red)}
+.fpb-help .fh-item.is-open h3 i::before,.fpb-help .fh-item.is-open h3 i::after{background:var(--red)}
+.fpb-help .fh-a{padding:0 20px 20px;animation:fh-drop .28s ease-out}
+.fpb-help .fh-a p{margin:0 0 12px;color:var(--txt)}
+.fpb-help .fh-cta{display:inline-flex;align-items:center;font-weight:700;font-size:14px;text-decoration:none;padding:8px 14px;border-radius:8px;background:#FCEDEC;min-height:40px}
+.fpb-help .fh-cta:hover{background:var(--red);color:#fff}
+.fpb-help mark{background:#FFE08A;color:inherit;border-radius:3px;padding:0 2px}
+.fpb-help .fh-empty{text-align:center;padding:48px 24px;border:2px dashed var(--line);border-radius:16px}
+.fpb-help .fh-empty h2{margin:16px 0 6px;font-size:22px;color:var(--ink)}
+.fpb-help .fh-empty p{margin:0 0 18px;color:var(--mut)}
+.fpb-help .fh-empty__disc{width:72px;height:72px;margin:0 auto;border-radius:50%;border:8px solid var(--ink);background:radial-gradient(circle,#fff 0 30%,var(--red) 31% 100%);animation:fh-spin 2.4s linear infinite}
 
-<h2>Your account</h2>
-<details>
-<summary>Do I need an account to order?</summary>
-<p>No, you can check out as a guest. An account lets you see your orders, save addresses and keep your garage.</p>
-</details>
-<details>
-<summary>How do I update my address or password?</summary>
-<p>Sign in and go to My Account, where you can edit your account information and address book.</p>
-</details>
+/* Side cards */
+.fpb-help .fh-side{position:sticky;top:24px;display:flex;flex-direction:column;gap:16px}
+.fpb-help .fh-card{border:1px solid var(--line);border-radius:16px;padding:22px;background:#fff}
+.fpb-help .fh-card h2{margin:0 0 4px;font-size:19px;font-weight:800;color:var(--ink);letter-spacing:-.01em}
+.fpb-help .fh-muted{margin:0 0 14px;font-size:14px;color:var(--mut)}
+.fpb-help .fh-speeds{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;background:var(--soft);padding:4px;border-radius:10px;margin-bottom:16px}
+.fpb-help .fh-speeds button{border:0;background:transparent;border-radius:8px;min-height:40px;font-size:13px;font-weight:700;color:var(--mut);transition:background .15s,color .15s}
+.fpb-help .fh-speeds button[aria-checked="true"]{background:var(--blk);color:#fff}
+.fpb-help .fh-total-label{display:block;font-size:14px;margin-bottom:6px}
+.fpb-help .fh-total-label b{color:var(--ink)}
+.fpb-help input[type=range]{width:100%;accent-color:var(--red);height:28px}
+.fpb-help .fh-result{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
+.fpb-help .fh-result div{background:var(--blk);color:#fff;border-radius:12px;padding:12px 14px}
+.fpb-help .fh-result small{display:block;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#aaa}
+.fpb-help .fh-result strong{display:block;font-size:24px;font-weight:800;line-height:1.2;transition:transform .2s}
+.fpb-help .fh-result strong.pop{transform:scale(1.12)}
+.fpb-help .fh-meter{height:8px;background:var(--soft);border-radius:99px;overflow:hidden}
+.fpb-help .fh-meter span{display:block;height:100%;width:100%;background:var(--red);border-radius:99px;transition:width .3s}
+.fpb-help .fh-hint{margin:8px 0 2px;font-size:13.5px;font-weight:600;color:var(--ink)}
+.fpb-help .fh-fine{margin:0;font-size:12px;color:var(--mut)}
+.fpb-help .fh-journey ol{list-style:none;margin:14px 0 0;padding:0;position:relative}
+.fpb-help .fh-journey ol::before{content:"";position:absolute;left:11px;top:8px;bottom:8px;width:2px;background:repeating-linear-gradient(var(--red) 0 6px,transparent 6px 10px)}
+.fpb-help .fh-journey li{position:relative;padding:0 0 16px 38px}
+.fpb-help .fh-journey li:last-child{padding-bottom:0}
+.fpb-help .fh-journey li::before{content:"";position:absolute;left:3px;top:3px;width:18px;height:18px;border-radius:50%;background:#fff;border:4px solid var(--red)}
+.fpb-help .fh-journey b{display:block;color:var(--ink);font-size:15px}
+.fpb-help .fh-journey span{font-size:13.5px;color:var(--mut)}
 
-<h2>Installation</h2>
-<details>
-<summary>Do I need to bed in new pads and rotors?</summary>
-<p>Yes. Bedding gives the best pedal feel, less noise and longer life. Follow our <a href="{{store direct_url="bedin-process"}}">break-in procedure</a>.</p>
-</details>
+/* Contact */
+.fpb-help .fh-contact{position:relative;overflow:hidden;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:24px;background:var(--blk);color:#ddd;border-radius:20px;padding:40px;margin-bottom:72px}
+.fpb-help .fh-contact__disc{position:absolute;width:300px;height:300px;left:-110px;bottom:-150px;border-radius:50%;background:radial-gradient(circle,var(--blk) 0 20%,transparent 20.5%),repeating-conic-gradient(var(--red) 0 3deg,#7a1c17 3deg 9deg);opacity:.35;animation:fh-spin 30s linear infinite}
+.fpb-help .fh-contact__text{position:relative;max-width:520px}
+.fpb-help .fh-contact h2{margin:14px 0 6px;font-size:32px;line-height:1.1;font-weight:800;color:#fff;letter-spacing:-.02em}
+.fpb-help .fh-contact p{margin:0;color:#bdbdbd}
+.fpb-help .fh-contact__btns{position:relative;display:flex;flex-wrap:wrap;gap:10px}
+.fpb-help .fh-btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 22px;border-radius:10px;background:var(--red);color:#fff;font-weight:800;font-size:15px;text-decoration:none;transition:background .15s,transform .15s}
+.fpb-help .fh-btn:hover{background:var(--red-d);transform:translateY(-2px);color:#fff}
+.fpb-help .fh-btn--ghost{background:transparent;border:1.5px solid #555}
+.fpb-help .fh-btn--ghost:hover{background:#fff;color:var(--ink)}
+
+@keyframes fh-spin{to{transform:rotate(360deg)}}
+@keyframes fh-drop{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.fpb-help *,.fpb-help *::before,.fpb-help *::after{animation:none!important;transition:none!important}}
+
+/* Responsive */
+@media (max-width:1100px){.fpb-help .fh-topics{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media (max-width:960px){
+  .fpb-help .fh-grid{grid-template-columns:minmax(0,1fr)}
+  .fpb-help .fh-side{position:static}
+}
+@media (max-width:640px){
+  .fpb-help .fh-hero{padding:52px 0 84px}
+  .fpb-help .fh-lead{font-size:16px}
+  .fpb-help .fh-count{display:none}
+  .fpb-help .fh-topics{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px;margin-right:-24px;padding-right:24px}
+  .fpb-help .fh-topic{flex:0 0 140px;scroll-snap-align:start;min-height:120px}
+  .fpb-help .fh-item h3 button{font-size:16px;padding:16px}
+  .fpb-help .fh-contact{padding:28px 22px}
+  .fpb-help .fh-contact h2{font-size:26px}
+  .fpb-help .fh-btn{width:100%}
+  .fpb-help .fh-contact__btns{width:100%}
+}
+
+</style>
+<div class="fpb-help" id="fpb-help">
+
+  <!-- HERO + SEARCH -->
+  <header class="fh-hero">
+    <div class="fh-wrap">
+      <span class="fh-pill">&#9650; Customer service</span>
+      <h1>How can we help?</h1>
+      <p class="fh-lead">Answers to the questions we hear most, from real brake experts. No robots.</p>
+      <div class="fh-search">
+        <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+        <label for="fh-q" class="fh-sr">Search the FAQ</label>
+        <input id="fh-q" type="search" placeholder="Try &quot;shipping&quot;, &quot;return&quot; or &quot;VIN&quot;" autocomplete="off">
+        <span class="fh-count" id="fh-count" aria-live="polite">14 answers</span>
+      </div>
+      <div class="fh-quick" aria-label="Popular searches">
+        <span>Popular:</span>
+        <button type="button" data-q="where is my order">Where is my order?</button>
+        <button type="button" data-q="return">Returns</button>
+        <button type="button" data-q="fit">Fitment</button>
+        <button type="button" data-q="bed in">Bed-in</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="fh-wrap">
+
+    <!-- TOPIC TILES -->
+    <nav class="fh-topics" aria-label="Browse by topic">
+      <button type="button" class="fh-topic is-on" data-cat="all" aria-pressed="true">
+        <span class="fh-ic"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></span>
+        <b>All topics</b><small>14 answers</small>
+      </button>
+      <button type="button" class="fh-topic" data-cat="fitment" aria-pressed="false">
+        <span class="fh-ic"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 16l1.5-5A2 2 0 0 1 8.4 9.5h7.2a2 2 0 0 1 1.9 1.5L19 16"/><rect x="3" y="16" width="18" height="4" rx="1.5"/><circle cx="7.5" cy="20" r="1.5"/><circle cx="16.5" cy="20" r="1.5"/></svg></span>
+        <b>Fitment</b><small>3 answers</small>
+      </button>
+      <button type="button" class="fh-topic" data-cat="ordering" aria-pressed="false">
+        <span class="fh-ic"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20M6 15h4"/></svg></span>
+        <b>Ordering &amp; payment</b><small>3 answers</small>
+      </button>
+      <button type="button" class="fh-topic" data-cat="shipping" aria-pressed="false">
+        <span class="fh-ic"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 6h12v10H2zM14 9h4l3 3v4h-7"/><circle cx="6" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></svg></span>
+        <b>Shipping &amp; tracking</b><small>3 answers</small>
+      </button>
+      <button type="button" class="fh-topic" data-cat="returns" aria-pressed="false">
+        <span class="fh-ic"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 14L4 9l5-5"/><path d="M4 9h11a5 5 0 0 1 0 10h-3"/></svg></span>
+        <b>Returns &amp; warranty</b><small>2 answers</small>
+      </button>
+      <button type="button" class="fh-topic" data-cat="account" aria-pressed="false">
+        <span class="fh-ic"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg></span>
+        <b>Your account</b><small>2 answers</small>
+      </button>
+      <button type="button" class="fh-topic" data-cat="install" aria-pressed="false">
+        <span class="fh-ic"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/></svg></span>
+        <b>Installation</b><small>1 answer</small>
+      </button>
+    </nav>
+
+    <div class="fh-grid">
+      <!-- FAQ LIST -->
+      <section class="fh-faq" aria-label="Frequently asked questions">
+
+        <div class="fh-group" data-cat="fitment">
+          <h2>Fitment</h2>
+          <div class="fh-item" id="find-parts">
+            <h3><button type="button" aria-expanded="false">How do I find parts that fit my vehicle?<i aria-hidden="true"></i></button></h3>
+            <div class="fh-a" hidden><p>Use the vehicle finder at the top of the home page or any catalog page: pick the year, make, model and engine, and we show only parts that fit. Your vehicle is remembered on every page, and you can change it with Reset.</p><a class="fh-cta" href="{{store direct_url=""}}">Open the vehicle finder &rarr;</a></div>
+          </div>
+          <div class="fh-item" id="save-vehicles">
+            <h3><button type="button" aria-expanded="false">Can I save more than one vehicle?<i aria-hidden="true"></i></button></h3>
+            <div class="fh-a" hidden><p>Yes. Add your vehicles to My Garage from the garage icon in the header and switch between them anytime. With an account, your garage is saved for your next visit.</p></div>
+          </div>
+          <div class="fh-item" id="engine-trim">
+            <h3><button type="button" aria-expanded="false">What if I'm not sure about my engine or trim?<i aria-hidden="true"></i></button></h3>
+            <div class="fh-a" hidden><p>Check your vehicle registration or the label in the driver's door jamb, or send us your VIN and we will confirm the right parts before you order.</p><a class="fh-cta" href="mailto:info@falconbrakes.com?subject=Fitment%20check%20-%20my%20VIN">Send us your VIN &rarr;</a></div>
+          </div>
+        </div>
+
+        <div class="fh-group" data-cat="ordering">
+          <h2>Ordering and payment</h2>
+          <div class="fh-item" id="payment-methods">
+            <h3><button type="button" aria-expanded="false">Which payment methods do you accept?<i aria-hidden="true"></i></button></h3>
+            <div class="fh-a" hidden><p>Major credit and debit cards and PayPal. Apple Pay and Google Pay are available on supported devices.</p></div>
+          </div>
+          <div class="fh-item" id="discount-code">
+            <h3><button type="button" aria-expanded="false">How do I use a discount code?<i aria-hidden="true"></i></button></h3>
+            <div class="fh-a" hidden><p>Enter the code in the cart or at checkout under "Apply Discount Code". One code per order.</p></div>
+          </div>
+          <div class="fh-item" id="change-order">
+            <h3><button type="button" aria-expanded="false">Can I change or cancel my order?<i aria-hidden="true"></i></button></h3>
+            <div class="fh-a" hidden><p>Yes, until it ships. Contact us as soon as possible with your order number.</p><a class="fh-cta" href="mailto:info@falconbrakes.com?subject=Change%20or%20cancel%20my%20order">Email us your order number &rarr;</a></div>
+          </div>
+        </div>
+
+        <div class="fh-group" data-cat="shipping">
+          <h2>Shipping and tracking</h2>
+          <div class="fh-item" id="shipping-cost">
+            <h3><button type="button" aria-expanded="false">How much is shipping and how long does it take?<i aria-hidden="true"></i></button></h3>
+            <div class="fh-a" hidden><p>Standard shipping is free over $100 ($19.99 under $100) and ships within 5-7 business days. Expedited ships within 3-5 business days for $39.99; order before 1 PM EST to start the clock that day. We don't offer overnight shipping. See <a href="{{store direct_url="shipping-information"}}">Shipping Information</a>.</p></div>
+          </div>
+          <div class="fh-item" id="where-is-my-order">
+            <h3><button type="button" aria-expanded="false">Where is my order?<i aria-hidden="true"></i></button></h3>
+            <div class="fh-a" hidden><p>We email a tracking number as soon as your order ships. Signed-in customers can also see it under My Account &gt; My Orders.</p><a class="fh-cta" href="{{store direct_url="sales/order/history/"}}">Go to My Orders &rarr;</a></div>
+          </div>
+          <div class="fh-item" id="international">
+            <h3><button type="button" aria-expanded="false">Do you ship outside the US?<i aria-hidden="true"></i></button></h3>
+            <div class="fh-a" hidden><p>We currently ship within the United States only.</p></div>
+          </div>
+        </div>
+
+        <div class="fh-group" data-cat="returns">
+          <h2>Returns and warranty</h2>
+          <div class="fh-item" id="return-policy">
+            <h3><button type="button" aria-expanded="false">What is your return policy?<i aria-hidden="true"></i></button></h3>
+            <div class="fh-a" hidden><p>Unused, uninstalled parts in original packaging can be returned within 30 days of delivery. See <a href="{{store direct_url="return-exchange-warranty-policy"}}">Returns &amp; Warranty</a>.</p></div>
+          </div>
+          <div class="fh-item" id="damaged-or-wrong">
+            <h3><button type="button" aria-expanded="false">My part arrived damaged or doesn't fit. What now?<i aria-hidden="true"></i></button></h3>
+            <div class="fh-a" hidden><p>Send us photos within 48 hours of delivery and we will arrange a free replacement. Parts that don't fit the vehicle selected at checkout are replaced free of charge.</p><a class="fh-cta" href="mailto:info@falconbrakes.com?subject=Damaged%20or%20wrong%20part%20-%20photos%20attached">Send us your photos &rarr;</a></div>
+          </div>
+        </div>
+
+        <div class="fh-group" data-cat="account">
+          <h2>Your account</h2>
+          <div class="fh-item" id="guest-checkout">
+            <h3><button type="button" aria-expanded="false">Do I need an account to order?<i aria-hidden="true"></i></button></h3>
+            <div class="fh-a" hidden><p>No, you can check out as a guest. An account lets you see your orders, save addresses and keep your garage.</p></div>
+          </div>
+          <div class="fh-item" id="update-account">
+            <h3><button type="button" aria-expanded="false">How do I update my address or password?<i aria-hidden="true"></i></button></h3>
+            <div class="fh-a" hidden><p>Sign in and go to My Account, where you can edit your account information and address book.</p><a class="fh-cta" href="{{store direct_url="customer/account/"}}">Go to My Account &rarr;</a></div>
+          </div>
+        </div>
+
+        <div class="fh-group" data-cat="install">
+          <h2>Installation</h2>
+          <div class="fh-item" id="bed-in">
+            <h3><button type="button" aria-expanded="false">Do I need to bed in new pads and rotors?<i aria-hidden="true"></i></button></h3>
+            <div class="fh-a" hidden><p>Yes. Bedding gives the best pedal feel, less noise and longer life. Follow our <a href="{{store direct_url="bedin-process"}}">break-in procedure</a>.</p></div>
+          </div>
+        </div>
+
+        <div class="fh-empty" id="fh-empty" hidden>
+          <div class="fh-empty__disc" aria-hidden="true"></div>
+          <h2>No answer for "<span id="fh-empty-q"></span>" yet</h2>
+          <p>Our brake specialists will answer you directly.</p>
+          <a class="fh-btn" href="mailto:info@falconbrakes.com?subject=Question%20from%20the%20FAQ">Ask a brake specialist</a>
+        </div>
+      </section>
+    </div>
+
+    <!-- CONTACT -->
+    <section class="fh-contact">
+      <div class="fh-contact__disc" aria-hidden="true"></div>
+      <div class="fh-contact__text">
+        <span class="fh-pill">Still stuck?</span>
+        <h2>Talk to a real brake expert</h2>
+        <p>Send your question, order number or VIN and we'll get you sorted.</p>
+      </div>
+      <div class="fh-contact__btns">
+        <a class="fh-btn" href="mailto:info@falconbrakes.com">Email info@falconbrakes.com</a>
+        <a class="fh-btn fh-btn--ghost" href="{{store direct_url="contact"}}">Contact form</a>
+      </div>
+    </section>
+  </div>
 </div>
+
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do I find parts that fit my vehicle?", "acceptedAnswer": {"@type": "Answer", "text": "Use the vehicle finder at the top of the home page or any catalog page: pick the year, make, model and engine, and we show only parts that fit. Your vehicle is remembered on every page, and you can change it with Reset."}}, {"@type": "Question", "name": "Can I save more than one vehicle?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Add your vehicles to My Garage from the garage icon in the header and switch between them anytime. With an account, your garage is saved for your next visit."}}, {"@type": "Question", "name": "What if I'm not sure about my engine or trim?", "acceptedAnswer": {"@type": "Answer", "text": "Check your vehicle registration or the label in the driver's door jamb, or send us your VIN and we will confirm the right parts before you order."}}, {"@type": "Question", "name": "Which payment methods do you accept?", "acceptedAnswer": {"@type": "Answer", "text": "Major credit and debit cards and PayPal. Apple Pay and Google Pay are available on supported devices."}}, {"@type": "Question", "name": "How do I use a discount code?", "acceptedAnswer": {"@type": "Answer", "text": "Enter the code in the cart or at checkout under \"Apply Discount Code\". One code per order."}}, {"@type": "Question", "name": "Can I change or cancel my order?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, until it ships. Contact us as soon as possible with your order number."}}, {"@type": "Question", "name": "How much is shipping and how long does it take?", "acceptedAnswer": {"@type": "Answer", "text": "Standard shipping is free over $100 ($19.99 under $100) and ships within 5-7 business days. Expedited ships within 3-5 business days for $39.99; order before 1 PM EST to start the clock that day. We don't offer overnight shipping. See Shipping Information."}}, {"@type": "Question", "name": "Where is my order?", "acceptedAnswer": {"@type": "Answer", "text": "We email a tracking number as soon as your order ships. Signed-in customers can also see it under My Account > My Orders."}}, {"@type": "Question", "name": "Do you ship outside the US?", "acceptedAnswer": {"@type": "Answer", "text": "We currently ship within the United States only."}}, {"@type": "Question", "name": "What is your return policy?", "acceptedAnswer": {"@type": "Answer", "text": "Unused, uninstalled parts in original packaging can be returned within 30 days of delivery. See Returns & Warranty."}}, {"@type": "Question", "name": "My part arrived damaged or doesn't fit. What now?", "acceptedAnswer": {"@type": "Answer", "text": "Send us photos within 48 hours of delivery and we will arrange a free replacement. Parts that don't fit the vehicle selected at checkout are replaced free of charge."}}, {"@type": "Question", "name": "Do I need an account to order?", "acceptedAnswer": {"@type": "Answer", "text": "No, you can check out as a guest. An account lets you see your orders, save addresses and keep your garage."}}, {"@type": "Question", "name": "How do I update my address or password?", "acceptedAnswer": {"@type": "Answer", "text": "Sign in and go to My Account, where you can edit your account information and address book."}}, {"@type": "Question", "name": "Do I need to bed in new pads and rotors?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Bedding gives the best pedal feel, less noise and longer life. Follow our break-in procedure."}}]}</script>
+<script>
+/* Falcon Performance Brakes — Customer Service & FAQ interactions (no dependencies) */
+(function () {
+  var root = document.getElementById('fpb-help');
+  if (!root || root.dataset.ready) return;
+  root.dataset.ready = '1';
+
+  var items = [].slice.call(root.querySelectorAll('.fh-item'));
+  var groups = [].slice.call(root.querySelectorAll('.fh-group'));
+  var topics = [].slice.call(root.querySelectorAll('.fh-topic'));
+  var q = root.querySelector('#fh-q'), countEl = root.querySelector('#fh-count');
+  var empty = root.querySelector('#fh-empty'), emptyQ = root.querySelector('#fh-empty-q');
+  var cat = 'all';
+
+  // keep each question's plain text for highlighting
+  items.forEach(function (it) {
+    var b = it.querySelector('h3 button');
+    it._label = b.firstChild.nodeValue;
+    it._text = (it._label + ' ' + it.querySelector('.fh-a').textContent).toLowerCase();
+  });
+
+  function setOpen(it, open) {
+    var b = it.querySelector('h3 button'), a = it.querySelector('.fh-a');
+    b.setAttribute('aria-expanded', open ? 'true' : 'false');
+    a.hidden = !open;
+    it.classList.toggle('is-open', open);
+  }
+  items.forEach(function (it) {
+    it.querySelector('h3 button').addEventListener('click', function () {
+      var open = !it.classList.contains('is-open');
+      setOpen(it, open);
+      if (open && history.replaceState) history.replaceState(null, '', '#' + it.id);
+    });
+  });
+
+  function esc(s) { return s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); }
+  function highlight(it, term) {
+    var b = it.querySelector('h3 button'), icon = b.querySelector('i');
+    var label = it._label;
+    b.textContent = '';
+    if (term) {
+      var parts = label.split(new RegExp('(' + esc(term) + ')', 'ig'));
+      parts.forEach(function (p) {
+        if (p.toLowerCase() === term) { var m = document.createElement('mark'); m.textContent = p; b.appendChild(m); }
+        else if (p) b.appendChild(document.createTextNode(p));
+      });
+    } else b.appendChild(document.createTextNode(label));
+    b.appendChild(icon);
+    // keep firstChild as text for future runs
+    it._label = label;
+  }
+
+  function apply() {
+    var term = (q.value || '').trim().toLowerCase(), shown = 0;
+    items.forEach(function (it) {
+      var g = it.closest('.fh-group');
+      var ok = (cat === 'all' || g.dataset.cat === cat) && (!term || it._text.indexOf(term) > -1);
+      it.hidden = !ok; if (ok) shown++;
+      highlight(it, term);
+      if (term && ok && shown <= 3) setOpen(it, true);
+    });
+    groups.forEach(function (g) { g.hidden = !g.querySelector('.fh-item:not([hidden])'); });
+    countEl.textContent = shown + (shown === 1 ? ' answer' : ' answers');
+    empty.hidden = shown > 0; emptyQ.textContent = q.value.trim();
+  }
+  q.addEventListener('input', apply);
+  [].forEach.call(root.querySelectorAll('.fh-quick button'), function (b) {
+    b.addEventListener('click', function () { q.value = b.dataset.q; cat = 'all'; markTopic(); apply(); q.focus(); });
+  });
+
+  function markTopic() { topics.forEach(function (t) { var on = t.dataset.cat === cat; t.classList.toggle('is-on', on); t.setAttribute('aria-pressed', on); }); }
+  topics.forEach(function (t) {
+    t.addEventListener('click', function () { cat = t.dataset.cat; markTopic(); apply(); });
+  });
+
+  // shipping calculator (rates from the Shipping Information page)
+  var RATES = { standard: { cost: 19.99, days: '5-7 days', freeOver: 100 }, expedited: { cost: 39.99, days: '3-5 days' } };
+  var speed = 'standard', range = root.querySelector('#fh-total');
+  if (range) {
+  var out = root.querySelector('#fh-total-out'), costEl = root.querySelector('#fh-cost'), daysEl = root.querySelector('#fh-days');
+  var meter = root.querySelector('#fh-meter'), hint = root.querySelector('#fh-hint');
+  function pop(el) { el.classList.remove('pop'); void el.offsetWidth; el.classList.add('pop'); setTimeout(function () { el.classList.remove('pop'); }, 200); }
+  function calc() {
+    var total = +range.value, r = RATES[speed];
+    out.textContent = '$' + total;
+    var free = r.freeOver && total >= r.freeOver;
+    var c = free ? 'FREE' : '$' + r.cost.toFixed(2);
+    if (costEl.textContent !== c) pop(costEl);
+    costEl.textContent = c; daysEl.textContent = r.days;
+    meter.style.width = Math.min(100, total) + '%';
+    hint.textContent = total >= 100 ? (speed === 'standard' ? "You've unlocked free standard shipping." : 'Standard shipping is free on this order.')
+      : 'Add $' + (100 - total) + ' more for free standard shipping.';
+  }
+  [].forEach.call(root.querySelectorAll('.fh-speeds button'), function (b) {
+    b.addEventListener('click', function () {
+      speed = b.dataset.speed;
+      [].forEach.call(root.querySelectorAll('.fh-speeds button'), function (x) { x.setAttribute('aria-checked', x === b); });
+      calc(); pop(daysEl);
+    });
+  });
+  range.addEventListener('input', calc);
+  calc();
+  }
+
+  // open a deep-linked answer (e.g. /customer-service#where-is-my-order)
+  if (location.hash) {
+    var target = root.querySelector(location.hash.replace(/[^#\w-]/g, ''));
+    if (target && target.classList.contains('fh-item')) { setOpen(target, true); setTimeout(function () { target.scrollIntoView({ block: 'center' }); }, 50); }
+  }
+})();
+
+</script>

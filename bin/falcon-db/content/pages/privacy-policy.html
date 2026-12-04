@@ -1,51 +1,292 @@
 <!--
 title: Privacy Policy
+layout: cms-full-width
 meta_title: Privacy Policy | Falcon Performance Brakes
-meta_description: How Falcon Performance Brakes collects, uses and protects your information when you visit FalconBrakes.com or place an order.
-source: DRAFT for the client's review. The live Privacy page is empty; written for the store as it runs (orders, account, cookies, payment provider, email). Analytics and marketing tools are listed generically until Falcon's tracking IDs are set.
+meta_description: How Falcon Performance Brakes collects, uses and protects your personal information, and your privacy rights in every U.S. state.
+source: the client's Privacy Policy page (Drive folder, Falcon-Privacy-Policy-Developer-Package.zip, 2026-12-04): own H1, scoped .fpb-legal styles; Inter comes from the theme
 -->
-<div class="falcon-page">
-<p class="falcon-page__lead">This policy explains what information Falcon Performance Brakes collects when you visit FalconBrakes.com or place an order, how we use it and the choices you have.</p>
+<style>
+/* Falcon Performance Brakes — Privacy Policy page
+   All rules are scoped to .fpb-legal so they cannot affect the rest of the theme. */
+.fpb-legal{--fpb-red:#D9362E;--fpb-red-dark:#B82A23;--fpb-ink:#111111;--fpb-text:#2B2B2B;--fpb-muted:#5F5F5F;--fpb-line:#E7E7E7;--fpb-soft:#F6F6F6;--fpb-black:#0A0A0A;
+  font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--fpb-text);font-size:16px;line-height:1.7;-webkit-font-smoothing:antialiased}
+.fpb-legal *,.fpb-legal *::before,.fpb-legal *::after{box-sizing:border-box}
+.fpb-legal a{color:var(--fpb-red);text-decoration:underline;text-underline-offset:3px}
+.fpb-legal a:hover{color:var(--fpb-red-dark)}
+.fpb-legal strong{color:var(--fpb-ink);font-weight:700}
+.fpb-legal__wrap{max-width:1200px;margin:0 auto;padding:0 24px}
 
-<h2>Information we collect</h2>
-<ul>
-<li><strong>Order and account details:</strong> your name, email, phone number, shipping and billing addresses, the vehicles you save in My Garage, and your order history.</li>
-<li><strong>Payment details:</strong> card and PayPal payments are processed by our payment provider. We do not store full card numbers on our site.</li>
-<li><strong>Messages:</strong> what you send us through the contact form or by email.</li>
-<li><strong>Usage data:</strong> pages viewed, the vehicle you select, device and browser type, and your IP address, collected through cookies and similar technologies.</li>
-</ul>
+/* Hero */
+.fpb-legal__hero{position:relative;overflow:hidden;background:var(--fpb-black);color:#fff;padding:72px 0 64px}
+.fpb-legal__hero::after{content:"";position:absolute;right:-10%;top:-40%;width:60%;height:180%;background:radial-gradient(closest-side,rgba(217,54,46,.32),rgba(217,54,46,0));pointer-events:none}
+.fpb-legal__pill{display:inline-flex;align-items:center;gap:8px;background:var(--fpb-red);color:#fff;font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;padding:7px 16px;border-radius:999px}
+.fpb-legal__hero h1{position:relative;z-index:1;margin:20px 0 14px;font-size:clamp(40px,6vw,68px);line-height:1.02;font-weight:800;letter-spacing:-.03em;color:#fff}
+.fpb-legal__lead{position:relative;z-index:1;max-width:680px;margin:0;color:#CFCFCF;font-size:18px;line-height:1.6}
+.fpb-legal__meta{position:relative;z-index:1;display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+.fpb-legal__chip{border:1px solid #333;background:#161616;color:#E9E9E9;border-radius:8px;padding:8px 14px;font-size:14px}
+.fpb-legal__chip b{color:#fff;font-weight:700}
 
-<h2>How we use it</h2>
-<ul>
-<li>To process, ship and support your orders, including order and shipping emails.</li>
-<li>To show parts that fit your vehicle and remember your cart and garage.</li>
-<li>To answer your questions and handle returns and warranty claims.</li>
-<li>To send newsletters and offers, only if you subscribe. Every email has an unsubscribe link.</li>
-<li>To prevent fraud, keep the site secure and improve our store.</li>
-</ul>
+/* Highlights */
+.fpb-legal__highlights{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:-32px auto 0;position:relative;z-index:2}
+.fpb-legal__card{background:#fff;border:1px solid var(--fpb-line);border-radius:14px;padding:22px;box-shadow:0 12px 30px rgba(0,0,0,.08)}
+.fpb-legal__icon{width:44px;height:44px;border-radius:10px;background:#FCEDEC;color:var(--fpb-red);display:flex;align-items:center;justify-content:center;margin-bottom:14px}
+.fpb-legal__card h3{margin:0 0 6px;font-size:17px;line-height:1.3;font-weight:800;color:var(--fpb-ink)}
+.fpb-legal__card p{margin:0;font-size:14.5px;line-height:1.55;color:var(--fpb-muted)}
 
-<h2>Sharing</h2>
-<p>We do not sell your personal information. We share it only with service providers that help us run the store, such as our payment provider, shipping carriers (UPS, FedEx), email and hosting providers and, where used, analytics services, and only as needed for those services. We may also disclose information when required by law.</p>
+/* Layout */
+.fpb-legal__layout{display:grid;grid-template-columns:260px minmax(0,1fr);gap:56px;padding:56px 0 80px}
+.fpb-legal__toc{position:sticky;top:24px;align-self:start;border:1px solid var(--fpb-line);border-radius:14px;padding:20px}
+.fpb-legal__toc p{margin:0 0 10px;font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--fpb-ink)}
+.fpb-legal__toc ol{list-style:none;margin:0;padding:0}
+.fpb-legal__toc li a{display:block;padding:7px 10px;border-radius:8px;color:var(--fpb-text);text-decoration:none;font-size:14px;line-height:1.35}
+.fpb-legal__toc li a:hover{background:var(--fpb-soft);color:var(--fpb-red)}
+.fpb-legal__body{max-width:780px}
+.fpb-legal__body > p:first-child{margin-top:0}
+.fpb-legal__body section{scroll-margin-top:24px;padding-top:40px;margin-top:40px;border-top:1px solid var(--fpb-line)}
+.fpb-legal__body h2{display:flex;align-items:baseline;gap:12px;margin:0 0 16px;font-size:28px;line-height:1.2;font-weight:800;letter-spacing:-.02em;color:var(--fpb-ink)}
+.fpb-legal__num{flex:none;font-size:14px;font-weight:800;color:var(--fpb-red);letter-spacing:.04em}
+.fpb-legal__body p{margin:0 0 16px}
+.fpb-legal__body ul{margin:0 0 16px;padding-left:0;list-style:none}
+.fpb-legal__body ul li{position:relative;padding-left:22px;margin-bottom:10px}
+.fpb-legal__body ul li::before{content:"";position:absolute;left:2px;top:.72em;width:8px;height:8px;border-radius:2px;background:var(--fpb-red);transform:rotate(45deg)}
+.fpb-legal__note{background:var(--fpb-soft);border-radius:12px;padding:18px 20px;margin:0 0 16px}
+.fpb-legal__note--dark{background:var(--fpb-black);color:#E9E9E9}
+.fpb-legal__note--dark strong{color:#fff}
 
-<h2>Cookies</h2>
-<p>We use cookies to keep you signed in, remember your cart and selected vehicle, and understand how the site is used. You can block or delete cookies in your browser settings, but parts of the store, such as the cart and checkout, will not work without them.</p>
+/* Tables */
+.fpb-legal__table{overflow-x:auto;margin:8px 0 20px;border:1px solid var(--fpb-line);border-radius:12px}
+.fpb-legal table{width:100%;border-collapse:collapse;font-size:14.5px;line-height:1.5}
+.fpb-legal th{background:var(--fpb-black);color:#fff;text-align:left;font-weight:700;padding:12px 16px;font-size:13px;letter-spacing:.02em}
+.fpb-legal td{padding:12px 16px;border-top:1px solid var(--fpb-line);vertical-align:top}
+.fpb-legal tr:nth-child(even) td{background:#FAFAFA}
+.fpb-legal td:first-child{font-weight:700;color:var(--fpb-ink);min-width:170px}
 
-<h2>Data security and retention</h2>
-<p>We protect your information with encrypted connections (HTTPS) and limit access to the staff who need it. We keep order records as long as required for accounting and warranty purposes, and account data until you ask us to delete your account.</p>
+/* Contact card */
+.fpb-legal__contact{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:20px;background:var(--fpb-black);color:#E9E9E9;border-radius:16px;padding:28px}
+.fpb-legal__contact strong{display:block;color:#fff;font-size:18px;margin-bottom:4px}
+.fpb-legal__btn{display:inline-flex;align-items:center;min-height:48px;padding:0 24px;border-radius:8px;background:var(--fpb-red);color:#fff !important;text-decoration:none !important;font-weight:800;font-size:15px}
+.fpb-legal__btn:hover{background:var(--fpb-red-dark)}
 
-<h2>Your choices and rights</h2>
-<ul>
-<li>View and update your account information and addresses in My Account.</li>
-<li>Unsubscribe from marketing emails at any time.</li>
-<li>Ask us for a copy of your personal information, or to correct or delete it, by emailing us. Depending on your state of residence (for example California), you may have additional rights under state law; we will honor them.</li>
-</ul>
+/* Responsive */
+@media (max-width:960px){
+  .fpb-legal__layout{grid-template-columns:minmax(0,1fr);gap:32px;padding-top:40px}
+  .fpb-legal__toc{position:static}
+  .fpb-legal__highlights{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:600px){
+  .fpb-legal__hero{padding:52px 0 60px}
+  .fpb-legal__lead{font-size:16px}
+  .fpb-legal__body h2{font-size:23px}
+}
+@media print{
+  .fpb-legal__toc,.fpb-legal__highlights{display:none}
+  .fpb-legal__hero{background:#fff;color:#000;padding:0}
+  .fpb-legal__hero h1,.fpb-legal__lead,.fpb-legal__chip{color:#000}
+}
 
-<h2>Children</h2>
-<p>Our store is not directed to children under 13, and we do not knowingly collect their information.</p>
+</style>
+<div class="fpb-legal">
 
-<h2>Changes</h2>
-<p>We may update this policy from time to time. The current version is always on this page.</p>
+  <header class="fpb-legal__hero">
+    <div class="fpb-legal__wrap">
+      <span class="fpb-legal__pill">&#9650; Legal</span>
+      <h1>Privacy Policy</h1>
+      <p class="fpb-legal__lead">What Falcon Performance Brakes collects when you shop on FalconBrakes.com, how we use it and share it, and the choices and rights you have.</p>
+      <div class="fpb-legal__meta">
+        <span class="fpb-legal__chip">Effective <b>January 1, 2026</b></span>
+        <span class="fpb-legal__chip">Last updated <b>December 4, 2026</b></span>
+      </div>
+    </div>
+  </header>
 
-<h2>Contact</h2>
-<p>Falcon Performance Brakes, 1170 101st Street, Bay Harbor Islands, FL 33154, United States. Email: <a href="mailto:{{config path="trans_email/ident_support/email"}}">{{config path="trans_email/ident_support/email"}}</a>.</p>
+  <div class="fpb-legal__wrap">
+
+    <div class="fpb-legal__highlights">
+      <div class="fpb-legal__card">
+        <div class="fpb-legal__icon"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6l8-3z"/><path d="M9 12l2 2 4-4"/></svg></div>
+        <h3>We never sell your data</h3>
+        <p>We don't sell your personal information or your sensitive personal information.</p>
+      </div>
+      <div class="fpb-legal__card">
+        <div class="fpb-legal__icon"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="10" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></div>
+        <h3>Cards stay off our servers</h3>
+        <p>Full card numbers go straight to our PCI-compliant payment provider.</p>
+      </div>
+      <div class="fpb-legal__card">
+        <div class="fpb-legal__icon"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg></div>
+        <h3>Your rights, in every state</h3>
+        <p>Access, correct or delete your data wherever you live in the U.S.</p>
+      </div>
+    </div>
+
+    <div class="fpb-legal__layout">
+      <nav class="fpb-legal__toc" aria-label="On this page">
+        <p>On this page</p>
+        <ol>
+          <li><a href="#collect">1. Information we collect</a></li>
+          <li><a href="#use">2. How we use it</a></li>
+          <li><a href="#share">3. How we share it</a></li>
+          <li><a href="#cookies">4. Cookies &amp; advertising</a></li>
+          <li><a href="#messages">5. Emails &amp; texts</a></li>
+          <li><a href="#security">6. Security &amp; retention</a></li>
+          <li><a href="#rights">7. Your privacy rights</a></li>
+          <li><a href="#children">8. Children</a></li>
+          <li><a href="#changes">9. Changes</a></li>
+          <li><a href="#accessibility">10. Accessibility</a></li>
+          <li><a href="#contact">11. Contact us</a></li>
+        </ol>
+      </nav>
+
+      <article class="fpb-legal__body">
+        <p>This Privacy Policy explains what personal information Falcon Performance Brakes ("Falcon," "we," "us" or "our") collects when you visit FalconBrakes.com, create an account, contact us or place an order (together, the "Services"). It also explains how we use and share that information, how long we keep it, and the choices and rights you have.</p>
+        <p>Falcon Performance Brakes is located at 1170 101st Street, Bay Harbor Islands, FL 33154, United States. The Services are intended for customers in the United States.</p>
+        <p>This policy applies to information collected through the Services. It does not cover third-party websites, apps or services that we link to, including Facebook, Instagram, LinkedIn and Google, which have their own privacy policies. By using the Services, you acknowledge the practices described here. Our <a href="{{store direct_url="terms-and-conditions"}}">Terms &amp; Conditions</a> govern your purchases and use of the Services.</p>
+
+        <section id="collect">
+          <h2><span class="fpb-legal__num">01</span>Information we collect</h2>
+          <p>We collect personal information directly from you, automatically when you use the Services, and from third parties that help us run our store.</p>
+          <div class="fpb-legal__table">
+            <table>
+              <thead><tr><th scope="col">Category</th><th scope="col">Examples</th><th scope="col">Source</th></tr></thead>
+              <tbody>
+                <tr><td>Identifiers and contact details</td><td>Name, email address, phone number, shipping and billing addresses, account login</td><td>You</td></tr>
+                <tr><td>Order and transaction records</td><td>Products ordered, order history, amounts paid, shipping method, tracking and delivery confirmation, returns and warranty claims</td><td>You; our payment provider; shipping carriers</td></tr>
+                <tr><td>Payment information</td><td>Card type, last four digits, expiration date, billing ZIP, payment status and fraud-screening results. Full card numbers are entered directly with our payment provider and are <strong>not stored on our servers</strong></td><td>Our card payment provider and PayPal</td></tr>
+                <tr><td>Vehicle information</td><td>Year, make, model and trim you select or save in My Garage</td><td>You</td></tr>
+                <tr><td>Communications</td><td>Messages you send through the contact form, email, phone, chat or social media, and call notes</td><td>You</td></tr>
+                <tr><td>Device and usage data</td><td>IP address, browser and device type, operating system, pages viewed, products searched, referring website, date and time of visits</td><td>Automatically, through cookies and similar technologies</td></tr>
+                <tr><td>Approximate location</td><td>City, state or region inferred from your IP address (we do not collect precise GPS location)</td><td>Automatically</td></tr>
+                <tr><td>Marketing preferences</td><td>Newsletter subscription, email engagement (opens, clicks), text-message consent if offered</td><td>You; our email provider</td></tr>
+                <tr><td>Business customer details</td><td>Company name, resale or tax-exemption certificate, business contact details for wholesale accounts</td><td>You</td></tr>
+                <tr><td>Reviews and social interactions</td><td>Product reviews you submit, and interactions with our Facebook, Instagram, LinkedIn or Google Business pages</td><td>You; social media platforms</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>We do not intentionally collect sensitive personal information such as Social Security numbers, government ID numbers, precise geolocation, health information, or information about race, religion or sexual orientation. Please do not send us this information.</p>
+        </section>
+
+        <section id="use">
+          <h2><span class="fpb-legal__num">02</span>How we use your information</h2>
+          <ul>
+            <li><strong>Orders:</strong> to process payments, ship your order, send order confirmations, shipping notices and delivery updates, and provide customer support.</li>
+            <li><strong>Fitment:</strong> to show parts that fit your vehicle and to remember your cart, garage and preferences.</li>
+            <li><strong>Returns and warranty:</strong> to handle returns, exchanges, refunds and warranty claims, and to verify that a claim matches an order.</li>
+            <li><strong>Marketing:</strong> to send newsletters, offers and product news, only if you subscribe or where the law otherwise allows. You can opt out at any time (see Section 5).</li>
+            <li><strong>Fraud prevention and payment security:</strong> to verify orders, screen transactions for fraud, confirm billing and shipping details, and prevent unauthorized use of payment methods.</li>
+            <li><strong>Payment disputes and chargebacks:</strong> if a payment is disputed, reversed or charged back, we use the records of your order to respond to the dispute. These records include order details, billing and shipping addresses, IP address, device information, account activity, order and delivery confirmations, tracking information, signed delivery receipts, and our communications with you. We may share them with our payment provider, the card networks and your card issuer.</li>
+            <li><strong>Security and site operations:</strong> to keep the Services secure, debug errors, and protect the rights, property and safety of Falcon, our customers and others.</li>
+            <li><strong>Improving our store:</strong> to understand how the Services are used, measure promotions and improve our products, catalog and website.</li>
+            <li><strong>Legal and compliance:</strong> to keep tax, accounting and transaction records, enforce our Terms &amp; Conditions, and comply with laws, court orders and lawful requests from authorities.</li>
+          </ul>
+          <p>We do not use your personal information to make decisions that produce legal or similarly significant effects about you based solely on automated processing. Automated fraud screening may flag an order for manual review. A person reviews every flagged order before we cancel it.</p>
+        </section>
+
+        <section id="share">
+          <h2><span class="fpb-legal__num">03</span>How we share your information</h2>
+          <div class="fpb-legal__note fpb-legal__note--dark"><strong>We do not sell your personal information for money, and we do not sell sensitive personal information.</strong> We share personal information only as described below.</div>
+          <ul>
+            <li><strong>Service providers.</strong> These include our payment provider and PayPal, shipping carriers (such as UPS and FedEx), our ecommerce platform and hosting provider, email and customer-service tools, fraud-screening services, and analytics providers. They may use your information only to perform services for us, under contracts that require them to protect it.</li>
+            <li><strong>Payment networks and card issuers.</strong> We share transaction records with them to process payments, prevent fraud, and respond to payment disputes and chargebacks.</li>
+            <li><strong>Advertising and social media partners.</strong> If we use advertising tools such as the Meta Pixel or Google Ads tags, these partners may receive device and usage data to measure ads and show you our ads on other sites. Some state laws treat this as "sharing" for cross-context behavioral advertising or as "targeted advertising." You can opt out (see Sections 4 and 7).</li>
+            <li><strong>Legal and safety reasons.</strong> We may disclose information to comply with law, subpoenas, court orders or lawful government requests. We may also disclose it to enforce our Terms &amp; Conditions, to investigate fraud, chargebacks or other unlawful activity, or to protect the rights, property and safety of Falcon, our customers or others.</li>
+            <li><strong>Business transfers.</strong> If Falcon is involved in a merger, acquisition, financing, reorganization or sale of assets, your information may be transferred as part of that transaction, subject to this policy.</li>
+            <li><strong>With your consent or at your direction</strong>, for example when you ask us to send order details to your mechanic or business account.</li>
+          </ul>
+          <p>We may share aggregated or de-identified information that cannot reasonably identify you, for any lawful purpose.</p>
+        </section>
+
+        <section id="cookies">
+          <h2><span class="fpb-legal__num">04</span>Cookies, analytics and advertising</h2>
+          <p>We and our partners use cookies, pixels, local storage and similar technologies ("cookies").</p>
+          <div class="fpb-legal__table">
+            <table>
+              <thead><tr><th scope="col">Type</th><th scope="col">What it does</th><th scope="col">Can you turn it off?</th></tr></thead>
+              <tbody>
+                <tr><td>Strictly necessary</td><td>Keeps you signed in, remembers your cart and selected vehicle, secures checkout, prevents fraud</td><td>No. The store and checkout will not work without them</td></tr>
+                <tr><td>Analytics</td><td>Shows us how visitors use the site so we can improve it (for example, Google Analytics)</td><td>Yes</td></tr>
+                <tr><td>Advertising</td><td>Measures our ads and shows you Falcon ads on other sites (for example, Meta Pixel, Google Ads)</td><td>Yes</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p><strong>Your choices.</strong> You can manage optional cookies through the cookie settings link in our website footer, and you can block or delete cookies in your browser settings. You can also opt out of Google Analytics with Google's browser add-on. You can opt out of interest-based ads from participating companies through the Digital Advertising Alliance and the Network Advertising Initiative.</p>
+          <p><strong>Global Privacy Control (GPC).</strong> We treat a GPC signal from your browser as a valid request to opt out of the sale or sharing of your personal information and of targeted advertising for that browser. Where we know who you are, we also apply it to your account.</p>
+          <p><strong>Do Not Track.</strong> Some browsers send "Do Not Track" signals. There is no common standard for responding to them, so we do not respond to Do Not Track signals other than GPC as described above.</p>
+        </section>
+
+        <section id="messages">
+          <h2><span class="fpb-legal__num">05</span>Emails and text messages</h2>
+          <p><strong>Marketing emails.</strong> We send newsletters and offers only if you subscribe. Every marketing email identifies Falcon, includes our postal address, and has an unsubscribe link. We process unsubscribe requests within 10 business days. You will still receive transactional emails about your orders, returns, warranty claims and account, because they are needed to provide the Services.</p>
+          <p><strong>Text messages.</strong> If we offer text messages, we will send marketing texts only with your prior express written consent. Consent is not a condition of purchase. Message frequency varies, and message and data rates may apply. Reply STOP to opt out or HELP for help. We do not sell or share mobile numbers or text-message opt-in data with third parties for their own marketing.</p>
+        </section>
+
+        <section id="security">
+          <h2><span class="fpb-legal__num">06</span>Data security and retention</h2>
+          <p><strong>Security.</strong> We use reasonable administrative, technical and physical safeguards to protect your information. These include encrypted connections (HTTPS/TLS), PCI DSS-compliant payment processing through our payment provider, access controls that limit data to staff who need it, and regular software updates. No method of transmission or storage is 100% secure, so we cannot guarantee absolute security. Please keep your password private and tell us right away if you think your account has been compromised.</p>
+          <p><strong>Data breaches.</strong> If a security breach affects your personal information, we will notify you and the appropriate authorities as required by applicable law. For Florida residents, that includes the Florida Information Protection Act, which generally requires notice no later than 30 days after a breach is determined.</p>
+          <p><strong>Retention.</strong> We keep personal information only as long as needed for the purposes in this policy:</p>
+          <div class="fpb-legal__table">
+            <table>
+              <thead><tr><th scope="col">Information</th><th scope="col">How long we keep it</th></tr></thead>
+              <tbody>
+                <tr><td>Order, payment and transaction records</td><td>As long as needed for tax, accounting and warranty purposes, and at least until the period to dispute or charge back the payment has ended (generally up to 7 years for tax records)</td></tr>
+                <tr><td>Account and My Garage data</td><td>Until you ask us to delete your account, or after 24 months of inactivity</td></tr>
+                <tr><td>Customer-service messages</td><td>Up to 3 years after the last contact, or longer if related to an open claim or dispute</td></tr>
+                <tr><td>Marketing lists</td><td>Until you unsubscribe; we keep a suppression record so we do not email you again</td></tr>
+                <tr><td>Device and usage data</td><td>Up to 26 months</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>We may keep information longer where needed to resolve disputes, prevent fraud, enforce our agreements or comply with law.</p>
+        </section>
+
+        <section id="rights">
+          <h2><span class="fpb-legal__num">07</span>Your privacy rights</h2>
+          <p><strong>Rights for all U.S. customers.</strong> Wherever you live in the United States, you can ask us to:</p>
+          <ul>
+            <li><strong>Access</strong> the personal information we hold about you, and receive a portable copy.</li>
+            <li><strong>Correct</strong> inaccurate information. You can also update your account and addresses in My Account.</li>
+            <li><strong>Delete</strong> your personal information, subject to legal exceptions. For example, we must keep order records for tax purposes and to respond to an open dispute or chargeback.</li>
+            <li><strong>Opt out</strong> of the sale or sharing of your personal information, of targeted advertising, and of profiling that produces legal or similarly significant effects.</li>
+            <li><strong>Unsubscribe</strong> from marketing emails and texts at any time.</li>
+          </ul>
+          <p><strong>State privacy laws.</strong> Residents of states with consumer privacy laws have these rights by law. These states include California, Colorado, Connecticut, Delaware, Indiana, Iowa, Kentucky, Maryland, Minnesota, Montana, Nebraska, New Hampshire, New Jersey, Oregon, Rhode Island, Tennessee, Texas, Utah and Virginia, and others as new laws take effect. We extend these rights to all U.S. customers so that no state is left out.</p>
+          <div class="fpb-legal__note"><strong>How to submit a request.</strong> Email <a href="mailto:info@falconbrakes.com?subject=Privacy%20Request">info@falconbrakes.com</a> with the subject "Privacy Request". To protect you, we will verify your identity by matching information you give us, such as your email address and a recent order number, with our records. An authorized agent may submit a request for you with your signed permission. We may ask you to confirm your identity directly.</div>
+          <p><strong>Response time.</strong> We respond within 45 days. If we need more time (up to another 45 days), we will tell you why.</p>
+          <p><strong>Appeals.</strong> If we deny your request, you may appeal by replying to our decision or emailing <a href="mailto:info@falconbrakes.com?subject=Privacy%20Appeal">info@falconbrakes.com</a> with the subject "Privacy Appeal". We will respond within the time your state's law requires, generally 45 to 60 days. If you are not satisfied, you may contact your state Attorney General.</p>
+          <p><strong>No discrimination.</strong> We will not deny you goods, charge you different prices or give you a lower level of service because you exercised your privacy rights.</p>
+          <p><strong>California residents.</strong> In the past 12 months we collected the categories listed in Section 1, from the sources listed there, for the purposes in Section 2. We disclosed identifiers, transaction records, device and usage data, and approximate location to service providers and payment networks for business purposes. If we use advertising partners, we may have "shared" device and usage data and identifiers for cross-context behavioral advertising. We do not sell personal information, and we do not knowingly sell or share the personal information of consumers under 16. We do not use or disclose sensitive personal information for purposes that require an opt-out right. Under California's "Shine the Light" law, you may ask once a year about disclosures of your personal information to third parties for their direct marketing. We do not make such disclosures. <strong>To opt out, use the "Your Privacy Choices" link in our footer</strong> or turn on Global Privacy Control.</p>
+          <p><strong>Nevada residents.</strong> We do not sell covered information as defined by Nevada law. You may still send an opt-out request to <a href="mailto:info@falconbrakes.com">info@falconbrakes.com</a>, and we will honor it.</p>
+          <p><strong>Florida residents.</strong> We comply with the Florida Information Protection Act and with Florida's rules on sensitive data. We do not sell sensitive personal data. You may use any of the rights in this section by contacting us as described above.</p>
+        </section>
+
+        <section id="children">
+          <h2><span class="fpb-legal__num">08</span>Children</h2>
+          <p>The Services are intended for adults and are not directed to children under 13. We do not knowingly collect personal information from children under 13, consistent with the Children's Online Privacy Protection Act (COPPA). We do not knowingly sell or share the personal information of anyone under 16. If you believe a child has given us personal information, contact us and we will delete it.</p>
+        </section>
+
+        <section id="changes">
+          <h2><span class="fpb-legal__num">09</span>Changes to this policy</h2>
+          <p>We review this policy at least once a year and may update it from time to time. The "Last updated" date at the top shows when it last changed. If we make material changes, we will post a notice on the website or email you before the changes take effect. Changes apply to information collected after they take effect, unless you consent otherwise.</p>
+        </section>
+
+        <section id="accessibility">
+          <h2><span class="fpb-legal__num">10</span>Accessibility</h2>
+          <p>This policy is available in an accessible format. If you need it in another format, email <a href="mailto:info@falconbrakes.com">info@falconbrakes.com</a>.</p>
+        </section>
+
+        <section id="contact">
+          <h2><span class="fpb-legal__num">11</span>Contact us</h2>
+          <p>Questions, requests or complaints about this policy or our privacy practices:</p>
+          <div class="fpb-legal__contact">
+            <div>
+              <strong>Falcon Performance Brakes</strong>
+              1170 101st Street, Bay Harbor Islands, FL 33154, United States<br>
+              info@falconbrakes.com
+            </div>
+            <a class="fpb-legal__btn" href="mailto:info@falconbrakes.com?subject=Privacy%20Request">Email our privacy team</a>
+          </div>
+        </section>
+      </article>
+    </div>
+  </div>
 </div>

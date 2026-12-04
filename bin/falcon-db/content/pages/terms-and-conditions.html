@@ -1,70 +1,310 @@
 <!--
 title: Terms and Conditions
-meta_title: Terms and Conditions | Falcon Performance Brakes
+layout: cms-full-width
+meta_title: Terms & Conditions | Falcon Performance Brakes
 meta_description: The terms that apply when you visit or shop at FalconBrakes.com: orders, pricing, shipping, returns, warranty and your account.
-source: falconbrakes.com/terms-and-conditions (2026-12-02), adapted for the US store - DRAFT for the client's review: Canadian law, Quebec courts and ICC Canada arbitration -> State of Florida (the store's address); prices in CAD -> USD; "our brand, DBC" -> Falcon; "MAX AUTO PARTS" trademark removed; free shipping to US & Canada -> the shipping page; privacy points moved to the Privacy Policy; "FALCONBRAKES.COM.COM" typo fixed.
+source: the client's Terms & Conditions page (Drive folder, Falcon-Terms-Developer-Package.zip, 2026-12-04): own H1, scoped .fpb-legal styles, side-menu script; Inter comes from the theme
 -->
-<div class="falcon-page">
-<p>Welcome to FalconBrakes.com. Falcon Performance Brakes ("FalconBrakes.com", "we", "us") provides this site and its services to you subject to the following conditions. If you visit or shop at FalconBrakes.com, you accept these conditions. Please read them carefully.</p>
+<style>
+/* Falcon Performance Brakes — Terms & Conditions page (shares the legal-page style with the Privacy Policy)
+   All rules are scoped to .fpb-legal so they cannot affect the rest of the theme. */
+.fpb-legal{--fpb-red:#D9362E;--fpb-red-dark:#B82A23;--fpb-ink:#111111;--fpb-text:#2B2B2B;--fpb-muted:#5F5F5F;--fpb-line:#E7E7E7;--fpb-soft:#F6F6F6;--fpb-black:#0A0A0A;
+  font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--fpb-text);font-size:16px;line-height:1.7;-webkit-font-smoothing:antialiased}
+.fpb-legal *,.fpb-legal *::before,.fpb-legal *::after{box-sizing:border-box}
+.fpb-legal a{color:var(--fpb-red);text-decoration:underline;text-underline-offset:3px}
+.fpb-legal a:hover{color:var(--fpb-red-dark)}
+.fpb-legal strong{color:var(--fpb-ink);font-weight:700}
+.fpb-legal__wrap{max-width:1200px;margin:0 auto;padding:0 24px}
 
-<h2>Orders</h2>
-<p>To place an order you provide your name, shipping and billing address, email and phone number, and pay with one of the payment methods offered at checkout. Card details are processed by our payment provider and are never stored on our site. All information is used to process, ship and support your order.</p>
-<p>We may cancel an order with a pricing or availability problem; you will be notified and refunded in full.</p>
+/* Hero */
+.fpb-legal__hero{position:relative;overflow:hidden;background:var(--fpb-black);color:#fff;padding:72px 0 64px}
+.fpb-legal__hero::after{content:"";position:absolute;right:-10%;top:-40%;width:60%;height:180%;background:radial-gradient(closest-side,rgba(217,54,46,.32),rgba(217,54,46,0));pointer-events:none}
+.fpb-legal__pill{display:inline-flex;align-items:center;gap:8px;background:var(--fpb-red);color:#fff;font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;padding:7px 16px;border-radius:999px}
+.fpb-legal__hero h1{position:relative;z-index:1;margin:20px 0 14px;font-size:clamp(40px,6vw,68px);line-height:1.02;font-weight:800;letter-spacing:-.03em;color:#fff}
+.fpb-legal__lead{position:relative;z-index:1;max-width:680px;margin:0;color:#CFCFCF;font-size:18px;line-height:1.6}
+.fpb-legal__meta{position:relative;z-index:1;display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+.fpb-legal__chip{border:1px solid #333;background:#161616;color:#E9E9E9;border-radius:8px;padding:8px 14px;font-size:14px}
+.fpb-legal__chip b{color:#fff;font-weight:700}
 
-<h2>Fitment</h2>
-<p>We guarantee exact fitment based on the vehicle you select when you order. It is your responsibility to select the correct year, make, model and engine. If a part does not fit the selected vehicle, we will replace it free of charge. See our <a href="{{store direct_url="return-exchange-warranty-policy"}}">Returns &amp; Warranty policy</a>.</p>
+/* Highlights */
+.fpb-legal__highlights{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:-32px auto 0;position:relative;z-index:2}
+.fpb-legal__card{background:#fff;border:1px solid var(--fpb-line);border-radius:14px;padding:22px;box-shadow:0 12px 30px rgba(0,0,0,.08)}
+.fpb-legal__icon{width:44px;height:44px;border-radius:10px;background:#FCEDEC;color:var(--fpb-red);display:flex;align-items:center;justify-content:center;margin-bottom:14px}
+.fpb-legal__card h3{margin:0 0 6px;font-size:17px;line-height:1.3;font-weight:800;color:var(--fpb-ink)}
+.fpb-legal__card p{margin:0;font-size:14.5px;line-height:1.55;color:var(--fpb-muted)}
 
-<h2>Replacement parts</h2>
-<p>If one or more components of your order (pad, rotor, sensor, etc.) are not available in the Falcon line, we reserve the right to provide a product we judge equivalent or superior in value and quality.</p>
+/* Layout */
+.fpb-legal__layout{display:grid;grid-template-columns:260px minmax(0,1fr);gap:56px;padding:56px 0 80px}
+.fpb-legal__toc{position:sticky;top:24px;align-self:start;border:1px solid var(--fpb-line);border-radius:14px;padding:20px}
+.fpb-legal__toc p{margin:0 0 10px;font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--fpb-ink)}
+.fpb-legal__toc ol{list-style:none;margin:0;padding:0}
+.fpb-legal__toc li a{display:block;padding:7px 10px;border-radius:8px;color:var(--fpb-text);text-decoration:none;font-size:14px;line-height:1.35}
+.fpb-legal__toc li a:hover{background:var(--fpb-soft);color:var(--fpb-red)}
+.fpb-legal__body{max-width:780px}
+.fpb-legal__body > p:first-child{margin-top:0}
+.fpb-legal__body section{scroll-margin-top:24px;padding-top:40px;margin-top:40px;border-top:1px solid var(--fpb-line)}
+.fpb-legal__body h2{display:flex;align-items:baseline;gap:12px;margin:0 0 16px;font-size:28px;line-height:1.2;font-weight:800;letter-spacing:-.02em;color:var(--fpb-ink)}
+.fpb-legal__num{flex:none;font-size:14px;font-weight:800;color:var(--fpb-red);letter-spacing:.04em}
+.fpb-legal__body p{margin:0 0 16px}
+.fpb-legal__body ul{margin:0 0 16px;padding-left:0;list-style:none}
+.fpb-legal__body ul li{position:relative;padding-left:22px;margin-bottom:10px}
+.fpb-legal__body ul li::before{content:"";position:absolute;left:2px;top:.72em;width:8px;height:8px;border-radius:2px;background:var(--fpb-red);transform:rotate(45deg)}
+.fpb-legal__note{background:var(--fpb-soft);border-radius:12px;padding:18px 20px;margin:0 0 16px}
+.fpb-legal__note--dark{background:var(--fpb-black);color:#E9E9E9}
+.fpb-legal__note--dark strong{color:#fff}
 
-<h2>Pricing</h2>
-<p>All prices are in US dollars. Prices may change at any time without notice; the price that applies is the one shown when you place your order.</p>
-<p>Except where noted otherwise, the MSRP, List Price or Retail Price shown for a product is a comparative price estimate: the full retail price suggested by the manufacturer or supplier, or estimated in line with standard industry practice. For items offered as a set, it may be the sum of the suggested prices of each item.</p>
-<p>Despite our best efforts, a small number of items in our catalog may be mispriced. If we discover a mispricing:</p>
-<ul>
-<li>If an item's correct price is lower than our stated price, we will charge the lower amount and ship you the item.</li>
-<li>If an item's correct price is higher than our stated price, we will, at our discretion, either contact you for instructions before shipping or cancel your order and notify you.</li>
-</ul>
+/* Tables */
+.fpb-legal__table{overflow-x:auto;margin:8px 0 20px;border:1px solid var(--fpb-line);border-radius:12px}
+.fpb-legal table{width:100%;border-collapse:collapse;font-size:14.5px;line-height:1.5}
+.fpb-legal th{background:var(--fpb-black);color:#fff;text-align:left;font-weight:700;padding:12px 16px;font-size:13px;letter-spacing:.02em}
+.fpb-legal td{padding:12px 16px;border-top:1px solid var(--fpb-line);vertical-align:top}
+.fpb-legal tr:nth-child(even) td{background:#FAFAFA}
+.fpb-legal td:first-child{font-weight:700;color:var(--fpb-ink);min-width:170px}
 
-<h2>Shipping, returns and warranty</h2>
-<p>Shipping rates and delivery times are listed on our <a href="{{store direct_url="shipping-information"}}">Shipping Information</a> page. Returns, exchanges and the warranty on our rotors (1, 2 or 3 years against warping and cracking, depending on the rotor type) are described in our <a href="{{store direct_url="return-exchange-warranty-policy"}}">Returns &amp; Warranty policy</a>.</p>
+/* Contact card */
+.fpb-legal__contact{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:20px;background:var(--fpb-black);color:#E9E9E9;border-radius:16px;padding:28px}
+.fpb-legal__contact strong{display:block;color:#fff;font-size:18px;margin-bottom:4px}
+.fpb-legal__btn{display:inline-flex;align-items:center;min-height:48px;padding:0 24px;border-radius:8px;background:var(--fpb-red);color:#fff !important;text-decoration:none !important;font-weight:800;font-size:15px}
+.fpb-legal__btn:hover{background:var(--fpb-red-dark)}
 
-<h2>Privacy</h2>
-<p>Please review our <a href="{{store direct_url="privacy-policy"}}">Privacy Policy</a>, which also governs your visit to FalconBrakes.com, to understand our practices.</p>
+/* Responsive */
+@media (max-width:960px){
+  .fpb-legal__layout{grid-template-columns:minmax(0,1fr);gap:32px;padding-top:40px}
+  .fpb-legal__toc{position:static}
+  .fpb-legal__highlights{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:600px){
+  .fpb-legal__hero{padding:52px 0 60px}
+  .fpb-legal__lead{font-size:16px}
+  .fpb-legal__body h2{font-size:23px}
+}
+@media print{
+  .fpb-legal__toc,.fpb-legal__highlights{display:none}
+  .fpb-legal__hero{background:#fff;color:#000;padding:0}
+  .fpb-legal__hero h1,.fpb-legal__lead,.fpb-legal__chip{color:#000}
+}
 
-<h2>Electronic communications</h2>
-<p>When you visit FalconBrakes.com or send emails to us, you are communicating with us electronically. You consent to receive communications from us electronically. We will communicate with you by email or by posting notices on this site. You agree that all agreements, notices, disclosures and other communications that we provide to you electronically satisfy any legal requirement that such communications be in writing.</p>
+/* Terms additions */
+a.fpb-legal__card{display:block;color:inherit!important;text-decoration:none!important;transition:transform .18s,box-shadow .18s}
+a.fpb-legal__card:hover{transform:translateY(-4px);box-shadow:0 18px 36px rgba(0,0,0,.12)}
+.fpb-legal__note p:last-child{margin-bottom:0}
+.fpb-legal__note--dark{margin-top:8px}
+.fpb-legal__note--warn{background:#FCEDEC;border-left:4px solid var(--fpb-red);border-radius:0 12px 12px 0}
+.fpb-legal__note--warn strong{color:var(--fpb-red-dark)}
+.fpb-legal__caps{font-size:13.5px;line-height:1.6;letter-spacing:.01em}
+.fpb-legal__toc{max-height:calc(100vh - 48px);overflow:auto}
+.fpb-legal__toc li a{padding:6px 10px;font-size:13.5px}
+.fpb-legal__toc li a.is-active{background:#FCEDEC;color:var(--fpb-red);font-weight:700}
+@media (prefers-reduced-motion:reduce){.fpb-legal *{transition:none!important}}
 
-<h2>Copyright</h2>
-<p>All content included on this site, such as text, graphics, logos, button icons, images, data compilations and software, is the property of FalconBrakes.com or its content suppliers and protected by United States and international copyright laws.</p>
-
-<h2>Trademarks</h2>
-<p>FALCONBRAKES.COM, FALCON PERFORMANCE BRAKES and other marks indicated on our site are trademarks of FalconBrakes.com. Our trademarks and trade dress may not be used in connection with any product or service that is not ours, in any manner likely to cause confusion among customers, or in any manner that disparages or discredits FalconBrakes.com. All other trademarks on this site are the property of their respective owners.</p>
-
-<h2>License and site access</h2>
-<p>FalconBrakes.com grants you a limited license to access and make personal use of this site, and not to download (other than page caching) or modify it, or any portion of it, except with our express written consent. This license does not include any resale or commercial use of this site or its contents, any collection and use of product listings, descriptions or prices, any derivative use of this site, or any use of data mining, robots or similar data gathering and extraction tools.</p>
-
-<h2>Your account</h2>
-<p>If you create an account, you are responsible for maintaining the confidentiality of your password and for restricting access to your computer, and you agree to accept responsibility for all activities that occur under your account. We reserve the right to refuse service, terminate accounts, remove or edit content, or cancel orders at our sole discretion.</p>
-
-<h2>Reviews, comments and other content</h2>
-<p>Visitors may post reviews, comments and other content as long as it is not illegal, obscene, threatening, defamatory, invasive of privacy, infringing of intellectual property rights or otherwise injurious to third parties, and does not consist of or contain viruses, political campaigning, commercial solicitation, chain letters, mass mailings or any form of spam. If you post content, you grant FalconBrakes.com a non-exclusive, royalty-free right to use, reproduce, modify, publish and display such content throughout the world in any media. We may, but are not obligated to, remove or edit any content.</p>
-
-<h2>Product descriptions</h2>
-<p>We attempt to be as accurate as possible. However, we do not warrant that product descriptions or other content of this site are accurate, complete, reliable, current or error-free. If a product offered by FalconBrakes.com is not as described, your sole remedy is to return it unused under our return policy.</p>
-
-<h2>Disclaimer of warranties and limitation of liability</h2>
-<p>THIS SITE IS PROVIDED BY FALCONBRAKES.COM ON AN "AS IS" AND "AS AVAILABLE" BASIS. FALCONBRAKES.COM MAKES NO REPRESENTATIONS OR WARRANTIES OF ANY KIND, EXPRESS OR IMPLIED, AS TO THE OPERATION OF THIS SITE OR THE INFORMATION, CONTENT, MATERIALS OR PRODUCTS INCLUDED ON THIS SITE, OTHER THAN THE PRODUCT WARRANTY DESCRIBED IN OUR RETURNS &amp; WARRANTY POLICY. YOU EXPRESSLY AGREE THAT YOUR USE OF THIS SITE IS AT YOUR SOLE RISK. TO THE FULL EXTENT PERMISSIBLE BY APPLICABLE LAW, FALCONBRAKES.COM DISCLAIMS ALL OTHER WARRANTIES, EXPRESS OR IMPLIED, INCLUDING IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE. FALCONBRAKES.COM WILL NOT BE LIABLE FOR ANY DAMAGES OF ANY KIND ARISING FROM THE USE OF THIS SITE, INCLUDING DIRECT, INDIRECT, INCIDENTAL, PUNITIVE AND CONSEQUENTIAL DAMAGES. CERTAIN STATE LAWS DO NOT ALLOW LIMITATIONS ON IMPLIED WARRANTIES OR THE EXCLUSION OR LIMITATION OF CERTAIN DAMAGES. IF THESE LAWS APPLY TO YOU, SOME OR ALL OF THE ABOVE DISCLAIMERS, EXCLUSIONS OR LIMITATIONS MAY NOT APPLY TO YOU, AND YOU MIGHT HAVE ADDITIONAL RIGHTS.</p>
-
-<h2>Applicable law</h2>
-<p>By visiting FalconBrakes.com, you agree that the laws of the State of Florida and applicable federal law of the United States, without regard to principles of conflict of laws, will govern these Conditions of Use and any dispute that might arise between you and FalconBrakes.com.</p>
-
-<h2>Disputes</h2>
-<p>Any dispute relating in any way to your visit to FalconBrakes.com or to products you purchase through FalconBrakes.com will be resolved in the state or federal courts located in Miami-Dade County, Florida, and you consent to the jurisdiction of and venue in those courts. To the fullest extent permitted by applicable law, no claim may be brought as a class action.</p>
-
-<h2>Site policies, modification and severability</h2>
-<p>Please review our other policies posted on this site; they also govern your visit to FalconBrakes.com. We reserve the right to make changes to our site, policies and these Conditions of Use at any time. If any of these conditions is deemed invalid, void or unenforceable, that condition will be deemed severable and will not affect the validity and enforceability of any remaining condition.</p>
-
-<h2>Contact</h2>
-<p>Falcon Performance Brakes, 1170 101st Street, Bay Harbor Islands, FL 33154, United States. Email: <a href="mailto:{{config path="trans_email/ident_support/email"}}">{{config path="trans_email/ident_support/email"}}</a>.</p>
+</style>
+<div class="fpb-legal">
+  <header class="fpb-legal__hero">
+    <div class="fpb-legal__wrap">
+      <span class="fpb-legal__pill">&#9650; Legal</span>
+      <h1>Terms &amp; Conditions</h1>
+      <p class="fpb-legal__lead">The rules for shopping at FalconBrakes.com: orders, fitment, shipping, returns, warranty and how we resolve problems together.</p>
+      <div class="fpb-legal__meta">
+        <span class="fpb-legal__chip">Effective <b>January 1, 2026</b></span>
+        <span class="fpb-legal__chip">Last updated <b>December 4, 2026</b></span>
+      </div>
+    </div>
+  </header>
+  <div class="fpb-legal__wrap">
+    <div class="fpb-legal__highlights">
+<a class="fpb-legal__card" href="#fitment"><div class="fpb-legal__icon"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 16l1.5-5A2 2 0 0 1 8.4 9.5h7.2a2 2 0 0 1 1.9 1.5L19 16"/><rect x="3" y="16" width="18" height="4" rx="1.5"/></svg></div><h3>Exact-fit guarantee</h3><p>If a part doesn't fit the vehicle you selected, we replace it free.</p></a>
+<a class="fpb-legal__card" href="#returns"><div class="fpb-legal__icon"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14L4 9l5-5"/><path d="M4 9h11a5 5 0 0 1 0 10h-3"/></svg></div><h3>30-day returns</h3><p>Unused, uninstalled parts in original packaging.</p></a>
+<a class="fpb-legal__card" href="#chargebacks"><div class="fpb-legal__icon"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div><h3>Talk to us first</h3><p>Most issues are solved within 2 business days by email.</p></a>
+    </div>
+    <div class="fpb-legal__layout">
+      <nav class="fpb-legal__toc" aria-label="On this page">
+        <p>On this page</p>
+        <ol>
+<li><a href="#orders">1. Orders and acceptance</a></li>
+<li><a href="#prices">2. Prices, errors and promotions</a></li>
+<li><a href="#products">3. Product information, images and claims</a></li>
+<li><a href="#fitment">4. Fitment and your vehicle</a></li>
+<li><a href="#safety">5. Installation, safety and use</a></li>
+<li><a href="#shipping">6. Shipping and delivery times</a></li>
+<li><a href="#risk">7. Title, risk of loss, damage and theft</a></li>
+<li><a href="#returns">8. Returns and exchanges</a></li>
+<li><a href="#warranty">9. Limited warranty</a></li>
+<li><a href="#payment">10. Payment and taxes</a></li>
+<li><a href="#chargebacks">11. Chargebacks and payment disputes</a></li>
+<li><a href="#fraud">12. Fraud prevention</a></li>
+<li><a href="#liability">13. Disclaimer and limitation of liability</a></li>
+<li><a href="#indemnity">14. Indemnification</a></li>
+<li><a href="#arbitration">15. Dispute resolution, arbitration and class action waiver</a></li>
+<li><a href="#law">16. Governing law and venue</a></li>
+<li><a href="#site">17. Accounts, site use and content</a></li>
+<li><a href="#general">18. General terms</a></li>
+<li><a href="#contact">19. Contact us</a></li>
+        </ol>
+      </nav>
+      <article class="fpb-legal__body">
+<p>These Terms and Conditions ("Terms") are a binding agreement between you and Falcon Performance Brakes ("Falcon," "we," "us" or "our"), 1170 101st Street, Bay Harbor Islands, FL 33154, United States. They govern your use of FalconBrakes.com and any purchase you make from us (together, the "Services").</p>
+<p>By using the Services, creating an account or placing an order, you agree to these Terms, our <a href="{{store direct_url="privacy-policy"}}">Privacy Policy</a>, our <a href="{{store direct_url="shipping-information"}}">Shipping Information</a> and our <a href="{{store direct_url="return-exchange-warranty-policy"}}">Returns &amp; Warranty policy</a>, which are part of these Terms. If you do not agree, do not use the Services. You must be at least 18 years old to place an order.</p>
+<div class="fpb-legal__note fpb-legal__note--dark">
+<p><strong>IMPORTANT: Section 15 contains a binding arbitration agreement and a class action waiver.</strong> Unless you opt out within 30 days, you and Falcon agree to resolve disputes through individual arbitration or small claims court, not in a jury trial or class action. Please read it carefully.</p>
 </div>
+<section id="orders"><h2><span class="fpb-legal__num">01</span>Orders and acceptance</h2>
+<ul>
+<li>Your order is an offer to buy. Our order confirmation email confirms that we received your order; it is not an acceptance. A contract is formed only when we ship the products, and only for the products we ship.</li>
+<li>We may refuse, limit or cancel any order for any lawful reason, including product availability, errors in price or description, suspected fraud, orders for resale, or orders that exceed reasonable quantities. If we cancel after you have been charged, we refund the full amount to your original payment method.</li>
+<li>You agree that the information you give us is accurate and complete, including your name, billing and shipping addresses, phone number and vehicle. We are not responsible for delays, non-delivery or wrong parts caused by inaccurate information you provide.</li>
+<li>You can change or cancel an order free of charge until it ships. Once it ships, it is handled as a return under Section 8.</li>
+<li><strong>Substitutions.</strong> If a component of your order (pad, rotor, sensor or hardware) is not available in the Falcon line, we may supply a part of equal or better quality and value for the same application. We will tell you before shipping, and you may cancel that item for a full refund instead.</li>
+</ul>
+</section>
+<section id="prices"><h2><span class="fpb-legal__num">02</span>Prices, errors and promotions</h2>
+<ul>
+<li>All prices are in U.S. dollars. Prices may change at any time; the price that applies is the one shown when you place your order, unless it is an obvious error.</li>
+<li><strong>Pricing and typographical errors.</strong> Despite our efforts, a product may be listed at an incorrect price or with incorrect information. If the correct price is lower, we charge the lower price. If it is higher, we will either contact you for instructions before shipping or cancel the order and refund you in full. We are not required to honor obvious errors, including after an order confirmation has been sent.</li>
+<li><strong>Reference prices.</strong> An "MSRP," "List Price," "Retail Price" or crossed-out price is the price suggested by the manufacturer or supplier, the price we have recently offered the product at, or, for sets, the sum of the individual prices. It does not mean that the product has been sold at that price in every market.</li>
+<li><strong>Promotions and discount codes</strong> are valid only for the period and products stated, one code per order unless stated otherwise, have no cash value, cannot be applied to past orders, and may be changed or withdrawn at any time. We may cancel orders that use codes obtained or used in violation of their terms.</li>
+<li><strong>Free shipping, price match and other offers</strong> are subject to the conditions published with the offer. Where an offer has conditions, the conditions shown on the offer or its linked page control.</li>
+</ul>
+</section>
+<section id="products"><h2><span class="fpb-legal__num">03</span>Product information, images and claims</h2>
+<ul>
+<li>We try to describe products accurately. Product images are for illustration: color, finish, coating, drilling and slot patterns, and packaging may differ slightly from the image, and kit images may show one side of a pair.</li>
+<li>Specifications, fitment data and descriptions come from our own data and from manufacturers and industry catalogs, and may contain errors. If a product you receive is materially different from its description, your remedy is to contact us within 30 days of delivery. We will, at your choice, send the correct product or refund the full purchase price, including the original and return shipping costs.</li>
+<li>Descriptions of performance (for example, stopping power, dust, noise, heat or rotor life) describe typical results under normal conditions with correct installation and bed-in. Results vary with vehicle, driving style, climate and installation.</li>
+<li>If you believe any statement on our site is inaccurate, please tell us at info@falconbrakes.com. We review every report and correct errors promptly.</li>
+</ul>
+</section>
+<section id="fitment"><h2><span class="fpb-legal__num">04</span>Fitment and your vehicle</h2>
+<ul>
+<li><strong>Exact-fit guarantee.</strong> We guarantee fitment for the vehicle you select when you order. That vehicle is shown with each item in your cart, order confirmation and invoice. If a part does not fit that vehicle, we will replace it free of charge, including shipping both ways.</li>
+<li><strong>Your responsibility.</strong> You are responsible for selecting the correct year, make, model, trim and engine, and for checking that the parts match your vehicle before installation (for example, rotor diameter, bolt pattern and caliper type). If you are unsure, send us your VIN before ordering and we will confirm the parts.</li>
+<li>Parts ordered for a different vehicle than the one selected, or that do not fit because of aftermarket or modified components (such as non-factory wheels, calipers, suspension or brake upgrades), are not covered by the exact-fit guarantee and are handled as a regular return under Section 8.</li>
+</ul>
+</section>
+<section id="safety"><h2><span class="fpb-legal__num">05</span>Installation, safety and use</h2>
+<div class="fpb-legal__note fpb-legal__note--warn">
+<p><strong>Brakes are safety-critical parts.</strong> Incorrect installation or use can cause brake failure, property damage, serious injury or death.</p>
+</div>
+<ul>
+<li>We strongly recommend installation by a qualified, licensed mechanic. If you install parts yourself, you do so at your own risk and must follow the vehicle manufacturer's service procedures and torque specifications.</li>
+<li>Always inspect the whole braking system (calipers, hoses, lines, fluid, hardware and wheel bearings) and replace pads and rotors in axle sets.</li>
+<li>Follow our <a href="{{store direct_url="bedin-process"}}">break-in procedure</a> after installation. Test the brakes at low speed in a safe place before normal driving.</li>
+<li>Do not install a part that looks damaged, and do not reuse worn hardware.</li>
+<li>Products are designed for on-road use on the listed vehicles. Use on a race track, in competition, for off-road racing, or on a vehicle modified beyond its factory specifications is at your own risk and is not covered by the warranty, unless the product page states that the product is rated for that use.</li>
+<li>Brake dust and some brake components may contain substances that are harmful if inhaled or swallowed. Work in a ventilated area, do not blow brake dust with compressed air, and wash your hands after handling.</li>
+<li>You may not resell our products under our name or represent yourself as an authorized Falcon dealer without a written wholesale agreement with us.</li>
+</ul>
+</section>
+<section id="shipping"><h2><span class="fpb-legal__num">06</span>Shipping and delivery times</h2>
+<ul>
+<li>We ship to addresses in the United States only. Rates and delivery times are listed on our <a href="{{store direct_url="shipping-information"}}">Shipping Information</a> page.</li>
+<li><strong>Delivery times are estimates, not guarantees.</strong> They start when the order ships, count business days only, and depend on stock, order verification and the carrier. We are not liable for delays caused by carriers, weather, natural disasters, strikes, supply shortages, government action, address problems or other events outside our control.</li>
+<li>If we cannot ship your order within the time stated at checkout, we will notify you with a revised date. You may then cancel the order for a full refund, or keep it. If we cannot ship within 30 days of your order, we will cancel it and refund you unless you agree to the new date, as required by the FTC Mail, Internet or Telephone Order Merchandise Rule.</li>
+<li><strong>Paid expedited or overnight shipping.</strong> If an expedited or overnight order arrives later than its guaranteed delivery date because of our delay, we refund the upgrade cost on request. We do not refund it for carrier delays outside our control.</li>
+<li><strong>Wrong or incomplete address.</strong> If a package is returned to us or lost because of an incorrect, incomplete or undeliverable address you provided, or because the delivery was refused, you pay the cost to ship it again. If you would rather cancel, we refund the order minus the original and return shipping costs.</li>
+<li>Some orders may require a signature on delivery or ID verification as part of our fraud prevention.</li>
+</ul>
+</section>
+<section id="risk"><h2><span class="fpb-legal__num">07</span>Title, risk of loss, damage and theft</h2>
+<ul>
+<li>Title to the products and risk of loss pass to you when we deliver them to the carrier. We insure all shipments, so you are still protected as described below.</li>
+<li><strong>Damaged in transit.</strong> Take photos of the box and the parts and contact us within 48 hours of delivery. We will arrange a free replacement. Do not install a part that arrived damaged.</li>
+<li><strong>Lost in transit.</strong> If tracking shows no movement for 7 business days, or the package is marked lost, contact us and we will file a claim with the carrier and send a replacement or a refund once the claim is opened.</li>
+<li><strong>Marked delivered but not received.</strong> Contact us within 7 days of the delivery date. Check with neighbors and building staff, and look around the property. We will open an investigation with the carrier and help you through it. Once a carrier confirms delivery to the address you provided, we are not responsible for theft after delivery, but we will share any carrier evidence and help with your claim.</li>
+</ul>
+</section>
+<section id="returns"><h2><span class="fpb-legal__num">08</span>Returns and exchanges</h2>
+<p>Our full policy is on the <a href="{{store direct_url="return-exchange-warranty-policy"}}">Returns &amp; Warranty</a> page. In short:</p>
+<ul>
+<li>Unused, uninstalled parts in their original, undamaged packaging can be returned within 30 days of delivery for a full refund of the item price. Email us first for a return authorization and instructions. Returns sent without one may be refused.</li>
+<li>Parts that have been installed, mounted, test-fitted on a vehicle, bedded in, modified or damaged after delivery, and custom or special-order parts, cannot be returned.</li>
+<li>Return shipping is paid by you, except for defective, damaged or wrong items, which we cover. We recommend a tracked, insured service, since we are not responsible for returns lost on the way back to us.</li>
+<li>We inspect every return. Refunds go back to the original payment method within 10 business days after we receive and approve the return. Original shipping charges are not refunded unless the return is due to our error. If a returned item shows use or damage, we may refuse the return or refund a reduced amount that reflects its condition, and we will tell you why.</li>
+</ul>
+</section>
+<section id="warranty"><h2><span class="fpb-legal__num">09</span>Limited warranty</h2>
+<ul>
+<li><strong>What is covered.</strong> Falcon rotors are warranted against warping and cracking caused by manufacturing defects, under normal on-road driving, for 1, 2 or 3 years from delivery depending on the rotor type. The period is shown on each product page.</li>
+<li><strong>What is not covered.</strong> Normal wear of pads and rotors; noise, dust or vibration caused by installation, worn components or skipped bed-in; damage from incorrect installation, accidents, misuse, neglect, corrosion from road salt, or racing and track use beyond the part's rating; parts installed on a vehicle other than the one they were sold for; and labor, towing, rental cars or other costs of removing or installing parts.</li>
+<li><strong>How to claim.</strong> Email your order number, photos of the part and the vehicle, and a short description of the issue. We may ask you to return the part for inspection. If the claim is approved, we will repair, replace or, if replacement is not possible, refund the part. This is your remedy under this warranty.</li>
+<li><strong>Implied warranties.</strong> Any implied warranties, including the implied warranties of merchantability and fitness for a particular purpose, are limited in duration to the period of the written warranty above, or one year for products without a written warranty. Some states do not allow limits on how long an implied warranty lasts, so this limit may not apply to you. This warranty gives you specific legal rights, and you may also have other rights that vary from state to state.</li>
+<li>Nothing in these Terms limits any warranty or remedy that cannot be limited under applicable law, including the federal Magnuson-Moss Warranty Act.</li>
+</ul>
+</section>
+<section id="payment"><h2><span class="fpb-legal__num">10</span>Payment and taxes</h2>
+<ul>
+<li>We accept the payment methods shown at checkout. Card payments are processed by our payment provider; we do not store full card numbers.</li>
+<li>You confirm that you are authorized to use the payment method you provide, and that the billing information is yours and accurate.</li>
+<li>Your card is charged when you place your order. Applicable sales tax is shown at checkout and charged as required by the law of the delivery state.</li>
+</ul>
+</section>
+<section id="chargebacks"><h2><span class="fpb-legal__num">11</span>Chargebacks and payment disputes</h2>
+<div class="fpb-legal__note fpb-legal__note--dark">
+<p><strong>Contact us first.</strong> If you have a problem with an order, a charge you don't recognize, a late delivery or a part that doesn't fit, please email info@falconbrakes.com before disputing the charge with your bank or card issuer. We answer within 2 business days and can usually resolve the issue faster than a dispute, often with a replacement or refund the same day.</p>
+</div>
+<ul>
+<li><strong>Our evidence.</strong> If a payment is disputed, we will respond to your bank or card issuer and provide the records of your order. These include: your acceptance of these Terms at checkout, order and vehicle details, IP address and device data, billing and shipping addresses, order and shipping confirmations, carrier tracking and proof of delivery, signatures, and our communications with you.</li>
+<li><strong>Disputes we contest.</strong> We will contest disputes when the order was authorized and delivered as described, when the products were used or installed, or when you have not first followed our return or warranty process for a matter it covers.</li>
+<li><strong>Abuse of disputes.</strong> If a chargeback is filed for an order that was authorized and delivered, and the dispute is decided in our favor, or you keep the products while also receiving a refund through the dispute, we may suspend your account and refuse future orders. We may also seek recovery of the amount owed, through the dispute process or the procedure in Section 15. If you receive a refund from us and also from your card issuer for the same charge, you agree to repay the duplicate amount.</li>
+<li><strong>Your rights are protected.</strong> Nothing in this section limits your rights under the Fair Credit Billing Act, the Electronic Fund Transfer Act, your card issuer's rules or any other law to dispute charges that are unauthorized or for goods not delivered or not as described. We will never penalize you for filing a dispute in good faith.</li>
+</ul>
+</section>
+<section id="fraud"><h2><span class="fpb-legal__num">12</span>Fraud prevention</h2>
+<ul>
+<li>We screen orders for fraud. We may verify your identity, billing address or phone number, require a signature on delivery, ship only to the billing address, or cancel and refund any order we reasonably believe is fraudulent or unauthorized.</li>
+<li>We may report suspected fraud to card networks, payment providers, carriers and law enforcement, and share the order records needed to investigate it.</li>
+</ul>
+</section>
+<section id="liability"><h2><span class="fpb-legal__num">13</span>Disclaimer and limitation of liability</h2>
+<ul>
+<li class="fpb-legal__caps">EXCEPT FOR THE LIMITED WARRANTY IN SECTION 9, THE SITE AND ITS CONTENT ARE PROVIDED "AS IS" AND "AS AVAILABLE." WE DO NOT WARRANT THAT THE SITE WILL BE UNINTERRUPTED, ERROR-FREE OR FREE OF HARMFUL COMPONENTS.</li>
+<li class="fpb-legal__caps">TO THE FULLEST EXTENT ALLOWED BY LAW, FALCON AND ITS OWNERS, EMPLOYEES, SUPPLIERS AND AGENTS WILL NOT BE LIABLE FOR ANY INDIRECT, INCIDENTAL, SPECIAL, CONSEQUENTIAL OR PUNITIVE DAMAGES. THIS INCLUDES LOST PROFITS, LOSS OF USE OF A VEHICLE, TOWING, RENTAL CARS, LABOR OR INSTALLATION COSTS, AND DAMAGES CAUSED BY DELIVERY DELAYS, INCORRECT INSTALLATION, MISUSE, OR A VEHICLE OR INFORMATION SELECTED INCORRECTLY BY YOU.</li>
+<li class="fpb-legal__caps">TO THE FULLEST EXTENT ALLOWED BY LAW, OUR TOTAL LIABILITY FOR ANY CLAIM RELATED TO THE SERVICES OR A PRODUCT WILL NOT EXCEED THE AMOUNT YOU PAID US FOR THAT PRODUCT.</li>
+<li class="fpb-legal__caps">THESE LIMITS DO NOT APPLY TO LIABILITY FOR DEATH OR PERSONAL INJURY CAUSED BY OUR NEGLIGENCE, TO FRAUD, OR TO ANY OTHER LIABILITY THAT CANNOT BE LIMITED UNDER APPLICABLE LAW. SOME STATES DO NOT ALLOW THE EXCLUSION OR LIMITATION OF INCIDENTAL OR CONSEQUENTIAL DAMAGES, SO SOME OF THESE LIMITS MAY NOT APPLY TO YOU.</li>
+</ul>
+</section>
+<section id="indemnity"><h2><span class="fpb-legal__num">14</span>Indemnification</h2>
+<p>You agree to defend, indemnify and hold harmless Falcon and its owners, employees and agents from claims, losses, damages and costs, including reasonable attorneys' fees, brought by third parties and arising from: (a) your installation, modification or misuse of products, or use contrary to Section 5; (b) your resale of products; (c) content you post on the Services; or (d) your violation of these Terms or of law. This does not apply to the extent a claim is caused by a defect in our product or by our own negligence.</p>
+</section>
+<section id="arbitration"><h2><span class="fpb-legal__num">15</span>Dispute resolution, arbitration and class action waiver</h2>
+<p><strong>Talk to us first.</strong> Before starting any claim, you agree to send a written notice to info@falconbrakes.com describing the issue and the relief you want, and to give us 60 days to resolve it informally. We agree to do the same before starting a claim against you. Most issues are solved this way.</p>
+<p><strong>Binding individual arbitration.</strong> If we cannot resolve a dispute informally, you and Falcon agree that any dispute relating to the Services, your purchases or these Terms will be resolved by binding individual arbitration administered by the American Arbitration Association (AAA) under its Consumer Arbitration Rules, instead of in court. The Federal Arbitration Act governs this agreement. The arbitration may take place by video, by phone, on written submissions, or in the county where you live. For claims under $10,000, we will pay the AAA filing, administration and arbitrator fees, unless the arbitrator finds the claim frivolous. The arbitrator may award the same individual relief a court could award.</p>
+<p><strong>Exceptions.</strong> Either of us may bring an individual claim in small claims court instead, if it qualifies. Either of us may also go to court to stop infringement or misuse of intellectual property.</p>
+<p><strong>Class action and jury waiver.</strong> YOU AND FALCON AGREE THAT CLAIMS MAY BE BROUGHT ONLY IN AN INDIVIDUAL CAPACITY, AND NOT AS A PLAINTIFF OR CLASS MEMBER IN ANY CLASS, COLLECTIVE OR REPRESENTATIVE PROCEEDING. YOU AND FALCON WAIVE ANY RIGHT TO A JURY TRIAL. If this class action waiver is found unenforceable for a claim, that claim will be decided in court, not in arbitration.</p>
+<p><strong>30-day opt-out.</strong> You may opt out of this arbitration agreement by emailing info@falconbrakes.com with the subject "Arbitration Opt-Out" within 30 days after you first accept these Terms. Include your name, address and email. Opting out does not affect any other part of these Terms.</p>
+<p><strong>Time limit.</strong> To the extent allowed by law, any claim must be brought within one year after it arises, or it is permanently barred.</p>
+</section>
+<section id="law"><h2><span class="fpb-legal__num">16</span>Governing law and venue</h2>
+<p>These Terms are governed by the laws of the State of Florida and applicable U.S. federal law, without regard to conflict-of-law rules. Any dispute that is not arbitrated will be brought only in the state or federal courts located in Miami-Dade County, Florida, and you and Falcon consent to their jurisdiction. This does not take away any protection given to you by the consumer laws of the state where you live.</p>
+</section>
+<section id="site"><h2><span class="fpb-legal__num">17</span>Accounts, site use and content</h2>
+<ul>
+<li><strong>Your account.</strong> Keep your password confidential. You are responsible for activity under your account. Tell us right away if you suspect unauthorized use. We may suspend or close accounts that violate these Terms.</li>
+<li><strong>License.</strong> We grant you a limited, revocable license to use the site for personal, non-commercial shopping. You may not scrape, copy or resell site content, product data or prices, use robots or data-mining tools, interfere with the site's security, or use the site for any unlawful purpose.</li>
+<li><strong>Intellectual property.</strong> All site content (text, photos, graphics, logos, fitment data and software) belongs to Falcon or its licensors and is protected by U.S. and international law. FALCON PERFORMANCE BRAKES, FALCONBRAKES.COM and our logos are our trademarks. Other trademarks belong to their owners and are used only to identify compatible vehicles and products; no affiliation with or endorsement by those owners is implied.</li>
+<li><strong>Reviews and content you post</strong> must be honest, based on your own experience with the product, and must not be unlawful, defamatory, obscene, infringing or spam. You grant us a non-exclusive, royalty-free, worldwide license to use, display and adapt it in connection with the Services. We do not edit reviews to change their meaning, and we do not remove reviews because they are negative. We may remove content that breaks these rules.</li>
+<li><strong>Third-party links</strong> are provided for convenience. We are not responsible for third-party sites.</li>
+</ul>
+</section>
+<section id="general"><h2><span class="fpb-legal__num">18</span>General terms</h2>
+<ul>
+<li><strong>Electronic communications.</strong> You agree to receive notices, agreements and disclosures electronically, and that they satisfy any requirement to be in writing.</li>
+<li><strong>Force majeure.</strong> We are not liable for delays or failures caused by events beyond our reasonable control, including natural disasters, severe weather, epidemics, war, government action, labor disputes, carrier or supplier failures, and internet or power outages.</li>
+<li><strong>Changes.</strong> We may update these Terms. The updated version applies to orders placed after it is posted, and the "Last updated" date shows the latest change. The Terms in effect when you placed an order apply to that order.</li>
+<li><strong>Severability and waiver.</strong> If any part of these Terms is found unenforceable, the rest remains in effect. Our failure to enforce a term is not a waiver of it.</li>
+<li><strong>Entire agreement and assignment.</strong> These Terms and the policies linked above are the entire agreement between you and Falcon about the Services. You may not assign them; we may assign them in connection with a merger, sale or reorganization.</li>
+<li><strong>Headings</strong> are for convenience only.</li>
+</ul>
+</section>
+<section id="contact"><h2><span class="fpb-legal__num">19</span>Contact us</h2>
+<div class="fpb-legal__contact"><div><strong>Falcon Performance Brakes</strong>1170 101st Street, Bay Harbor Islands, FL 33154, United States<br>info@falconbrakes.com</div><a class="fpb-legal__btn" href="mailto:info@falconbrakes.com">Email us</a></div></section>
+      </article>
+    </div>
+  </div>
+</div>
+<script>
+/* Highlights the current section in the "On this page" menu (optional, no dependencies) */
+(function(){var links=[].slice.call(document.querySelectorAll('.fpb-legal__toc a'));if(!links.length||!('IntersectionObserver' in window))return;
+var map={};links.forEach(function(a){map[a.getAttribute('href').slice(1)]=a;});
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){links.forEach(function(a){a.classList.remove('is-active');});var a=map[e.target.id];if(a)a.classList.add('is-active');}});},{rootMargin:'-20% 0px -70% 0px'});
+[].forEach.call(document.querySelectorAll('.fpb-legal__body section[id]'),function(s){io.observe(s);});})();
+</script>

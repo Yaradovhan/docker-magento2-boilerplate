@@ -1,36 +1,265 @@
 <!--
 title: Returns & Warranty
+layout: cms-full-width
 meta_title: Returns & Warranty | 30-Day Returns | Falcon Performance Brakes
-meta_description: Return unused Falcon brake parts within 30 days of delivery. Exact-fit guarantee and rotor warranty against warping and cracking.
-source: DRAFT for the client from Falcon's own texts: 30-day returns and damage terms (falconbrakes.com/shipping-info), fitment guarantee and 1-3 year rotor warranty (falconbrakes.com/terms-and-conditions). The live Returns and Warranty pages are empty.
+meta_description: 30-day returns on unused parts, an exact-fit guarantee, free replacement of parts damaged in transit and a 1- to 3-year warranty on Falcon rotors.
+source: the client's Returns & Warranty page (Drive folder, Falcon-Returns-Warranty-Developer-Package.zip, 2026-12-04): own H1, scoped .fpb-legal styles, side-menu script; Inter comes from the theme
 -->
-<div class="falcon-page">
-<p class="falcon-page__lead">Shop with confidence: 30-day returns on unused parts, an exact-fit guarantee and a warranty on every rotor.</p>
+<style>
+/* Falcon Performance Brakes — Returns, Exchanges & Warranty page (shares the legal-page style with the Privacy Policy)
+   All rules are scoped to .fpb-legal so they cannot affect the rest of the theme. */
+.fpb-legal{--fpb-red:#D9362E;--fpb-red-dark:#B82A23;--fpb-ink:#111111;--fpb-text:#2B2B2B;--fpb-muted:#5F5F5F;--fpb-line:#E7E7E7;--fpb-soft:#F6F6F6;--fpb-black:#0A0A0A;
+  font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--fpb-text);font-size:16px;line-height:1.7;-webkit-font-smoothing:antialiased}
+.fpb-legal *,.fpb-legal *::before,.fpb-legal *::after{box-sizing:border-box}
+.fpb-legal a{color:var(--fpb-red);text-decoration:underline;text-underline-offset:3px}
+.fpb-legal a:hover{color:var(--fpb-red-dark)}
+.fpb-legal strong{color:var(--fpb-ink);font-weight:700}
+.fpb-legal__wrap{max-width:1200px;margin:0 auto;padding:0 24px}
 
-<h2>30-day returns</h2>
-<ul>
-<li>Unused, uninstalled parts in their original packaging can be returned within 30 days of delivery for a full refund of the item price.</li>
-<li>Custom orders and parts that have been installed cannot be returned.</li>
-<li>To start a return, email <a href="mailto:{{config path="trans_email/ident_support/email"}}">{{config path="trans_email/ident_support/email"}}</a> with your order number and the items you want to return. We will reply with the return address and instructions.</li>
-<li>Refunds go back to the original payment method once the parts arrive and are checked.</li>
-<li>Return shipping is paid by the customer, except for defective, damaged or wrong items, where we cover it.</li>
-</ul>
+/* Hero */
+.fpb-legal__hero{position:relative;overflow:hidden;background:var(--fpb-black);color:#fff;padding:72px 0 64px}
+.fpb-legal__hero::after{content:"";position:absolute;right:-10%;top:-40%;width:60%;height:180%;background:radial-gradient(closest-side,rgba(217,54,46,.32),rgba(217,54,46,0));pointer-events:none}
+.fpb-legal__pill{display:inline-flex;align-items:center;gap:8px;background:var(--fpb-red);color:#fff;font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;padding:7px 16px;border-radius:999px}
+.fpb-legal__hero h1{position:relative;z-index:1;margin:20px 0 14px;font-size:clamp(40px,6vw,68px);line-height:1.02;font-weight:800;letter-spacing:-.03em;color:#fff}
+.fpb-legal__lead{position:relative;z-index:1;max-width:680px;margin:0;color:#CFCFCF;font-size:18px;line-height:1.6}
+.fpb-legal__meta{position:relative;z-index:1;display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+.fpb-legal__chip{border:1px solid #333;background:#161616;color:#E9E9E9;border-radius:8px;padding:8px 14px;font-size:14px}
+.fpb-legal__chip b{color:#fff;font-weight:700}
 
-<h2>Exact-fit guarantee</h2>
-<p>We guarantee exact fitment based on the vehicle you select when you order: it is shown with every item in your cart, order confirmation and invoice. If a part does not fit that vehicle, we will replace it free of charge.</p>
-<p class="falcon-page__note">Please check that the year, make, model and engine match your vehicle before installation. Parts ordered for a different vehicle than the one selected are handled as a regular return.</p>
+/* Highlights */
+.fpb-legal__highlights{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:-32px auto 0;position:relative;z-index:2}
+.fpb-legal__card{background:#fff;border:1px solid var(--fpb-line);border-radius:14px;padding:22px;box-shadow:0 12px 30px rgba(0,0,0,.08)}
+.fpb-legal__icon{width:44px;height:44px;border-radius:10px;background:#FCEDEC;color:var(--fpb-red);display:flex;align-items:center;justify-content:center;margin-bottom:14px}
+.fpb-legal__card h3{margin:0 0 6px;font-size:17px;line-height:1.3;font-weight:800;color:var(--fpb-ink)}
+.fpb-legal__card p{margin:0;font-size:14.5px;line-height:1.55;color:var(--fpb-muted)}
 
-<h2>Damaged in transit</h2>
-<p>All shipments are fully insured. If your package arrives damaged, take photos of the box and the parts and contact us within 48 hours of delivery. We will arrange a free replacement.</p>
+/* Layout */
+.fpb-legal__layout{display:grid;grid-template-columns:260px minmax(0,1fr);gap:56px;padding:56px 0 80px}
+.fpb-legal__toc{position:sticky;top:24px;align-self:start;border:1px solid var(--fpb-line);border-radius:14px;padding:20px}
+.fpb-legal__toc p{margin:0 0 10px;font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--fpb-ink)}
+.fpb-legal__toc ol{list-style:none;margin:0;padding:0}
+.fpb-legal__toc li a{display:block;padding:7px 10px;border-radius:8px;color:var(--fpb-text);text-decoration:none;font-size:14px;line-height:1.35}
+.fpb-legal__toc li a:hover{background:var(--fpb-soft);color:var(--fpb-red)}
+.fpb-legal__body{max-width:780px}
+.fpb-legal__body > p:first-child{margin-top:0}
+.fpb-legal__body section{scroll-margin-top:24px;padding-top:40px;margin-top:40px;border-top:1px solid var(--fpb-line)}
+.fpb-legal__body h2{display:flex;align-items:baseline;gap:12px;margin:0 0 16px;font-size:28px;line-height:1.2;font-weight:800;letter-spacing:-.02em;color:var(--fpb-ink)}
+.fpb-legal__num{flex:none;font-size:14px;font-weight:800;color:var(--fpb-red);letter-spacing:.04em}
+.fpb-legal__body p{margin:0 0 16px}
+.fpb-legal__body ul{margin:0 0 16px;padding-left:0;list-style:none}
+.fpb-legal__body ul li{position:relative;padding-left:22px;margin-bottom:10px}
+.fpb-legal__body ul li::before{content:"";position:absolute;left:2px;top:.72em;width:8px;height:8px;border-radius:2px;background:var(--fpb-red);transform:rotate(45deg)}
+.fpb-legal__note{background:var(--fpb-soft);border-radius:12px;padding:18px 20px;margin:0 0 16px}
+.fpb-legal__note--dark{background:var(--fpb-black);color:#E9E9E9}
+.fpb-legal__note--dark strong{color:#fff}
 
-<h2>Warranty</h2>
-<p>Our rotors are covered against warping and cracking for 1, 2 or 3 years, depending on the rotor type. The warranty period is listed on each product page.</p>
-<p>The warranty covers manufacturing defects under normal driving. It does not cover normal wear of pads and rotors, damage from incorrect installation, skipped bed-in, racing use beyond the part's rating, or accidents. Please follow our <a href="{{store direct_url="bedin-process"}}">break-in procedure</a> after installation.</p>
-<p>To make a warranty claim, email us your order number, photos of the part and a short description of the issue.</p>
+/* Tables */
+.fpb-legal__table{overflow-x:auto;margin:8px 0 20px;border:1px solid var(--fpb-line);border-radius:12px}
+.fpb-legal table{width:100%;border-collapse:collapse;font-size:14.5px;line-height:1.5}
+.fpb-legal th{background:var(--fpb-black);color:#fff;text-align:left;font-weight:700;padding:12px 16px;font-size:13px;letter-spacing:.02em}
+.fpb-legal td{padding:12px 16px;border-top:1px solid var(--fpb-line);vertical-align:top}
+.fpb-legal tr:nth-child(even) td{background:#FAFAFA}
+.fpb-legal td:first-child{font-weight:700;color:var(--fpb-ink);min-width:170px}
 
-<h2>Exchanges</h2>
-<p>Need a different part? Return the unused item under the 30-day policy and place a new order, or contact us and we will help you swap it.</p>
+/* Contact card */
+.fpb-legal__contact{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:20px;background:var(--fpb-black);color:#E9E9E9;border-radius:16px;padding:28px}
+.fpb-legal__contact strong{display:block;color:#fff;font-size:18px;margin-bottom:4px}
+.fpb-legal__btn{display:inline-flex;align-items:center;min-height:48px;padding:0 24px;border-radius:8px;background:var(--fpb-red);color:#fff !important;text-decoration:none !important;font-weight:800;font-size:15px}
+.fpb-legal__btn:hover{background:var(--fpb-red-dark)}
 
-<h2>Order changes and cancellations</h2>
-<p>Orders can be changed or cancelled free of charge until they ship. Once an order has shipped, it is handled as a return.</p>
+/* Responsive */
+@media (max-width:960px){
+  .fpb-legal__layout{grid-template-columns:minmax(0,1fr);gap:32px;padding-top:40px}
+  .fpb-legal__toc{position:static}
+  .fpb-legal__highlights{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:600px){
+  .fpb-legal__hero{padding:52px 0 60px}
+  .fpb-legal__lead{font-size:16px}
+  .fpb-legal__body h2{font-size:23px}
+}
+@media print{
+  .fpb-legal__toc,.fpb-legal__highlights{display:none}
+  .fpb-legal__hero{background:#fff;color:#000;padding:0}
+  .fpb-legal__hero h1,.fpb-legal__lead,.fpb-legal__chip{color:#000}
+}
+
+/* Terms additions */
+a.fpb-legal__card{display:block;color:inherit!important;text-decoration:none!important;transition:transform .18s,box-shadow .18s}
+a.fpb-legal__card:hover{transform:translateY(-4px);box-shadow:0 18px 36px rgba(0,0,0,.12)}
+.fpb-legal__note p:last-child{margin-bottom:0}
+.fpb-legal__note--dark{margin-top:8px}
+.fpb-legal__note--warn{background:#FCEDEC;border-left:4px solid var(--fpb-red);border-radius:0 12px 12px 0}
+.fpb-legal__note--warn strong{color:var(--fpb-red-dark)}
+.fpb-legal__caps{font-size:13.5px;line-height:1.6;letter-spacing:.01em}
+.fpb-legal__toc{max-height:calc(100vh - 48px);overflow:auto}
+.fpb-legal__toc li a{padding:6px 10px;font-size:13.5px}
+.fpb-legal__toc li a.is-active{background:#FCEDEC;color:var(--fpb-red);font-weight:700}
+@media (prefers-reduced-motion:reduce){.fpb-legal *{transition:none!important}}
+
+/* Returns additions */
+.fpb-legal__chip--cta{background:var(--fpb-red);border-color:var(--fpb-red);color:#fff!important;text-decoration:none!important;font-weight:700}
+.fpb-legal__chip--cta:hover{background:var(--fpb-red-dark)}
+.fpb-legal__steps{list-style:none;counter-reset:step;margin:0 0 16px;padding:0}
+.fpb-legal__steps>li{counter-increment:step;position:relative;padding:14px 16px 14px 64px;margin-bottom:10px;border:1px solid var(--fpb-line);border-radius:12px;background:#fff}
+.fpb-legal__steps>li::before{content:counter(step);position:absolute;left:14px;top:14px;width:34px;height:34px;border-radius:50%;background:var(--fpb-black);color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;font-size:15px}
+.fpb-legal__steps>li:first-child::before{background:var(--fpb-red)}
+
+</style>
+<div class="fpb-legal">
+  <header class="fpb-legal__hero">
+    <div class="fpb-legal__wrap">
+      <span class="fpb-legal__pill">&#9650; Returns &amp; warranty</span>
+      <h1>Returns, Exchanges &amp; Warranty</h1>
+      <p class="fpb-legal__lead">Shop with confidence: 30-day returns on unused parts, an exact-fit guarantee, free replacement of parts damaged in transit, and a 1- to 3-year warranty on every Falcon rotor.</p>
+      <div class="fpb-legal__meta">
+        <span class="fpb-legal__chip">Effective <b>January 1, 2026</b></span>
+        <span class="fpb-legal__chip">Last updated <b>December 4, 2026</b></span>
+        <a class="fpb-legal__chip fpb-legal__chip--cta" href="mailto:info@falconbrakes.com?subject=Return%20request">Start a return &rarr;</a>
+      </div>
+    </div>
+  </header>
+  <div class="fpb-legal__wrap">
+    <div class="fpb-legal__highlights">
+<a class="fpb-legal__card" href="#returns"><div class="fpb-legal__icon"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14L4 9l5-5"/><path d="M4 9h11a5 5 0 0 1 0 10h-3"/></svg></div><h3>30-day returns</h3><p>Unused parts in original packaging, refunded within 10 business days.</p></a>
+<a class="fpb-legal__card" href="#fitment"><div class="fpb-legal__icon"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 16l1.5-5A2 2 0 0 1 8.4 9.5h7.2a2 2 0 0 1 1.9 1.5L19 16"/><rect x="3" y="16" width="18" height="4" rx="1.5"/></svg></div><h3>Exact-fit guarantee</h3><p>Doesn't fit the vehicle you selected? Free replacement, shipping both ways.</p></a>
+<a class="fpb-legal__card" href="#warranty"><div class="fpb-legal__icon"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6l8-3z"/><path d="M9 12l2 2 4-4"/></svg></div><h3>1–3 year rotor warranty</h3><p>Covered against warping and cracking from manufacturing defects.</p></a>
+    </div>
+    <div class="fpb-legal__layout">
+      <nav class="fpb-legal__toc" aria-label="On this page">
+        <p>On this page</p>
+        <ol>
+<li><a href="#returns">1. 30-day returns</a></li>
+<li><a href="#how-to-return">2. How to return a part</a></li>
+<li><a href="#refunds">3. Refunds</a></li>
+<li><a href="#fitment">4. Exact-fit guarantee</a></li>
+<li><a href="#problems">5. Damaged, defective, wrong or missing items</a></li>
+<li><a href="#lost">6. Lost and stolen packages</a></li>
+<li><a href="#exchanges">7. Exchanges, order changes and cancellations</a></li>
+<li><a href="#warranty">8. Limited warranty</a></li>
+<li><a href="#disputes">9. Payment disputes</a></li>
+<li><a href="#rights">10. Your legal rights</a></li>
+<li><a href="#contact">11. Contact us</a></li>
+        </ol>
+      </nav>
+      <article class="fpb-legal__body">
+<p>This policy applies to products bought directly from Falcon Performance Brakes ("Falcon," "we," "us") at FalconBrakes.com and shipped to an address in the United States. It is part of our <a href="{{store direct_url="terms-and-conditions"}}">Terms and Conditions</a>. Products bought from another seller, marketplace or installer are covered by that seller's policy. Wholesale and business accounts are covered by their written wholesale agreement.</p>
+<div class="fpb-legal__note fpb-legal__note--dark">
+<p><strong>Before you start any return, claim or dispute, email us at info@falconbrakes.com.</strong> We reply within 2 business days, and most issues are resolved with a single email.</p>
 </div>
+<section id="returns"><h2><span class="fpb-legal__num">01</span>30-day returns</h2>
+<p>You can return unused parts within <strong>30 days of delivery</strong> for a full refund of the item price.</p>
+<p><strong>A part can be returned if:</strong></p>
+<ul>
+<li>it has not been installed, mounted, test-fitted on a vehicle, bedded in, painted, machined or otherwise modified;</li>
+<li>it is in its original, undamaged manufacturer packaging, with all pieces, hardware, shims, clips, sensors and paperwork included;</li>
+<li>it is free of scratches, tool marks, brake fluid, grease or other signs of handling; and</li>
+<li>we authorized the return before it was shipped back (see Section 2).</li>
+</ul>
+<p><strong>These items cannot be returned:</strong></p>
+<ul>
+<li>parts that have been installed or test-fitted, even briefly, because we cannot resell them as new safety parts;</li>
+<li>custom, special-order or made-to-order parts, and items marked "final sale" on the product page;</li>
+<li>parts damaged after delivery by the customer, an installer or improper storage;</li>
+<li>returns received more than 30 days after delivery, or without a return authorization.</li>
+</ul>
+<p>Defective, damaged or wrong items are handled under Sections 4 and 5 instead, and those rules are more generous.</p>
+</section>
+<section id="how-to-return"><h2><span class="fpb-legal__num">02</span>How to return a part</h2>
+<ol class="fpb-legal__steps">
+<li><strong>Request a return authorization (RMA).</strong> Email info@falconbrakes.com with your order number, the items you want to return and the reason. We reply within 2 business days with an RMA number, the return address and instructions.</li>
+<li><strong>Pack it well.</strong> Place the parts in their original product box, then put that box inside a sturdy shipping box with padding. Do not tape or put labels directly on the product box. Write the RMA number on the outside of the shipping box.</li>
+<li><strong>Ship it within 14 days of receiving your RMA.</strong> Use a tracked, insured service and keep the receipt. Return shipping is paid by you, except for defective, damaged or wrong items, for which we send a prepaid label.</li>
+<li><strong>We inspect and refund.</strong> You will receive an email when your return arrives and again when your refund is issued.</li>
+</ol>
+<p>Returns lost or damaged on the way back to us because of poor packaging or an untracked service are the sender's responsibility. We cannot accept packages sent without an RMA, collect on delivery, or by freight we did not arrange.</p>
+</section>
+<section id="refunds"><h2><span class="fpb-legal__num">03</span>Refunds</h2>
+<ul>
+<li>We inspect every return within 3 business days of arrival. Approved refunds are issued to the original payment method within 10 business days of receiving the return. Your bank may take another 3 to 10 business days to post the credit.</li>
+<li>We refund the item price and the related sales tax. Original shipping charges and return shipping costs are not refunded, unless the return is due to our error (a defective, damaged or wrong item, or a fitment problem covered by Section 4).</li>
+<li>If you used a discount, promotion or free-shipping offer, the refund is the amount you actually paid for the returned item. If returning an item means your order no longer qualifies for free shipping, we deduct the standard shipping rate from the refund.</li>
+<li>If a return arrives used, incomplete, damaged or without its original packaging, we may refuse it and send it back at your cost, or issue a partial refund that reflects its condition. We will always tell you why, with photos on request.</li>
+<li>Refunds cannot be sent to a different card, account or person than the original payment method.</li>
+</ul>
+</section>
+<section id="fitment"><h2><span class="fpb-legal__num">04</span>Exact-fit guarantee</h2>
+<p>We guarantee fitment for the vehicle you select when you order. That vehicle is shown with every item in your cart, order confirmation and invoice. <strong>If a part does not fit that vehicle, we will replace it free of charge, including shipping both ways, or refund it in full if a replacement is not available.</strong></p>
+<ul>
+<li>Please check that the year, make, model, trim and engine match your vehicle, and compare the new part with the old one (diameter, bolt pattern, caliper type), <strong>before installation</strong>. Do not install a part that doesn't match.</li>
+<li>If you are unsure, email us your VIN before ordering and we will confirm the right parts.</li>
+<li>The guarantee does not cover parts ordered for a different vehicle than the one selected, or parts that don't fit because of aftermarket or modified components (such as non-factory wheels, calipers, suspension or brake upgrades). These are handled as a regular return under Section 1.</li>
+</ul>
+</section>
+<section id="problems"><h2><span class="fpb-legal__num">05</span>Damaged, defective, wrong or missing items</h2>
+<ul>
+<li><strong>Damaged in transit.</strong> All shipments are insured. Take photos of the shipping box, the product box and the parts, and email us within 48 hours of delivery. We will send a free replacement and arrange pickup or disposal of the damaged item. Keep all packaging until the claim is closed.</li>
+<li><strong>Wrong item.</strong> If we shipped a part different from the one on your order, email us within 30 days of delivery with photos. We cover all shipping and send the correct part.</li>
+<li><strong>Missing item.</strong> Some orders ship in more than one box. Check your tracking for all packages, then tell us within 7 days of delivery if something is missing. We will locate it or send it again.</li>
+<li><strong>Defective on arrival.</strong> A part with a manufacturing defect noticed before installation is replaced free under Section 1 or under the warranty in Section 8.</li>
+</ul>
+</section>
+<section id="lost"><h2><span class="fpb-legal__num">06</span>Lost and stolen packages</h2>
+<ul>
+<li><strong>Lost in transit.</strong> If tracking shows no movement for 7 business days, or the carrier marks the package lost, email us. We file the claim with the carrier and send a replacement or a refund once the claim is opened.</li>
+<li><strong>Marked delivered but not received.</strong> Email us within 7 days of the delivery date. Please check with neighbors, building staff and around the property first. We will open an investigation with the carrier and share any proof of delivery. Once a carrier confirms delivery to the address you provided, we are not responsible for theft after delivery, but we will help you file a claim with the carrier or your insurer.</li>
+<li><strong>Wrong address or refused delivery.</strong> If a package is returned to us because of an incorrect or incomplete address you provided, or because delivery was refused, you pay the cost to ship it again. If you prefer to cancel, we refund the order minus the original and return shipping costs.</li>
+</ul>
+</section>
+<section id="exchanges"><h2><span class="fpb-legal__num">07</span>Exchanges, order changes and cancellations</h2>
+<ul>
+<li><strong>Exchanges.</strong> Need a different part? Return the unused item under Section 1 and place a new order, so you get the new part quickly. Or email us and we will arrange the swap for you.</li>
+<li><strong>Changes and cancellations.</strong> Orders can be changed or cancelled free of charge until they ship. Once an order ships, it is handled as a return.</li>
+<li><strong>Delays on our side.</strong> If we cannot ship your order within the time stated at checkout, we will email you a revised date. You may cancel for a full refund at no cost.</li>
+</ul>
+</section>
+<section id="warranty"><h2><span class="fpb-legal__num">08</span>Limited warranty</h2>
+<div class="fpb-legal__note fpb-legal__note--warn">
+<p><strong>Falcon Limited Warranty.</strong> This warranty is given by Falcon Performance Brakes, 1170 101st Street, Bay Harbor Islands, FL 33154, United States, to the original retail purchaser.</p>
+</div>
+<p><strong>What is covered.</strong> Falcon brake rotors are warranted to be free of defects in materials and workmanship that cause warping or cracking, under normal on-road driving on the vehicle they were sold for.</p>
+<p><strong>How long it lasts.</strong> 1, 2 or 3 years from the date of delivery, depending on the rotor type. The warranty period is shown on each product page and on your invoice. Brake pads, sensors and hardware are not covered by this warranty, but are covered by our 30-day return policy and Section 5.</p>
+<p><strong>What we will do.</strong> If a covered defect appears during the warranty period, we will, at our option, repair or replace the rotor free of charge, including the cost of shipping the replacement. If we cannot replace it, we will refund the price you paid for it.</p>
+<p><strong>What is not covered:</strong></p>
+<ul>
+<li>normal wear of rotors and pads, including rotor thickness reduced through use;</li>
+<li>noise, dust, pedal pulsation or vibration caused by uneven pad deposits, worn suspension or wheel bearings, or skipped bed-in;</li>
+<li>damage from incorrect installation, incorrect lug-nut torque, impact wrenches, reused worn hardware or worn pads;</li>
+<li>surface rust and corrosion from road salt, weather or storage, which does not affect braking;</li>
+<li>accidents, misuse, neglect, overheating, racing, track or competition use beyond the part's rating, or use on a vehicle other than the one the part was sold for;</li>
+<li>parts that have been machined, resurfaced, painted or modified;</li>
+<li>labor, towing, rental cars, travel and any other cost of removing or installing parts.</li>
+</ul>
+<p><strong>How to make a claim.</strong></p>
+<ol class="fpb-legal__steps">
+<li>Email info@falconbrakes.com with your order number, photos of the rotor (both faces and the edge), photos of the vehicle and its current mileage, and a short description of the problem.</li>
+<li>We reply within 2 business days. We may ask for a rotor thickness or runout measurement from a shop, or for the part to be returned for inspection. If we ask for the part back, we send a prepaid label.</li>
+<li>If the claim is approved, we ship the replacement within 5 business days.</li>
+</ol>
+<p><strong>Proof of purchase.</strong> Your order number or invoice from FalconBrakes.com is required. The warranty is not transferable.</p>
+<p class="fpb-legal__caps"><strong>Limits.</strong> ANY IMPLIED WARRANTIES, INCLUDING THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE, ARE LIMITED IN DURATION TO THE PERIOD OF THIS WRITTEN WARRANTY. REPAIR, REPLACEMENT OR REFUND AS DESCRIBED ABOVE IS YOUR EXCLUSIVE REMEDY UNDER THIS WARRANTY, AND FALCON IS NOT LIABLE FOR INCIDENTAL OR CONSEQUENTIAL DAMAGES. Some states do not allow limitations on how long an implied warranty lasts, or the exclusion or limitation of incidental or consequential damages, so these limitations may not apply to you. This warranty gives you specific legal rights, and you may also have other rights which vary from state to state.</p>
+<p>This warranty does not require you to use any particular installer or brand of parts or services. Coverage is not affected by who installs the part, as long as it is installed correctly.</p>
+</section>
+<section id="disputes"><h2><span class="fpb-legal__num">09</span>Payment disputes</h2>
+<p>Please contact us before disputing a charge with your bank or card issuer. A return, refund or warranty claim is usually faster than a chargeback. If you open a dispute about an item covered by this policy, we will provide your bank with the order records described in our <a href="{{store direct_url="terms-and-conditions"}}#chargebacks">Terms and Conditions</a>, including proof of delivery and our communications with you. Nothing in this policy limits your legal right to dispute an unauthorized charge or a charge for goods not delivered.</p>
+</section>
+<section id="rights"><h2><span class="fpb-legal__num">10</span>Your legal rights</h2>
+<ul>
+<li>This policy gives you rights in addition to those you have under federal and state law, including the Magnuson-Moss Warranty Act and the consumer protection laws of your state. Nothing in it limits a right that the law does not allow us to limit.</li>
+<li>Our Terms and Conditions, including their dispute-resolution section, apply to any disagreement about a return, refund or warranty claim.</li>
+<li>We may update this policy. The version in effect on the date of your order applies to that order. The "Last updated" date at the top shows the latest change.</li>
+</ul>
+</section>
+<section id="contact"><h2><span class="fpb-legal__num">11</span>Contact us</h2>
+<div class="fpb-legal__contact"><div><strong>Falcon Performance Brakes</strong>1170 101st Street, Bay Harbor Islands, FL 33154, United States<br>info@falconbrakes.com</div><a class="fpb-legal__btn" href="mailto:info@falconbrakes.com?subject=Return%20request">Start a return</a></div></section>
+      </article>
+    </div>
+  </div>
+</div>
+<script>
+/* Highlights the current section in the "On this page" menu (optional, no dependencies) */
+(function(){var links=[].slice.call(document.querySelectorAll('.fpb-legal__toc a'));if(!links.length||!('IntersectionObserver' in window))return;
+var map={};links.forEach(function(a){map[a.getAttribute('href').slice(1)]=a;});
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){links.forEach(function(a){a.classList.remove('is-active');});var a=map[e.target.id];if(a)a.classList.add('is-active');}});},{rootMargin:'-20% 0px -70% 0px'});
+[].forEach.call(document.querySelectorAll('.fpb-legal__body section[id]'),function(s){io.observe(s);});})();
+</script>
