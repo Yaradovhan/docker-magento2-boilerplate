@@ -683,6 +683,16 @@ Data patch `ConfigureFalconStore` (як `ConfigureCcpStore` у CCP). Діє в �
 | 5.2 | Sitemap → Search Console, моніторинг 404 / 5xx перших днів, правка редиректів |
 | 5.3 | Відкат: попередній реліз + стара БД (`env.php`), DNS не чіпаємо |
 
+**Пошта falconbrakes.com (2026-12-04).** На сервері (cPanel `falconbrakes`): ящик `info@`, пересилки `orders@` і `support@` → `info@`,
+Email Routing = Local Mail Exchanger. У Cloudflare додано: A `mail` → 148.113.220.215 (**DNS only**), MX `@` →
+`mail.falconbrakes.com` (10), TXT SPF `v=spf1 +mx +ip4:148.113.220.215 ~all`, TXT `default._domainkey` (ключ з
+`/var/cpanel/domain_keys/public/falconbrakes.com`), TXT `_dmarc` `v=DMARC1; p=none;`. Перевірено `dig @1.1.1.1`.
+Cloudflare Email Routing **не вмикати** (замінить MX на свої). Попередження Cloudflare «origin IP partially exposed» через
+`mail` — неминуче, поки пошта на тому ж сервері.
+- **На запуску:** закриваючи сервер від обходу Cloudflare (лише IP Cloudflare), закривати **тільки 80/443**. Поштові порти
+  25, 465, 587, 993, 995, 143, 110 лишаються відкритими для всіх, інакше пошта перестане ходити.
+- Перевірити cPanel → Email Deliverability → falconbrakes.com (DKIM, SPF, DMARC зелені).
+
 ## Що потрібно від замовника
 
 З клієнтського плану: доступ до GoDaddy (або 5 хв разом), телефон Falcon і модуль чату, купон 10 %,
