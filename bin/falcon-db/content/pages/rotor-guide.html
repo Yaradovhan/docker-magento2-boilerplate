@@ -1,0 +1,256 @@
+<!--
+title: Brake Rotor Guide
+layout: cms-full-width
+meta_title: Brake Rotor Guide: Blank, Drilled, Slotted or Both | Falcon Performance Brakes
+meta_description: Compare Falcon blank, cross-drilled, slotted and drilled & slotted rotors in Silver Geomet, Black Kote and G3000 Grey: heat release, quietness, wet bite and pad life.
+source: the client's Rotor Guide (Falcon-Rotor-Guide-Developer.zip, 2026-12-07): scoped .frg styles and script; images from base64 to media wysiwyg/rotor-guide, links via {{store direct_url}}, first heading is the H1, Inter comes from the theme
+-->
+<style>
+.frg,.frg *{box-sizing:border-box;min-width:0}
+.frg{--red:#d9362e;--red-d:#b92a23;--ink:#0b0b0b;--mute:#5c5c5c;--line:#e7e7e7;--tile:#f4f4f4;--soft:#f7f7f7}
+.frg .wrap{max-width:1200px;margin:0 auto;padding:0 max(4vw,16px)}
+.frg h1,.frg h2{font-weight:900;font-size:clamp(32px,4.6vw,52px);line-height:1.04;letter-spacing:-.035em;margin:0;text-wrap:balance}
+.frg h3{font-weight:800;letter-spacing:-.02em;margin:0}
+.frg .red{color:var(--red)}
+.frg .pill{display:inline-flex;align-items:center;gap:8px;background:var(--red);color:#fff;font-weight:800;font-size:13px;letter-spacing:.08em;text-transform:uppercase;padding:8px 16px;border-radius:999px}
+.frg .lede{color:var(--mute);font-size:17px;max-width:62ch;margin:14px 0 0}
+@media (prefers-reduced-motion:reduce){.frg *,.frg *::before,.frg *::after{animation:none!important;transition:none!important}}
+</style>
+<div class="frg">
+
+<!-- ===== Intro + finish picker ===== -->
+<style>
+.frg .intro{padding:clamp(40px,6vw,80px) 0 28px}
+.frg .introRow{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:28px}
+.frg .picker{display:flex;flex-direction:column;gap:10px}
+.frg .picker span.lbl{font-weight:700;font-size:14px}
+.frg .seg{display:flex;flex-wrap:wrap;gap:8px}
+.frg .seg button{font:600 15px Inter,sans-serif;display:flex;align-items:center;gap:10px;min-height:46px;padding:0 18px;border:1.5px solid var(--line);background:#fff;color:var(--ink);border-radius:10px;cursor:pointer;transition:border-color .15s,background .15s}
+.frg .seg button:hover{border-color:#bdbdbd}
+.frg .seg button[aria-pressed=true]{border-color:var(--ink);background:var(--ink);color:#fff}
+.frg .seg button:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.frg .sw{width:18px;height:18px;border-radius:50%;flex:none;box-shadow:inset 0 0 0 1px rgba(0,0,0,.25)}
+.frg .sw.geomet{background:linear-gradient(135deg,#f2f2f2,#a9a9a9)}
+.frg .sw.black{background:linear-gradient(135deg,#4a4a4a,#050505)}
+.frg .sw.g3000{background:linear-gradient(135deg,#9a958d,#55524d)}
+</style>
+<section class="intro">
+  <div class="wrap">
+    <div class="introRow">
+      <div>
+        <span class="pill">▲ Falcon rotor guide</span>
+        <h1 style="margin-top:20px">Find the right <span class="red">Falcon</span> rotor</h1>
+        <p class="lede">Every Falcon rotor starts from the same USA-made, OE-spec G3000 iron disc. Pick a surface design for how you drive, then a finish for where you drive.</p>
+      </div>
+      <div class="picker">
+        <span class="lbl">Preview finish</span>
+        <div class="seg" role="group" aria-label="Rotor finish">
+          <button type="button" data-fin="geomet" aria-pressed="true"><i class="sw geomet"></i>Silver Geomet Kote</button>
+          <button type="button" data-fin="black" aria-pressed="false"><i class="sw black"></i>Black Kote</button>
+          <button type="button" data-fin="g3000" aria-pressed="false"><i class="sw g3000"></i>G3000 Grey</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Design cards ===== -->
+<style>
+.frg .cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+@media(max-width:1060px){.frg .cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.frg .cards{grid-template-columns:minmax(0,1fr)}}
+.frg .card{display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px 16px 22px;box-shadow:0 1px 2px rgba(0,0,0,.04),0 8px 24px rgba(0,0,0,.05);transition:transform .2s,box-shadow .2s}
+.frg .card:hover{transform:translateY(-3px);box-shadow:0 2px 4px rgba(0,0,0,.05),0 16px 36px rgba(0,0,0,.09)}
+.frg .shot{position:relative;background:var(--tile);border-radius:12px;aspect-ratio:1/1;overflow:hidden}
+.frg .shot img{width:100%;height:100%;object-fit:cover;display:block;transition:opacity .25s}
+.frg .tag{position:absolute;left:10px;top:10px;background:#fff;font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px;box-shadow:0 1px 3px rgba(0,0,0,.1)}
+.frg .card h3{font-size:22px;line-height:1.15;margin:18px 4px 6px}
+.frg .card .sum{color:var(--mute);font-size:15px;margin:0 4px 14px}
+.frg .best{margin:0 4px 16px;font-size:14px;font-weight:600}
+.frg .best b{color:var(--red);font-weight:800}
+.frg .meters{margin:0 4px 16px;display:grid;gap:7px}
+.frg .m{display:grid;grid-template-columns:7.2em minmax(0,1fr);align-items:center;gap:10px;font-size:13px;color:#333}
+.frg .bar{display:grid;grid-template-columns:repeat(5,1fr);gap:3px}
+.frg .bar i{height:7px;border-radius:2px;background:#e6e6e6}
+.frg .bar i.on{background:var(--red)}
+.frg .ticks{list-style:none;margin:0 4px 18px;padding:14px 0 0;border-top:1px solid var(--line);display:grid;gap:7px;font-size:14px}
+.frg .ticks li{display:flex;gap:9px;align-items:flex-start}
+.frg .ticks li::before{content:"";flex:none;width:18px;height:18px;margin-top:2px;border-radius:50%;background:var(--red) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Cpath d='M5 9.3l2.6 2.6L13 6.5' fill='none' stroke='%23fff' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/18px no-repeat}
+.frg .shop{margin:auto 4px 0;font-weight:800;color:var(--red);text-decoration:none;font-size:15px}
+.frg .shop:hover{text-decoration:underline;text-underline-offset:3px}
+.frg .note{font-size:13px;color:#777;margin:18px 0 clamp(48px,6vw,88px)}
+</style>
+<section>
+  <div class="wrap">
+    <div class="cards" id="cards"></div>
+    <p class="note">Ratings compare Falcon rotor styles against each other, not against other brands.</p>
+  </div>
+</section>
+
+<!-- ===== Side-by-side table ===== -->
+<style>
+.frg .cmp{background:var(--soft);padding:clamp(48px,6vw,88px) 0}
+.frg .cmp h2{font-size:clamp(28px,3.6vw,42px)}
+.frg .tblWrap{margin-top:28px;background:#fff;border:1px solid var(--line);border-radius:16px;overflow-x:auto}
+.frg table{width:100%;border-collapse:collapse;font-size:15px}
+.frg th,.frg td{padding:14px 16px;text-align:center;border-bottom:1px solid var(--line);vertical-align:middle}
+.frg tr:last-child td{border-bottom:0}
+.frg thead th{font-weight:800;font-size:15px;background:#fff;letter-spacing:-.01em}
+.frg thead th img{display:block;width:72px;height:72px;margin:0 auto 6px;border-radius:10px;background:var(--tile)}
+.frg tbody th{text-align:left;font-weight:600;width:26%}
+.frg tbody tr:nth-child(even){background:#fbfbfb}
+.frg .y{color:var(--red);font-weight:900;font-size:18px}
+.frg .n{color:#c4c4c4}
+.frg .dots{letter-spacing:2px;color:var(--red);white-space:nowrap}
+.frg .dots s{color:#dcdcdc;text-decoration:none}
+.frg .swipe{display:none}
+@media(max-width:760px){
+ .frg .swipe{display:block;margin:20px 0 -16px;font-size:13px;font-weight:700;color:var(--red)}
+ .frg thead th img{width:48px;height:48px}
+ .frg th,.frg td{padding:11px 8px;font-size:13px}
+ .frg tbody th{width:auto;min-width:110px;position:sticky;left:0;background:inherit;z-index:1}
+ .frg table{min-width:600px}
+ .frg tbody tr{background:#fff}
+ .frg .dots{letter-spacing:0}
+}
+</style>
+<section class="cmp">
+  <div class="wrap">
+    <h2>Side by side</h2>
+    <p class="lede">Same disc, same fit. What changes is how the face handles heat, water and pad deposits.</p>
+    <p class="swipe">Swipe the table to compare all 4 →</p><div class="tblWrap"><table id="tbl"></table></div>
+  </div>
+</section>
+
+<!-- ===== Finishes (dark band) ===== -->
+<style>
+.frg .fin{background:var(--ink);color:#fff;padding:clamp(48px,6vw,88px) 0}
+.frg .fin .lede{color:#b5b5b5}
+.frg .fin h2{font-size:clamp(28px,3.6vw,42px)}
+.frg .fcards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:32px}
+@media(max-width:900px){.frg .fcards{grid-template-columns:minmax(0,1fr)}}
+.frg .fcard{background:#151515;border:1px solid #262626;border-radius:16px;padding:22px;display:grid;grid-template-columns:120px minmax(0,1fr);gap:18px;align-items:start}
+.frg .fcard img{width:120px;height:120px;border-radius:12px;background:var(--tile);display:block}
+.frg .fcard h3{font-size:20px;margin-bottom:4px}
+.frg .fcard p{margin:0 0 12px;color:#bdbdbd;font-size:14.5px}
+.frg .fcard .m{color:#ddd;grid-template-columns:6.4em minmax(0,1fr)}
+.frg .fcard .bar i{background:#333}
+.frg .fcard .bar i.on{background:var(--red)}
+.frg .fcard .for{font-size:13.5px;color:#fff;margin-top:12px}
+.frg .fcard .for b{color:var(--red)}
+@media(max-width:420px){.frg .fcard{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="fin">
+  <div class="wrap">
+    <span class="pill">▲ Three finishes</span>
+    <h2 style="margin-top:20px">Choose your <span class="red">finish</span></h2>
+    <p class="lede">Every design above comes in all three. The finish decides how the rotor fights rust and how it looks behind your wheels.</p>
+    <div class="fcards" id="fcards"></div>
+  </div>
+</section>
+
+<!-- ===== Standard on every rotor ===== -->
+<style>
+.frg .std{padding:clamp(48px,6vw,88px) 0}
+.frg .std h2{font-size:clamp(28px,3.6vw,42px)}
+.frg .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 28px;margin-top:28px;list-style:none;padding:0}
+@media(max-width:900px){.frg .grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.frg .grid{grid-template-columns:minmax(0,1fr)}}
+.frg .grid li{display:flex;gap:12px;font-size:15px;padding:14px 0;border-bottom:1px solid var(--line)}
+.frg .grid li b{display:block;font-weight:800}
+.frg .grid li span{color:var(--mute);font-size:14px}
+.frg .cta{display:inline-flex;align-items:center;gap:8px;margin-top:32px;background:var(--red);color:#fff;font-weight:800;text-transform:uppercase;letter-spacing:.02em;padding:14px 24px;border-radius:10px;text-decoration:none}
+.frg .cta:hover{background:var(--red-d)}
+</style>
+<section class="std">
+  <div class="wrap">
+    <h2>Standard on <span class="red">every</span> Falcon rotor</h2>
+    <ul class="grid ticks" id="std"></ul>
+    <a class="cta" href="{{store direct_url="collections/brake-rotors.html"}}">Shop rotors →</a>
+  </div>
+</section>
+</div>
+
+<script>
+{
+const IMG={'drilled-black':'{{media url="wysiwyg/rotor-guide/drilled-black.webp"}}','drilled-g3000':'{{media url="wysiwyg/rotor-guide/drilled-g3000.webp"}}','drilled-geomet':'{{media url="wysiwyg/rotor-guide/drilled-geomet.webp"}}','ds-black':'{{media url="wysiwyg/rotor-guide/ds-black.webp"}}','ds-g3000':'{{media url="wysiwyg/rotor-guide/ds-g3000.webp"}}','ds-geomet':'{{media url="wysiwyg/rotor-guide/ds-geomet.webp"}}','plain-black':'{{media url="wysiwyg/rotor-guide/plain-black.webp"}}','plain-g3000':'{{media url="wysiwyg/rotor-guide/plain-g3000.webp"}}','plain-geomet':'{{media url="wysiwyg/rotor-guide/plain-geomet.webp"}}','slotted-black':'{{media url="wysiwyg/rotor-guide/slotted-black.webp"}}','slotted-g3000':'{{media url="wysiwyg/rotor-guide/slotted-g3000.webp"}}','slotted-geomet':'{{media url="wysiwyg/rotor-guide/slotted-geomet.webp"}}'};
+const SHOP='{{store direct_url="collections/brake-rotors.html"}}';
+const FIN={geomet:'Silver Geomet Kote',black:'Black Kote',g3000:'G3000 Grey'};
+const D=[
+ {k:'plain',name:'Blank',sub:'Smooth OE-style face',sum:'The quietest, smoothest choice. A direct OEM replacement that is easy on pads.',best:'Daily driving & commuting',
+  r:{Quietness:5,'Heat release':3,'Wet bite':3,'Pad life':5,Value:5},
+  f:['Smooth, quiet OE-style face','Longest pad life','Best price per axle']},
+ {k:'drilled',name:'Cross Drilled',sub:'Precision drilled holes',sum:'Drilled holes let heat and water escape for a sharper bite and a sporty look.',best:'Spirited street & show cars',
+  r:{Quietness:4,'Heat release':4,'Wet bite':4,'Pad life':4,Value:4},
+  f:['Counter-sunk, chamfered holes resist cracking','Smooth, fast pad bedding','Keeps water film off the pad']},
+ {k:'slotted',name:'Slotted',sub:'Patented diamond slots',sum:'Slots sweep away gas, dust and debris to keep pads biting under heavy loads.',best:'Trucks, SUVs & towing',
+  r:{Quietness:3,'Heat release':4,'Wet bite':4,'Pad life':3,Value:4},
+  f:['Heat-Escape diamond slot design','Built-in rotor wear indicator','Cleans pads & prevents glazing']},
+ {k:'ds',name:'Drilled & Slotted',sub:'Holes + diamond slots',sum:'Both technologies in one disc for maximum cooling, wet grip and aggressive style.',best:'Performance & hard braking',
+  r:{Quietness:3,'Heat release':5,'Wet bite':5,'Pad life':3,Value:3},
+  f:['Maximum heat dissipation','Shortest wet-weather stops','Wear indicator + chamfered holes']}
+];
+const F=[
+ {k:'g3000',name:'G3000 Grey',sub:'Bare cast iron',txt:'Uncoated G3000 iron, machined and ready to bolt on. A light surface rust on the hub and edges is normal and does not affect braking.',r:{'Rust guard':2,Look:3,Price:5},for:'Dry climates, budget builds, hubs hidden by wheels'},
+ {k:'geomet',name:'Silver Geomet Kote',sub:'GEOMET® coated',txt:'Genuine GEOMET® coating over the entire rotor. Stronger corrosion protection than zinc or paint, with a clean factory-silver look.',r:{'Rust guard':5,Look:4,Price:4},for:'Rain, snow, salt & coastal air'},
+ {k:'black',name:'Black Kote',sub:'Black zinc fully coated',txt:'Black zinc plating on the hub, vanes and edge for long-lasting rust protection, with a bold black finish that stands out.',r:{'Rust guard':4,Look:5,Price:4},for:'Open-spoke wheels & show builds'}
+];
+const STD=[
+ ['Proudly USA-made','Crafted in the USA'],
+ ['Exact OE specifications','Same form, fit and function as OEM'],
+ ['G3000 / G11H18 iron castings','Strength, stability and durability'],
+ ['OE vane configuration','Proper, maximum heat dissipation'],
+ ['CNC-machined','To the tightest tolerances'],
+ ['100% mill-balanced','Smooth stops, zero vibration at any speed'],
+ ['Enhanced double-disc grinding','Faster bed-in, quieter, consistent stops'],
+ ['Non-directional finish','Quicker break-in, smoother stops'],
+ ['Quality tested','New in box, no modifications required']
+];
+const bar=n=>'<div class="bar">'+[1,2,3,4,5].map(i=>'<i class="'+(i<=n?'on':'')+'"></i>').join('')+'</div>';
+const meters=r=>Object.entries(r).map(([l,v])=>'<div class="m"><span>'+l+'</span>'+bar(v)+'</div>').join('');
+const dots=n=>'<span class="dots" aria-label="'+n+' of 5">'+'●'.repeat(n)+'<s>'+'●'.repeat(5-n)+'</s></span>';
+let fin='geomet';
+
+const cards=document.getElementById('cards');
+cards.innerHTML=D.map(d=>`<article class="card">
+ <div class="shot"><img data-k="${d.k}" alt="${d.name} brake rotor" src="${IMG[d.k+'-'+fin]}"><span class="tag" data-tag>${FIN[fin]}</span></div>
+ <h3>${d.name}</h3><p class="sum">${d.sum}</p>
+ <div class="best">Best for: <b>${d.best}</b></div>
+ <div class="meters">${meters(d.r)}</div>
+ <ul class="ticks">${d.f.map(x=>'<li>'+x+'</li>').join('')}</ul>
+ <a class="shop" href="${SHOP}">Shop ${d.name} →</a></article>`).join('');
+
+const Y='<span class="y" aria-label="Yes">✓</span>',N='<span class="n" aria-label="No">—</span>';
+const rows=[
+ ['Surface',d=>d.sub],
+ ['Smooth OE-style face',d=>d.k==='plain'?Y:N],
+ ['Chamfered drilled holes',d=>/drilled|ds/.test(d.k)?Y:N],
+ ['Diamond slots + wear indicator',d=>/slotted|ds/.test(d.k)?Y:N],
+ ['Cleans pads / anti-glazing',d=>/slotted|ds/.test(d.k)?Y:N],
+ ['Quietness',d=>dots(d.r.Quietness)],
+ ['Heat release',d=>dots(d.r['Heat release'])],
+ ['Wet-weather bite',d=>dots(d.r['Wet bite'])],
+ ['Pad life',d=>dots(d.r['Pad life'])],
+ ['Best for',d=>'<b style="font-weight:700">'+d.best+'</b>']
+];
+const tbl=document.getElementById('tbl');
+const drawTable=()=>{tbl.innerHTML='<thead><tr><th style="text-align:left">Design</th>'+D.map(d=>'<th><img data-k="'+d.k+'" alt="" src="'+IMG[d.k+'-'+fin]+'">'+d.name+'</th>').join('')+'</tr></thead><tbody>'+
+ rows.map(([l,fn])=>'<tr><th scope="row">'+l+'</th>'+D.map(d=>'<td>'+fn(d)+'</td>').join('')+'</tr>').join('')+'</tbody>'};
+drawTable();
+
+document.getElementById('fcards').innerHTML=F.map(f=>`<article class="fcard">
+ <img alt="${f.name} finish" src="${IMG['plain-'+f.k]}">
+ <div><h3>${f.name}</h3><p>${f.txt}</p><div class="meters" style="margin:0">${meters(f.r)}</div>
+ <div class="for">Best for: <b>${f.for}</b></div></div></article>`).join('');
+
+document.getElementById('std').innerHTML=STD.map(([a,b])=>'<li><div><b>'+a+'</b><span>'+b+'</span></div></li>').join('');
+
+const btns=document.querySelectorAll('.seg button');
+btns.forEach(b=>b.addEventListener('click',()=>{
+ fin=b.dataset.fin;
+ btns.forEach(x=>x.setAttribute('aria-pressed',x===b?'true':'false'));
+ document.querySelectorAll('img[data-k]').forEach(im=>{im.src=IMG[im.dataset.k+'-'+fin]});
+ document.querySelectorAll('[data-tag]').forEach(t=>t.textContent=FIN[fin]);
+}));
+}
+</script>

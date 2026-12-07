@@ -62,6 +62,7 @@ def main() -> None:
         "-- Same identifiers as CDR's pages, so menu, footer and the old Falcon redirects (step 50) keep working.",
         "-- Texts: About and Shipping from falconbrakes.com; Terms adapted from falconbrakes.com for the US store;",
         "-- Returns & Warranty, FAQ, Privacy and the wholesale how-to are DRAFTS for the client (live pages are empty).",
+        "-- Rotor and brake pad guides (the client's, 2026-12-07) are new pages: created if missing, images in media wysiwyg/.",
         "-- Layout 1column + the theme's .falcon-page styles (Magelab/falcon _extend.less); About and Wholesale are the client's",
         "-- own full-width pages (cms-full-width, scoped .fba / .fbw styles and scripts). After applying: flush the cache.",
         "-- Idempotent.",
@@ -71,6 +72,17 @@ def main() -> None:
         meta, content = parse(path)
         identifier = path.stem
         out.append(f"-- {identifier}: {meta.get('source', '')}")
+        # pages CDR does not have (the guides): created once, all store views, then filled by the UPDATE below
+        out.append(
+            "INSERT INTO cms_page (title, identifier, is_active, page_layout) "
+            f"SELECT {sql(meta['title'])}, {sql(identifier)}, 1, {sql(meta.get('layout', '1column'))} FROM DUAL "
+            f"WHERE NOT EXISTS (SELECT 1 FROM cms_page WHERE identifier = {sql(identifier)});"
+        )
+        out.append(
+            "INSERT INTO cms_page_store (page_id, store_id) SELECT p.page_id, 0 FROM cms_page p "
+            f"WHERE p.identifier = {sql(identifier)} "
+            "AND NOT EXISTS (SELECT 1 FROM cms_page_store s WHERE s.page_id = p.page_id);"
+        )
         out.append(
             "UPDATE cms_page SET "
             f"title = {sql(meta['title'])}, content_heading = {sql(meta['title'])}, "  # content_heading is the page's H1

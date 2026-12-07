@@ -57,6 +57,7 @@ DELETE FROM core_config_data WHERE path = 'magelab_discount/black_week/enabled' 
 
 -- Lower sections: the approved Falcon mockup (docs/reference-homepage-mockup.html), CDR components.
 -- collections: Falcon heading with the accent word, kit cards with feature bullets and a "Shop ..." CTA
+-- (replaced by step 74: the client's rotor / brake pad guide cards, 2026-12-07)
 UPDATE cms_block SET is_active = 1, content =
 '<section class="cdr-collections">
     <div class="cdr-collections__head">

@@ -3,11 +3,14 @@
 -- Same identifiers as CDR's pages, so menu, footer and the old Falcon redirects (step 50) keep working.
 -- Texts: About and Shipping from falconbrakes.com; Terms adapted from falconbrakes.com for the US store;
 -- Returns & Warranty, FAQ, Privacy and the wholesale how-to are DRAFTS for the client (live pages are empty).
+-- Rotor and brake pad guides (the client's, 2026-12-07) are new pages: created if missing, images in media wysiwyg/.
 -- Layout 1column + the theme's .falcon-page styles (Magelab/falcon _extend.less); About and Wholesale are the client's
 -- own full-width pages (cms-full-width, scoped .fba / .fbw styles and scripts). After applying: flush the cache.
 -- Idempotent.
 
 -- about-us: the client's About Us page (Falcon-About-Us-Page.zip, 2026-12-03): own H1, scoped .fba styles and script; Inter comes from the theme, links via {{store direct_url}}, Black XD card shows the black rotor (catalog xdb-r.jpg)
+INSERT INTO cms_page (title, identifier, is_active, page_layout) SELECT 'About Falcon Performance Brakes', 'about-us', 1, 'cms-full-width' FROM DUAL WHERE NOT EXISTS (SELECT 1 FROM cms_page WHERE identifier = 'about-us');
+INSERT INTO cms_page_store (page_id, store_id) SELECT p.page_id, 0 FROM cms_page p WHERE p.identifier = 'about-us' AND NOT EXISTS (SELECT 1 FROM cms_page_store s WHERE s.page_id = p.page_id);
 UPDATE cms_page SET title = 'About Falcon Performance Brakes', content_heading = 'About Falcon Performance Brakes', meta_title = 'About Us | American Brake Parts Specialist | Falcon Performance Brakes', meta_description = 'Falcon Performance Brakes: American brake parts specialist with 15+ years of expertise. Sport and replacement brake kits treated and assembled in the USA, free shipping over $100, 30-day returns.', meta_keywords = NULL, page_layout = 'cms-full-width', is_active = 1, content = '<style>
 .fba{--red:#D9362E;--red-dk:#B02A23;--ink:#111;--body:#555;--muted:#666;--line:#EAEAEA;--soft:#F7F7F7;--pink:#FCEBEA;
   font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased;line-height:1.5}
@@ -257,7 +260,257 @@ UPDATE cms_page SET title = 'About Falcon Performance Brakes', content_heading =
 '
 WHERE identifier = 'about-us';
 
+-- brake-pad-guide: the client's Brake Pad Guide (Falcon-Brake-Guides-Developer.zip, 2026-12-07): scoped .fpg styles and script; images from base64 to media wysiwyg/brake-pad-guide, links via {{store direct_url}}, first heading is the H1, Inter comes from the theme
+INSERT INTO cms_page (title, identifier, is_active, page_layout) SELECT 'Brake Pad Guide', 'brake-pad-guide', 1, 'cms-full-width' FROM DUAL WHERE NOT EXISTS (SELECT 1 FROM cms_page WHERE identifier = 'brake-pad-guide');
+INSERT INTO cms_page_store (page_id, store_id) SELECT p.page_id, 0 FROM cms_page p WHERE p.identifier = 'brake-pad-guide' AND NOT EXISTS (SELECT 1 FROM cms_page_store s WHERE s.page_id = p.page_id);
+UPDATE cms_page SET title = 'Brake Pad Guide', content_heading = 'Brake Pad Guide', meta_title = 'Brake Pad Guide: Carbon, Ceramic, Kevlar HD, OE or Metallic | Falcon Performance Brakes', meta_description = 'Compare Falcon''s five brake pad formulas side by side for bite, heat, noise, dust and wear, and find the pad for daily driving, track, towing or off-road.', meta_keywords = NULL, page_layout = 'cms-full-width', is_active = 1, content = '<style>
+.fpg,.fpg *{box-sizing:border-box;min-width:0}
+.fpg{--red:#d9362e;--red-d:#b92a23;--ink:#0b0b0b;--mute:#5c5c5c;--line:#e7e7e7;--soft:#f7f7f7}
+.fpg .wrap{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px)}
+.fpg h1,.fpg h2{font-weight:900;font-size:clamp(32px,4.6vw,52px);line-height:1.04;letter-spacing:-.035em;margin:0;text-wrap:balance}
+.fpg h3{font-weight:800;letter-spacing:-.02em;margin:0}
+.fpg .red{color:var(--red)}
+.fpg .pill{display:inline-flex;align-items:center;gap:8px;background:var(--red);color:#fff;font-weight:800;font-size:13px;letter-spacing:.08em;text-transform:uppercase;padding:8px 16px;border-radius:999px}
+.fpg .lede{color:var(--mute);font-size:17px;max-width:62ch;margin:14px 0 0}
+@media (prefers-reduced-motion:reduce){.fpg *,.fpg *::before,.fpg *::after{animation:none!important;transition:none!important}}
+</style>
+<div class="fpg">
+
+<!-- ===== Intro + use filter ===== -->
+<style>
+.fpg .intro{padding:clamp(40px,6vw,80px) 0 28px}
+.fpg .picker{margin-top:28px;display:flex;flex-direction:column;gap:10px}
+.fpg .picker .lbl{font-weight:700;font-size:14px}
+.fpg .seg{display:flex;flex-wrap:wrap;gap:8px}
+.fpg .seg button{font:600 15px Inter,sans-serif;min-height:46px;padding:0 18px;border:1.5px solid var(--line);background:#fff;color:var(--ink);border-radius:10px;cursor:pointer;transition:border-color .15s,background .15s}
+.fpg .seg button:hover{border-color:#bdbdbd}
+.fpg .seg button[aria-pressed=true]{border-color:var(--ink);background:var(--ink);color:#fff}
+.fpg .seg button:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+</style>
+<section class="intro">
+  <div class="wrap">
+    <span class="pill">▲ Falcon brake pad guide</span>
+    <h1 style="margin-top:20px">Find the right <span class="red">Falcon</span> pad</h1>
+    <p class="lede">Five friction formulas, one standard of build. Tell us how you drive and we''ll point you to the pads made for it.</p>
+    <div class="picker">
+      <span class="lbl">What do you drive?</span>
+      <div class="seg" role="group" aria-label="Filter by driving style">
+        <button type="button" data-use="all" aria-pressed="true">Show all</button>
+        <button type="button" data-use="daily" aria-pressed="false">Daily driving</button>
+        <button type="button" data-use="perf" aria-pressed="false">Performance & track</button>
+        <button type="button" data-use="tow" aria-pressed="false">Trucks & towing</button>
+        <button type="button" data-use="off" aria-pressed="false">Off-road</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Pad cards ===== -->
+<style>
+.fpg .cards{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px}
+@media(max-width:1180px){.fpg .cards{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:820px){.fpg .cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.fpg .cards{grid-template-columns:minmax(0,1fr)}}
+.fpg .card{display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px 14px 20px;box-shadow:0 1px 2px rgba(0,0,0,.04),0 8px 24px rgba(0,0,0,.05);transition:transform .2s,box-shadow .2s,opacity .25s,filter .25s}
+.fpg .card:hover{transform:translateY(-3px);box-shadow:0 2px 4px rgba(0,0,0,.05),0 16px 36px rgba(0,0,0,.09)}
+.fpg .card.dim{opacity:.35;filter:grayscale(1)}
+.fpg .card.dim:hover{opacity:.7}
+.fpg .shot{position:relative;background:#fff;border-radius:12px;aspect-ratio:5/4;overflow:hidden;display:flex;align-items:center;justify-content:center}
+.fpg .shot img{width:100%;height:100%;object-fit:contain;display:block}
+.fpg .tag{position:absolute;left:8px;top:8px;background:var(--ink);color:#fff;font-size:11.5px;font-weight:700;padding:4px 10px;border-radius:999px}
+.fpg .card h3{font-size:20px;line-height:1.15;margin:14px 2px 4px}
+.fpg .mat{font-size:13px;font-weight:700;color:var(--red);margin:0 2px 8px}
+.fpg .card .sum{color:var(--mute);font-size:14.5px;margin:0 2px 14px}
+.fpg .meters{margin:0 2px 14px;display:grid;gap:7px}
+.fpg .m{display:grid;grid-template-columns:6.6em minmax(0,1fr);align-items:center;gap:8px;font-size:12.5px;color:#333}
+.fpg .bar{display:grid;grid-template-columns:repeat(5,1fr);gap:3px}
+.fpg .bar i{height:7px;border-radius:2px;background:#e6e6e6}
+.fpg .bar i.on{background:var(--red)}
+.fpg .ticks{list-style:none;margin:0 2px 14px;padding:12px 0 0;border-top:1px solid var(--line);display:grid;gap:7px;font-size:13.5px}
+.fpg .ticks li{display:flex;gap:9px;align-items:flex-start}
+.fpg .ticks li::before{content:"";flex:none;width:18px;height:18px;margin-top:1px;border-radius:50%;background:var(--red) url("data:image/svg+xml,%3Csvg xmlns=''http://www.w3.org/2000/svg'' viewBox=''0 0 18 18''%3E%3Cpath d=''M5 9.3l2.6 2.6L13 6.5'' fill=''none'' stroke=''%23fff'' stroke-width=''2.2'' stroke-linecap=''round'' stroke-linejoin=''round''/%3E%3C/svg%3E") center/18px no-repeat}
+.fpg .pair{font-size:13px;color:var(--mute);margin:0 2px 14px}
+.fpg .pair b{color:var(--ink)}
+.fpg .shop{margin:auto 2px 0;font-weight:800;color:var(--red);text-decoration:none;font-size:15px}
+.fpg .shop:hover{text-decoration:underline;text-underline-offset:3px}
+.fpg .note{font-size:13px;color:#777;margin:18px 0 clamp(48px,6vw,88px)}
+</style>
+<section>
+  <div class="wrap">
+    <div class="cards" id="cards"></div>
+    <p class="note">Ratings compare Falcon pad formulas against each other, not against other brands.</p>
+  </div>
+</section>
+
+<!-- ===== Side-by-side table ===== -->
+<style>
+.fpg .cmp{background:var(--soft);padding:clamp(48px,6vw,88px) 0}
+.fpg .cmp h2{font-size:clamp(28px,3.6vw,42px)}
+.fpg .tblWrap{margin-top:28px;background:#fff;border:1px solid var(--line);border-radius:16px;overflow-x:auto}
+.fpg table{width:100%;border-collapse:collapse;font-size:15px}
+.fpg th,.fpg td{padding:13px 14px;text-align:center;border-bottom:1px solid var(--line);vertical-align:middle}
+.fpg tr:last-child td,.fpg tr:last-child th{border-bottom:0}
+.fpg thead th{font-weight:800;font-size:15px;background:#fff;letter-spacing:-.01em}
+.fpg thead th img{display:block;width:84px;height:68px;object-fit:contain;margin:0 auto 6px}
+.fpg tbody th{text-align:left;font-weight:600;width:20%}
+.fpg tbody tr:nth-child(even){background:#fbfbfb}
+.fpg .y{color:var(--red);font-weight:900;font-size:18px}
+.fpg .n{color:#c4c4c4}
+.fpg .dots{letter-spacing:2px;color:var(--red);white-space:nowrap}
+.fpg .dots s{color:#dcdcdc;text-decoration:none}
+.fpg .swipe{display:none}
+@media(max-width:860px){
+ .fpg .swipe{display:block;margin:20px 0 -16px;font-size:13px;font-weight:700;color:var(--red)}
+ .fpg table{min-width:720px}
+ .fpg thead th img{width:56px;height:46px}
+ .fpg th,.fpg td{padding:11px 8px;font-size:13px}
+ .fpg tbody tr{background:#fff}
+ .fpg tbody th{width:auto;min-width:110px;position:sticky;left:0;background:inherit;z-index:1}
+ .fpg .dots{letter-spacing:0}
+}
+</style>
+<section class="cmp">
+  <div class="wrap">
+    <h2>Side by side</h2>
+    <p class="lede">Every formula fits the same way. What changes is the balance between bite, heat, noise, dust and wear.</p>
+    <p class="swipe">Swipe the table to compare all 5 →</p>
+    <div class="tblWrap"><table id="tbl"></table></div>
+  </div>
+</section>
+
+<!-- ===== Tech (dark band) ===== -->
+<style>
+.fpg .tech{background:var(--ink);color:#fff;padding:clamp(48px,6vw,88px) 0}
+.fpg .tech .lede{color:#b5b5b5}
+.fpg .tech h2{font-size:clamp(28px,3.6vw,42px)}
+.fpg .tcards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:32px}
+@media(max-width:900px){.fpg .tcards{grid-template-columns:minmax(0,1fr)}}
+.fpg .tcard{background:#151515;border:1px solid #262626;border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+.fpg .tcard .ph{background:#fff;aspect-ratio:36/26;display:flex;align-items:center;justify-content:center}
+.fpg .tcard .ph img{width:100%;height:100%;object-fit:contain}
+.fpg .tcard .tx{padding:20px 22px 22px;display:grid;gap:14px}
+.fpg .tcard h3{font-size:17px;display:flex;gap:10px;align-items:center}
+.fpg .tcard h3::before{content:"";width:16px;height:10px;background:var(--red);transform:skewX(-20deg);flex:none}
+.fpg .tcard p{margin:4px 0 0;color:#bdbdbd;font-size:14.5px}
+</style>
+<section class="tech">
+  <div class="wrap">
+    <span class="pill">▲ Built into every pad</span>
+    <h2 style="margin-top:20px">Same <span class="red">engineering</span> in every box</h2>
+    <p class="lede">Whichever formula you choose, each Falcon pad is built on the same quiet, stable backing plate.</p>
+    <div class="tcards" id="tcards"></div>
+  </div>
+</section>
+
+<!-- ===== Standard list ===== -->
+<style>
+.fpg .std{padding:clamp(48px,6vw,88px) 0}
+.fpg .std h2{font-size:clamp(28px,3.6vw,42px)}
+.fpg .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 28px;margin-top:28px;list-style:none;padding:0}
+@media(max-width:900px){.fpg .grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.fpg .grid{grid-template-columns:minmax(0,1fr)}}
+.fpg .grid li{display:flex;gap:12px;font-size:15px;padding:14px 0;border-bottom:1px solid var(--line)}
+.fpg .grid li b{display:block;font-weight:800}
+.fpg .grid li span{color:var(--mute);font-size:14px}
+.fpg .cta{display:inline-flex;align-items:center;gap:8px;margin-top:32px;background:var(--red);color:#fff;font-weight:800;text-transform:uppercase;letter-spacing:.02em;padding:14px 24px;border-radius:10px;text-decoration:none}
+.fpg .cta:hover{background:var(--red-d)}
+</style>
+<section class="std">
+  <div class="wrap">
+    <h2>Standard on <span class="red">every</span> Falcon pad</h2>
+    <ul class="grid ticks" id="std"></ul>
+    <a class="cta" href="{{store direct_url="collections/brake-pads.html"}}">Shop brake pads →</a>
+  </div>
+</section>
+</div>
+
+<script>
+{
+const IMG={''box-carbon'':''{{media url="wysiwyg/brake-pad-guide/box-carbon.webp"}}'',''box-ceramic'':''{{media url="wysiwyg/brake-pad-guide/box-ceramic.webp"}}'',''box-kevlar'':''{{media url="wysiwyg/brake-pad-guide/box-kevlar.webp"}}'',''box-oe'':''{{media url="wysiwyg/brake-pad-guide/box-oe.webp"}}'',''box-oegrey'':''{{media url="wysiwyg/brake-pad-guide/box-oegrey.webp"}}'',''pad-face'':''{{media url="wysiwyg/brake-pad-guide/pad-face.webp"}}'',''pad-mold'':''{{media url="wysiwyg/brake-pad-guide/pad-mold.webp"}}'',''pad-shim'':''{{media url="wysiwyg/brake-pad-guide/pad-shim.webp"}}''};
+const SHOP=''{{store direct_url="collections/brake-pads.html"}}'';
+const P=[
+ {k:''carbon'',img:''box-carbon'',name:''Carbon Performance'',mat:''Carbon-fiber, high-friction formula'',sum:''Strong, consistent bite that holds up as temperatures climb. Copper-free.'',
+  use:[''daily'',''perf'',''off''],best:''Street performance, track & autocross'',pair:''Drilled & Slotted rotors'',
+  r:{Quietness:3,''Low dust'':3,Bite:5,''Fade resist'':5,''Pad life'':3,''Heavy loads'':4},
+  f:[''Built for elevated temperatures'',''100% copper-free formula'',''Daily, track & off-road ready'']},
+ {k:''ceramic'',img:''box-ceramic'',name:''Ceramic'',mat:''Ceramic formula'',sum:''The quietest, cleanest pad. Minimal dust and noise, easy on rotors.'',
+  use:[''daily''],best:''Daily driving & commuting'',pair:''Blank rotors'',
+  r:{Quietness:5,''Low dust'':5,Bite:3,''Fade resist'':3,''Pad life'':5,''Heavy loads'':2},
+  f:[''Minimal dust & noise'',''Rotor-friendly, long pad life'',''Low copper content'']},
+ {k:''kevlar'',img:''box-kevlar'',name:''Kevlar HD'',mat:''Premium semi-metallic + Kevlar'',sum:''Heavy-duty pad for lifted trucks and SUVs on big tires, under load.'',
+  use:[''daily'',''tow'',''off''],best:''Towing, hauling & off-road'',pair:''Slotted rotors'',
+  r:{Quietness:3,''Low dust'':2,Bite:4,''Fade resist'':5,''Pad life'':4,''Heavy loads'':5},
+  f:[''Made for big tires & wheels'',''Steady pedal under heavy loads'',''Overlanding & off-road tough'']},
+ {k:''oe'',img:''box-oegrey'',name:''OE Formula'',mat:''Original Equipment formulation'',sum:''OE-level feel and performance without the dealer price.'',
+  use:[''daily''],best:''Factory feel for every car'',pair:''Blank rotors'',
+  r:{Quietness:4,''Low dust'':3,Bite:4,''Fade resist'':3,''Pad life'':4,''Heavy loads'':3},
+  f:[''Friction tuned to OE standards'',''Consistent pedal feel'',''Rotor-friendly, long lifespan'']},
+ {k:''semi'',img:''box-oe'',name:''Semi Metallic'',mat:''Semi-metallic formula'',sum:''Metal fibers give a firm bite and strong heat transfer at a great price.'',
+  use:[''daily'',''tow''],best:''Heavier cars, SUVs & spirited driving'',pair:''Cross Drilled rotors'',
+  r:{Quietness:2,''Low dust'':2,Bite:4,''Fade resist'':4,''Pad life'':3,''Heavy loads'':4},
+  f:[''Firm, confident bite'',''Handles heat well'',''Great value per axle'']}
+];
+const TECH=[
+ {img:''pad-shim'',items:[[''Rubber-steel-rubber shim'',''A layered shim that damps vibration to stop squeal before it starts.''],[''Underlayer'',''A bonding layer between friction and plate for strength and heat insulation.'']]},
+ {img:''pad-mold'',items:[[''Positive mold'',''Each pad is pressed individually for even friction density from first stop to last.'']]},
+ {img:''pad-face'',items:[[''Scorched'',''Heat-treated surface for a faster bed-in and strong stops from day one.''],[''Slotted & chamfered'',''Slots vent gas and dust; chamfered edges cut noise and vibration.'']]}
+];
+const STD=[
+ [''100% asbestos-free'',''Safer for you and your mechanic''],
+ [''Plug & play install'',''No modifications needed''],
+ [''Exact OE fit'',''Built to original specifications''],
+ [''Quality standards'',''Made to meet or surpass strict standards''],
+ [''Pads for every vehicle'',''Cars, SUVs and light-duty trucks''],
+ [''Expert support'',''Real people help you pick the right pad'']
+];
+const bar=n=>''<div class="bar">''+[1,2,3,4,5].map(i=>''<i class="''+(i<=n?''on'':'''')+''"></i>'').join('''')+''</div>'';
+const meters=r=>Object.entries(r).map(([l,v])=>''<div class="m"><span>''+l+''</span>''+bar(v)+''</div>'').join('''');
+const dots=n=>''<span class="dots" aria-label="''+n+'' of 5">''+''●''.repeat(n)+''<s>''+''●''.repeat(5-n)+''</s></span>'';
+
+document.getElementById(''cards'').innerHTML=P.map(p=>`<article class="card" data-k="${p.k}">
+ <div class="shot"><img alt="Falcon ${p.name} brake pads" src="${IMG[p.img]}"><span class="tag" hidden>Match</span></div>
+ <h3>${p.name}</h3><div class="mat">${p.mat}</div><p class="sum">${p.sum}</p>
+ <div class="meters">${meters(p.r)}</div>
+ <ul class="ticks">${p.f.map(x=>''<li>''+x+''</li>'').join('''')}</ul>
+ <p class="pair">Pairs well with: <b>${p.pair}</b></p>
+ <a class="shop" href="${SHOP}">Shop ${p.name} →</a></article>`).join('''');
+
+const Y=''<span class="y" aria-label="Yes">✓</span>'',N=''<span class="n" aria-label="No">—</span>'';
+const rows=[
+ [''Friction material'',p=>p.mat],
+ [''Daily driving'',p=>p.use.includes(''daily'')?Y:N],
+ [''Performance & track'',p=>p.use.includes(''perf'')?Y:N],
+ [''Trucks & towing'',p=>p.use.includes(''tow'')?Y:N],
+ [''Off-road'',p=>p.use.includes(''off'')?Y:N],
+ ...Object.keys(P[0].r).map(k=>[k===''Bite''?''Stopping bite'':k===''Fade resist''?''Heat & fade resistance'':k,p=>dots(p.r[k])]),
+ [''Best for'',p=>''<b style="font-weight:700">''+p.best+''</b>'']
+];
+document.getElementById(''tbl'').innerHTML=''<thead><tr><th style="text-align:left">Formula</th>''+P.map(p=>''<th><img alt="" src="''+IMG[p.img]+''">''+p.name+''</th>'').join('''')+''</tr></thead><tbody>''+
+ rows.map(([l,fn])=>''<tr><th scope="row">''+l+''</th>''+P.map(p=>''<td>''+fn(p)+''</td>'').join('''')+''</tr>'').join('''')+''</tbody>'';
+
+document.getElementById(''tcards'').innerHTML=TECH.map(t=>''<article class="tcard"><div class="ph"><img alt="" src="''+IMG[t.img]+''"></div><div class="tx">''+
+ t.items.map(([h,d])=>''<div><h3>''+h+''</h3><p>''+d+''</p></div>'').join('''')+''</div></article>'').join('''');
+
+document.getElementById(''std'').innerHTML=STD.map(([a,b])=>''<li><div><b>''+a+''</b><span>''+b+''</span></div></li>'').join('''');
+
+const btns=document.querySelectorAll(''.seg button'');
+btns.forEach(b=>b.addEventListener(''click'',()=>{
+ const u=b.dataset.use;
+ btns.forEach(x=>x.setAttribute(''aria-pressed'',x===b?''true'':''false''));
+ P.forEach(p=>{
+  const c=document.querySelector(''.card[data-k="''+p.k+''"]''),hit=u===''all''||p.use.includes(u);
+  c.classList.toggle(''dim'',!hit);
+  c.querySelector(''.tag'').hidden=!(hit&&u!==''all'');
+ });
+}));
+}
+</script>
+'
+WHERE identifier = 'brake-pad-guide';
+
 -- customer-service: the client's Customer Service & FAQ page (Drive folder, Falcon-Customer-Service-Developer-Package.zip, 2026-12-04): own H1, scoped .fpb-help styles, FAQ search script and FAQPage JSON-LD; Inter comes from the theme. Shipping answer and calculator rates updated to the 2026-12-04 rates
+INSERT INTO cms_page (title, identifier, is_active, page_layout) SELECT 'Customer Service & FAQ', 'customer-service', 1, 'cms-full-width' FROM DUAL WHERE NOT EXISTS (SELECT 1 FROM cms_page WHERE identifier = 'customer-service');
+INSERT INTO cms_page_store (page_id, store_id) SELECT p.page_id, 0 FROM cms_page p WHERE p.identifier = 'customer-service' AND NOT EXISTS (SELECT 1 FROM cms_page_store s WHERE s.page_id = p.page_id);
 UPDATE cms_page SET title = 'Customer Service & FAQ', content_heading = 'Customer Service & FAQ', meta_title = 'Customer Service & FAQ | Falcon Performance Brakes', meta_description = 'Fitment help, shipping costs and times, returns, warranty and account answers from Falcon Performance Brakes'' brake specialists.', meta_keywords = NULL, page_layout = 'cms-full-width', is_active = 1, content = '<style>
 /* Falcon Performance Brakes — Customer Service & FAQ. Scoped to .fpb-help */
 .fpb-help{--red:#D9362E;--red-d:#B82A23;--ink:#111;--txt:#2B2B2B;--mut:#5F5F5F;--line:#E7E7E7;--soft:#F6F6F6;--blk:#0A0A0A;
@@ -676,6 +929,8 @@ UPDATE cms_page SET title = 'Customer Service & FAQ', content_heading = 'Custome
 WHERE identifier = 'customer-service';
 
 -- enable-cookies: replaces CDR's Magento 1 era page (Internet Explorer 7 instructions, broken images)
+INSERT INTO cms_page (title, identifier, is_active, page_layout) SELECT 'Enable Cookies', 'enable-cookies', 1, '1column' FROM DUAL WHERE NOT EXISTS (SELECT 1 FROM cms_page WHERE identifier = 'enable-cookies');
+INSERT INTO cms_page_store (page_id, store_id) SELECT p.page_id, 0 FROM cms_page p WHERE p.identifier = 'enable-cookies' AND NOT EXISTS (SELECT 1 FROM cms_page_store s WHERE s.page_id = p.page_id);
 UPDATE cms_page SET title = 'Enable Cookies', content_heading = 'Enable Cookies', meta_title = 'Enable Cookies | Falcon Performance Brakes', meta_description = 'FalconBrakes.com needs cookies for the cart, checkout and your selected vehicle.', meta_keywords = NULL, page_layout = '1column', is_active = 1, content = '<div class="falcon-page">
 <p class="falcon-page__lead">Please enable cookies in your browser to continue.</p>
 <p>Cookies are small pieces of data a website stores in your browser. FalconBrakes.com uses them to keep your cart, remember the vehicle you selected and let you sign in and check out. Without cookies these features do not work.</p>
@@ -692,6 +947,8 @@ UPDATE cms_page SET title = 'Enable Cookies', content_heading = 'Enable Cookies'
 WHERE identifier = 'enable-cookies';
 
 -- privacy-policy: the client's Privacy Policy page (Drive folder, Falcon-Privacy-Policy-Developer-Package.zip, 2026-12-04): own H1, scoped .fpb-legal styles; Inter comes from the theme
+INSERT INTO cms_page (title, identifier, is_active, page_layout) SELECT 'Privacy Policy', 'privacy-policy', 1, 'cms-full-width' FROM DUAL WHERE NOT EXISTS (SELECT 1 FROM cms_page WHERE identifier = 'privacy-policy');
+INSERT INTO cms_page_store (page_id, store_id) SELECT p.page_id, 0 FROM cms_page p WHERE p.identifier = 'privacy-policy' AND NOT EXISTS (SELECT 1 FROM cms_page_store s WHERE s.page_id = p.page_id);
 UPDATE cms_page SET title = 'Privacy Policy', content_heading = 'Privacy Policy', meta_title = 'Privacy Policy | Falcon Performance Brakes', meta_description = 'How Falcon Performance Brakes collects, uses and protects your personal information, and your privacy rights in every U.S. state.', meta_keywords = NULL, page_layout = 'cms-full-width', is_active = 1, content = '<style>
 /* Falcon Performance Brakes — Privacy Policy page
    All rules are scoped to .fpb-legal so they cannot affect the rest of the theme. */
@@ -981,6 +1238,8 @@ UPDATE cms_page SET title = 'Privacy Policy', content_heading = 'Privacy Policy'
 WHERE identifier = 'privacy-policy';
 
 -- return-exchange-warranty-policy: the client's Returns & Warranty page (Drive folder, Falcon-Returns-Warranty-Developer-Package.zip, 2026-12-04): own H1, scoped .fpb-legal styles, side-menu script; Inter comes from the theme
+INSERT INTO cms_page (title, identifier, is_active, page_layout) SELECT 'Returns & Warranty', 'return-exchange-warranty-policy', 1, 'cms-full-width' FROM DUAL WHERE NOT EXISTS (SELECT 1 FROM cms_page WHERE identifier = 'return-exchange-warranty-policy');
+INSERT INTO cms_page_store (page_id, store_id) SELECT p.page_id, 0 FROM cms_page p WHERE p.identifier = 'return-exchange-warranty-policy' AND NOT EXISTS (SELECT 1 FROM cms_page_store s WHERE s.page_id = p.page_id);
 UPDATE cms_page SET title = 'Returns & Warranty', content_heading = 'Returns & Warranty', meta_title = 'Returns & Warranty | 30-Day Returns | Falcon Performance Brakes', meta_description = '30-day returns on unused parts, an exact-fit guarantee, free replacement of parts damaged in transit and a 1- to 3-year warranty on Falcon rotors.', meta_keywords = NULL, page_layout = 'cms-full-width', is_active = 1, content = '<style>
 /* Falcon Performance Brakes — Returns, Exchanges & Warranty page (shares the legal-page style with the Privacy Policy)
    All rules are scoped to .fpb-legal so they cannot affect the rest of the theme. */
@@ -1242,7 +1501,264 @@ var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isInter
 '
 WHERE identifier = 'return-exchange-warranty-policy';
 
+-- rotor-guide: the client's Rotor Guide (Falcon-Rotor-Guide-Developer.zip, 2026-12-07): scoped .frg styles and script; images from base64 to media wysiwyg/rotor-guide, links via {{store direct_url}}, first heading is the H1, Inter comes from the theme
+INSERT INTO cms_page (title, identifier, is_active, page_layout) SELECT 'Brake Rotor Guide', 'rotor-guide', 1, 'cms-full-width' FROM DUAL WHERE NOT EXISTS (SELECT 1 FROM cms_page WHERE identifier = 'rotor-guide');
+INSERT INTO cms_page_store (page_id, store_id) SELECT p.page_id, 0 FROM cms_page p WHERE p.identifier = 'rotor-guide' AND NOT EXISTS (SELECT 1 FROM cms_page_store s WHERE s.page_id = p.page_id);
+UPDATE cms_page SET title = 'Brake Rotor Guide', content_heading = 'Brake Rotor Guide', meta_title = 'Brake Rotor Guide: Blank, Drilled, Slotted or Both | Falcon Performance Brakes', meta_description = 'Compare Falcon blank, cross-drilled, slotted and drilled & slotted rotors in Silver Geomet, Black Kote and G3000 Grey: heat release, quietness, wet bite and pad life.', meta_keywords = NULL, page_layout = 'cms-full-width', is_active = 1, content = '<style>
+.frg,.frg *{box-sizing:border-box;min-width:0}
+.frg{--red:#d9362e;--red-d:#b92a23;--ink:#0b0b0b;--mute:#5c5c5c;--line:#e7e7e7;--tile:#f4f4f4;--soft:#f7f7f7}
+.frg .wrap{max-width:1200px;margin:0 auto;padding:0 max(4vw,16px)}
+.frg h1,.frg h2{font-weight:900;font-size:clamp(32px,4.6vw,52px);line-height:1.04;letter-spacing:-.035em;margin:0;text-wrap:balance}
+.frg h3{font-weight:800;letter-spacing:-.02em;margin:0}
+.frg .red{color:var(--red)}
+.frg .pill{display:inline-flex;align-items:center;gap:8px;background:var(--red);color:#fff;font-weight:800;font-size:13px;letter-spacing:.08em;text-transform:uppercase;padding:8px 16px;border-radius:999px}
+.frg .lede{color:var(--mute);font-size:17px;max-width:62ch;margin:14px 0 0}
+@media (prefers-reduced-motion:reduce){.frg *,.frg *::before,.frg *::after{animation:none!important;transition:none!important}}
+</style>
+<div class="frg">
+
+<!-- ===== Intro + finish picker ===== -->
+<style>
+.frg .intro{padding:clamp(40px,6vw,80px) 0 28px}
+.frg .introRow{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:28px}
+.frg .picker{display:flex;flex-direction:column;gap:10px}
+.frg .picker span.lbl{font-weight:700;font-size:14px}
+.frg .seg{display:flex;flex-wrap:wrap;gap:8px}
+.frg .seg button{font:600 15px Inter,sans-serif;display:flex;align-items:center;gap:10px;min-height:46px;padding:0 18px;border:1.5px solid var(--line);background:#fff;color:var(--ink);border-radius:10px;cursor:pointer;transition:border-color .15s,background .15s}
+.frg .seg button:hover{border-color:#bdbdbd}
+.frg .seg button[aria-pressed=true]{border-color:var(--ink);background:var(--ink);color:#fff}
+.frg .seg button:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.frg .sw{width:18px;height:18px;border-radius:50%;flex:none;box-shadow:inset 0 0 0 1px rgba(0,0,0,.25)}
+.frg .sw.geomet{background:linear-gradient(135deg,#f2f2f2,#a9a9a9)}
+.frg .sw.black{background:linear-gradient(135deg,#4a4a4a,#050505)}
+.frg .sw.g3000{background:linear-gradient(135deg,#9a958d,#55524d)}
+</style>
+<section class="intro">
+  <div class="wrap">
+    <div class="introRow">
+      <div>
+        <span class="pill">▲ Falcon rotor guide</span>
+        <h1 style="margin-top:20px">Find the right <span class="red">Falcon</span> rotor</h1>
+        <p class="lede">Every Falcon rotor starts from the same USA-made, OE-spec G3000 iron disc. Pick a surface design for how you drive, then a finish for where you drive.</p>
+      </div>
+      <div class="picker">
+        <span class="lbl">Preview finish</span>
+        <div class="seg" role="group" aria-label="Rotor finish">
+          <button type="button" data-fin="geomet" aria-pressed="true"><i class="sw geomet"></i>Silver Geomet Kote</button>
+          <button type="button" data-fin="black" aria-pressed="false"><i class="sw black"></i>Black Kote</button>
+          <button type="button" data-fin="g3000" aria-pressed="false"><i class="sw g3000"></i>G3000 Grey</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Design cards ===== -->
+<style>
+.frg .cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+@media(max-width:1060px){.frg .cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.frg .cards{grid-template-columns:minmax(0,1fr)}}
+.frg .card{display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px 16px 22px;box-shadow:0 1px 2px rgba(0,0,0,.04),0 8px 24px rgba(0,0,0,.05);transition:transform .2s,box-shadow .2s}
+.frg .card:hover{transform:translateY(-3px);box-shadow:0 2px 4px rgba(0,0,0,.05),0 16px 36px rgba(0,0,0,.09)}
+.frg .shot{position:relative;background:var(--tile);border-radius:12px;aspect-ratio:1/1;overflow:hidden}
+.frg .shot img{width:100%;height:100%;object-fit:cover;display:block;transition:opacity .25s}
+.frg .tag{position:absolute;left:10px;top:10px;background:#fff;font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px;box-shadow:0 1px 3px rgba(0,0,0,.1)}
+.frg .card h3{font-size:22px;line-height:1.15;margin:18px 4px 6px}
+.frg .card .sum{color:var(--mute);font-size:15px;margin:0 4px 14px}
+.frg .best{margin:0 4px 16px;font-size:14px;font-weight:600}
+.frg .best b{color:var(--red);font-weight:800}
+.frg .meters{margin:0 4px 16px;display:grid;gap:7px}
+.frg .m{display:grid;grid-template-columns:7.2em minmax(0,1fr);align-items:center;gap:10px;font-size:13px;color:#333}
+.frg .bar{display:grid;grid-template-columns:repeat(5,1fr);gap:3px}
+.frg .bar i{height:7px;border-radius:2px;background:#e6e6e6}
+.frg .bar i.on{background:var(--red)}
+.frg .ticks{list-style:none;margin:0 4px 18px;padding:14px 0 0;border-top:1px solid var(--line);display:grid;gap:7px;font-size:14px}
+.frg .ticks li{display:flex;gap:9px;align-items:flex-start}
+.frg .ticks li::before{content:"";flex:none;width:18px;height:18px;margin-top:2px;border-radius:50%;background:var(--red) url("data:image/svg+xml,%3Csvg xmlns=''http://www.w3.org/2000/svg'' viewBox=''0 0 18 18''%3E%3Cpath d=''M5 9.3l2.6 2.6L13 6.5'' fill=''none'' stroke=''%23fff'' stroke-width=''2.2'' stroke-linecap=''round'' stroke-linejoin=''round''/%3E%3C/svg%3E") center/18px no-repeat}
+.frg .shop{margin:auto 4px 0;font-weight:800;color:var(--red);text-decoration:none;font-size:15px}
+.frg .shop:hover{text-decoration:underline;text-underline-offset:3px}
+.frg .note{font-size:13px;color:#777;margin:18px 0 clamp(48px,6vw,88px)}
+</style>
+<section>
+  <div class="wrap">
+    <div class="cards" id="cards"></div>
+    <p class="note">Ratings compare Falcon rotor styles against each other, not against other brands.</p>
+  </div>
+</section>
+
+<!-- ===== Side-by-side table ===== -->
+<style>
+.frg .cmp{background:var(--soft);padding:clamp(48px,6vw,88px) 0}
+.frg .cmp h2{font-size:clamp(28px,3.6vw,42px)}
+.frg .tblWrap{margin-top:28px;background:#fff;border:1px solid var(--line);border-radius:16px;overflow-x:auto}
+.frg table{width:100%;border-collapse:collapse;font-size:15px}
+.frg th,.frg td{padding:14px 16px;text-align:center;border-bottom:1px solid var(--line);vertical-align:middle}
+.frg tr:last-child td{border-bottom:0}
+.frg thead th{font-weight:800;font-size:15px;background:#fff;letter-spacing:-.01em}
+.frg thead th img{display:block;width:72px;height:72px;margin:0 auto 6px;border-radius:10px;background:var(--tile)}
+.frg tbody th{text-align:left;font-weight:600;width:26%}
+.frg tbody tr:nth-child(even){background:#fbfbfb}
+.frg .y{color:var(--red);font-weight:900;font-size:18px}
+.frg .n{color:#c4c4c4}
+.frg .dots{letter-spacing:2px;color:var(--red);white-space:nowrap}
+.frg .dots s{color:#dcdcdc;text-decoration:none}
+.frg .swipe{display:none}
+@media(max-width:760px){
+ .frg .swipe{display:block;margin:20px 0 -16px;font-size:13px;font-weight:700;color:var(--red)}
+ .frg thead th img{width:48px;height:48px}
+ .frg th,.frg td{padding:11px 8px;font-size:13px}
+ .frg tbody th{width:auto;min-width:110px;position:sticky;left:0;background:inherit;z-index:1}
+ .frg table{min-width:600px}
+ .frg tbody tr{background:#fff}
+ .frg .dots{letter-spacing:0}
+}
+</style>
+<section class="cmp">
+  <div class="wrap">
+    <h2>Side by side</h2>
+    <p class="lede">Same disc, same fit. What changes is how the face handles heat, water and pad deposits.</p>
+    <p class="swipe">Swipe the table to compare all 4 →</p><div class="tblWrap"><table id="tbl"></table></div>
+  </div>
+</section>
+
+<!-- ===== Finishes (dark band) ===== -->
+<style>
+.frg .fin{background:var(--ink);color:#fff;padding:clamp(48px,6vw,88px) 0}
+.frg .fin .lede{color:#b5b5b5}
+.frg .fin h2{font-size:clamp(28px,3.6vw,42px)}
+.frg .fcards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:32px}
+@media(max-width:900px){.frg .fcards{grid-template-columns:minmax(0,1fr)}}
+.frg .fcard{background:#151515;border:1px solid #262626;border-radius:16px;padding:22px;display:grid;grid-template-columns:120px minmax(0,1fr);gap:18px;align-items:start}
+.frg .fcard img{width:120px;height:120px;border-radius:12px;background:var(--tile);display:block}
+.frg .fcard h3{font-size:20px;margin-bottom:4px}
+.frg .fcard p{margin:0 0 12px;color:#bdbdbd;font-size:14.5px}
+.frg .fcard .m{color:#ddd;grid-template-columns:6.4em minmax(0,1fr)}
+.frg .fcard .bar i{background:#333}
+.frg .fcard .bar i.on{background:var(--red)}
+.frg .fcard .for{font-size:13.5px;color:#fff;margin-top:12px}
+.frg .fcard .for b{color:var(--red)}
+@media(max-width:420px){.frg .fcard{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="fin">
+  <div class="wrap">
+    <span class="pill">▲ Three finishes</span>
+    <h2 style="margin-top:20px">Choose your <span class="red">finish</span></h2>
+    <p class="lede">Every design above comes in all three. The finish decides how the rotor fights rust and how it looks behind your wheels.</p>
+    <div class="fcards" id="fcards"></div>
+  </div>
+</section>
+
+<!-- ===== Standard on every rotor ===== -->
+<style>
+.frg .std{padding:clamp(48px,6vw,88px) 0}
+.frg .std h2{font-size:clamp(28px,3.6vw,42px)}
+.frg .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 28px;margin-top:28px;list-style:none;padding:0}
+@media(max-width:900px){.frg .grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.frg .grid{grid-template-columns:minmax(0,1fr)}}
+.frg .grid li{display:flex;gap:12px;font-size:15px;padding:14px 0;border-bottom:1px solid var(--line)}
+.frg .grid li b{display:block;font-weight:800}
+.frg .grid li span{color:var(--mute);font-size:14px}
+.frg .cta{display:inline-flex;align-items:center;gap:8px;margin-top:32px;background:var(--red);color:#fff;font-weight:800;text-transform:uppercase;letter-spacing:.02em;padding:14px 24px;border-radius:10px;text-decoration:none}
+.frg .cta:hover{background:var(--red-d)}
+</style>
+<section class="std">
+  <div class="wrap">
+    <h2>Standard on <span class="red">every</span> Falcon rotor</h2>
+    <ul class="grid ticks" id="std"></ul>
+    <a class="cta" href="{{store direct_url="collections/brake-rotors.html"}}">Shop rotors →</a>
+  </div>
+</section>
+</div>
+
+<script>
+{
+const IMG={''drilled-black'':''{{media url="wysiwyg/rotor-guide/drilled-black.webp"}}'',''drilled-g3000'':''{{media url="wysiwyg/rotor-guide/drilled-g3000.webp"}}'',''drilled-geomet'':''{{media url="wysiwyg/rotor-guide/drilled-geomet.webp"}}'',''ds-black'':''{{media url="wysiwyg/rotor-guide/ds-black.webp"}}'',''ds-g3000'':''{{media url="wysiwyg/rotor-guide/ds-g3000.webp"}}'',''ds-geomet'':''{{media url="wysiwyg/rotor-guide/ds-geomet.webp"}}'',''plain-black'':''{{media url="wysiwyg/rotor-guide/plain-black.webp"}}'',''plain-g3000'':''{{media url="wysiwyg/rotor-guide/plain-g3000.webp"}}'',''plain-geomet'':''{{media url="wysiwyg/rotor-guide/plain-geomet.webp"}}'',''slotted-black'':''{{media url="wysiwyg/rotor-guide/slotted-black.webp"}}'',''slotted-g3000'':''{{media url="wysiwyg/rotor-guide/slotted-g3000.webp"}}'',''slotted-geomet'':''{{media url="wysiwyg/rotor-guide/slotted-geomet.webp"}}''};
+const SHOP=''{{store direct_url="collections/brake-rotors.html"}}'';
+const FIN={geomet:''Silver Geomet Kote'',black:''Black Kote'',g3000:''G3000 Grey''};
+const D=[
+ {k:''plain'',name:''Blank'',sub:''Smooth OE-style face'',sum:''The quietest, smoothest choice. A direct OEM replacement that is easy on pads.'',best:''Daily driving & commuting'',
+  r:{Quietness:5,''Heat release'':3,''Wet bite'':3,''Pad life'':5,Value:5},
+  f:[''Smooth, quiet OE-style face'',''Longest pad life'',''Best price per axle'']},
+ {k:''drilled'',name:''Cross Drilled'',sub:''Precision drilled holes'',sum:''Drilled holes let heat and water escape for a sharper bite and a sporty look.'',best:''Spirited street & show cars'',
+  r:{Quietness:4,''Heat release'':4,''Wet bite'':4,''Pad life'':4,Value:4},
+  f:[''Counter-sunk, chamfered holes resist cracking'',''Smooth, fast pad bedding'',''Keeps water film off the pad'']},
+ {k:''slotted'',name:''Slotted'',sub:''Patented diamond slots'',sum:''Slots sweep away gas, dust and debris to keep pads biting under heavy loads.'',best:''Trucks, SUVs & towing'',
+  r:{Quietness:3,''Heat release'':4,''Wet bite'':4,''Pad life'':3,Value:4},
+  f:[''Heat-Escape diamond slot design'',''Built-in rotor wear indicator'',''Cleans pads & prevents glazing'']},
+ {k:''ds'',name:''Drilled & Slotted'',sub:''Holes + diamond slots'',sum:''Both technologies in one disc for maximum cooling, wet grip and aggressive style.'',best:''Performance & hard braking'',
+  r:{Quietness:3,''Heat release'':5,''Wet bite'':5,''Pad life'':3,Value:3},
+  f:[''Maximum heat dissipation'',''Shortest wet-weather stops'',''Wear indicator + chamfered holes'']}
+];
+const F=[
+ {k:''g3000'',name:''G3000 Grey'',sub:''Bare cast iron'',txt:''Uncoated G3000 iron, machined and ready to bolt on. A light surface rust on the hub and edges is normal and does not affect braking.'',r:{''Rust guard'':2,Look:3,Price:5},for:''Dry climates, budget builds, hubs hidden by wheels''},
+ {k:''geomet'',name:''Silver Geomet Kote'',sub:''GEOMET® coated'',txt:''Genuine GEOMET® coating over the entire rotor. Stronger corrosion protection than zinc or paint, with a clean factory-silver look.'',r:{''Rust guard'':5,Look:4,Price:4},for:''Rain, snow, salt & coastal air''},
+ {k:''black'',name:''Black Kote'',sub:''Black zinc fully coated'',txt:''Black zinc plating on the hub, vanes and edge for long-lasting rust protection, with a bold black finish that stands out.'',r:{''Rust guard'':4,Look:5,Price:4},for:''Open-spoke wheels & show builds''}
+];
+const STD=[
+ [''Proudly USA-made'',''Crafted in the USA''],
+ [''Exact OE specifications'',''Same form, fit and function as OEM''],
+ [''G3000 / G11H18 iron castings'',''Strength, stability and durability''],
+ [''OE vane configuration'',''Proper, maximum heat dissipation''],
+ [''CNC-machined'',''To the tightest tolerances''],
+ [''100% mill-balanced'',''Smooth stops, zero vibration at any speed''],
+ [''Enhanced double-disc grinding'',''Faster bed-in, quieter, consistent stops''],
+ [''Non-directional finish'',''Quicker break-in, smoother stops''],
+ [''Quality tested'',''New in box, no modifications required'']
+];
+const bar=n=>''<div class="bar">''+[1,2,3,4,5].map(i=>''<i class="''+(i<=n?''on'':'''')+''"></i>'').join('''')+''</div>'';
+const meters=r=>Object.entries(r).map(([l,v])=>''<div class="m"><span>''+l+''</span>''+bar(v)+''</div>'').join('''');
+const dots=n=>''<span class="dots" aria-label="''+n+'' of 5">''+''●''.repeat(n)+''<s>''+''●''.repeat(5-n)+''</s></span>'';
+let fin=''geomet'';
+
+const cards=document.getElementById(''cards'');
+cards.innerHTML=D.map(d=>`<article class="card">
+ <div class="shot"><img data-k="${d.k}" alt="${d.name} brake rotor" src="${IMG[d.k+''-''+fin]}"><span class="tag" data-tag>${FIN[fin]}</span></div>
+ <h3>${d.name}</h3><p class="sum">${d.sum}</p>
+ <div class="best">Best for: <b>${d.best}</b></div>
+ <div class="meters">${meters(d.r)}</div>
+ <ul class="ticks">${d.f.map(x=>''<li>''+x+''</li>'').join('''')}</ul>
+ <a class="shop" href="${SHOP}">Shop ${d.name} →</a></article>`).join('''');
+
+const Y=''<span class="y" aria-label="Yes">✓</span>'',N=''<span class="n" aria-label="No">—</span>'';
+const rows=[
+ [''Surface'',d=>d.sub],
+ [''Smooth OE-style face'',d=>d.k===''plain''?Y:N],
+ [''Chamfered drilled holes'',d=>/drilled|ds/.test(d.k)?Y:N],
+ [''Diamond slots + wear indicator'',d=>/slotted|ds/.test(d.k)?Y:N],
+ [''Cleans pads / anti-glazing'',d=>/slotted|ds/.test(d.k)?Y:N],
+ [''Quietness'',d=>dots(d.r.Quietness)],
+ [''Heat release'',d=>dots(d.r[''Heat release''])],
+ [''Wet-weather bite'',d=>dots(d.r[''Wet bite''])],
+ [''Pad life'',d=>dots(d.r[''Pad life''])],
+ [''Best for'',d=>''<b style="font-weight:700">''+d.best+''</b>'']
+];
+const tbl=document.getElementById(''tbl'');
+const drawTable=()=>{tbl.innerHTML=''<thead><tr><th style="text-align:left">Design</th>''+D.map(d=>''<th><img data-k="''+d.k+''" alt="" src="''+IMG[d.k+''-''+fin]+''">''+d.name+''</th>'').join('''')+''</tr></thead><tbody>''+
+ rows.map(([l,fn])=>''<tr><th scope="row">''+l+''</th>''+D.map(d=>''<td>''+fn(d)+''</td>'').join('''')+''</tr>'').join('''')+''</tbody>''};
+drawTable();
+
+document.getElementById(''fcards'').innerHTML=F.map(f=>`<article class="fcard">
+ <img alt="${f.name} finish" src="${IMG[''plain-''+f.k]}">
+ <div><h3>${f.name}</h3><p>${f.txt}</p><div class="meters" style="margin:0">${meters(f.r)}</div>
+ <div class="for">Best for: <b>${f.for}</b></div></div></article>`).join('''');
+
+document.getElementById(''std'').innerHTML=STD.map(([a,b])=>''<li><div><b>''+a+''</b><span>''+b+''</span></div></li>'').join('''');
+
+const btns=document.querySelectorAll(''.seg button'');
+btns.forEach(b=>b.addEventListener(''click'',()=>{
+ fin=b.dataset.fin;
+ btns.forEach(x=>x.setAttribute(''aria-pressed'',x===b?''true'':''false''));
+ document.querySelectorAll(''img[data-k]'').forEach(im=>{im.src=IMG[im.dataset.k+''-''+fin]});
+ document.querySelectorAll(''[data-tag]'').forEach(t=>t.textContent=FIN[fin]);
+}));
+}
+</script>
+'
+WHERE identifier = 'rotor-guide';
+
 -- shipping-information: the client's Shipping page (Falcon-Shipping-Page.zip, 2026-12-03): own H1, scoped .fbs styles, ship-date estimator script; Inter comes from the theme. Rates are the client's (2026-12-04): Standard free over $100, $19.99 under; Expedited $39.99; no Overnight; US only
+INSERT INTO cms_page (title, identifier, is_active, page_layout) SELECT 'Shipping Information', 'shipping-information', 1, 'cms-full-width' FROM DUAL WHERE NOT EXISTS (SELECT 1 FROM cms_page WHERE identifier = 'shipping-information');
+INSERT INTO cms_page_store (page_id, store_id) SELECT p.page_id, 0 FROM cms_page p WHERE p.identifier = 'shipping-information' AND NOT EXISTS (SELECT 1 FROM cms_page_store s WHERE s.page_id = p.page_id);
 UPDATE cms_page SET title = 'Shipping Information', content_heading = 'Shipping Information', meta_title = 'Shipping & Returns | Free US Shipping Over $100 | Falcon Performance Brakes', meta_description = 'Free standard shipping on orders over $100, expedited shipping for $39.99, fully insured with UPS & FedEx tracking, and 30-day returns.', meta_keywords = NULL, page_layout = 'cms-full-width', is_active = 1, content = '<style>
 .fbs{--red:#D9362E;--red-dk:#B02A23;--ink:#111;--body:#555;--muted:#666;--line:#EAEAEA;--soft:#F7F7F7;--pink:#FCEBEA;
   font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased;line-height:1.5}
@@ -1608,6 +2124,8 @@ UPDATE cms_page SET title = 'Shipping Information', content_heading = 'Shipping 
 WHERE identifier = 'shipping-information';
 
 -- terms-and-conditions: the client's Terms & Conditions page (Drive folder, Falcon-Terms-Developer-Package.zip, 2026-12-04): own H1, scoped .fpb-legal styles, side-menu script; Inter comes from the theme
+INSERT INTO cms_page (title, identifier, is_active, page_layout) SELECT 'Terms and Conditions', 'terms-and-conditions', 1, 'cms-full-width' FROM DUAL WHERE NOT EXISTS (SELECT 1 FROM cms_page WHERE identifier = 'terms-and-conditions');
+INSERT INTO cms_page_store (page_id, store_id) SELECT p.page_id, 0 FROM cms_page p WHERE p.identifier = 'terms-and-conditions' AND NOT EXISTS (SELECT 1 FROM cms_page_store s WHERE s.page_id = p.page_id);
 UPDATE cms_page SET title = 'Terms and Conditions', content_heading = 'Terms and Conditions', meta_title = 'Terms & Conditions | Falcon Performance Brakes', meta_description = 'The terms that apply when you visit or shop at FalconBrakes.com: orders, pricing, shipping, returns, warranty and your account.', meta_keywords = NULL, page_layout = 'cms-full-width', is_active = 1, content = '<style>
 /* Falcon Performance Brakes — Terms & Conditions page (shares the legal-page style with the Privacy Policy)
    All rules are scoped to .fpb-legal so they cannot affect the rest of the theme. */
@@ -1915,6 +2433,8 @@ var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isInter
 WHERE identifier = 'terms-and-conditions';
 
 -- wholesale: the client's Wholesale page (Falcon-Wholesale-Page.zip, 2026-12-03): own H1, scoped .fbw styles and script; the application form posts to the store's contact form (Contacts email); Inter comes from the theme
+INSERT INTO cms_page (title, identifier, is_active, page_layout) SELECT 'Wholesale Orders', 'wholesale', 1, 'cms-full-width' FROM DUAL WHERE NOT EXISTS (SELECT 1 FROM cms_page WHERE identifier = 'wholesale');
+INSERT INTO cms_page_store (page_id, store_id) SELECT p.page_id, 0 FROM cms_page p WHERE p.identifier = 'wholesale' AND NOT EXISTS (SELECT 1 FROM cms_page_store s WHERE s.page_id = p.page_id);
 UPDATE cms_page SET title = 'Wholesale Orders', content_heading = 'Wholesale Orders', meta_title = 'Wholesale Brake Parts for Garages, Parts Stores & Distributors | Falcon Performance Brakes', meta_description = '15% off + free shipping across the USA. 200,000+ brake part references for classic to newly released vehicles. Apply for a wholesale account in minutes.', meta_keywords = NULL, page_layout = 'cms-full-width', is_active = 1, content = '<style>
 .fbw{--red:#D9362E;--red-dk:#B02A23;--ink:#111;--body:#555;--muted:#666;--line:#EAEAEA;--soft:#F7F7F7;--pink:#FCEBEA;
   font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased;line-height:1.5}
